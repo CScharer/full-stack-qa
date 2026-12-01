@@ -94,7 +94,10 @@ This directory contains all project documentation and analysis reports for the C
 
 ## 📈 Document History
 
-**Last Updated**: November 4, 2026
+**Last Updated**: December 1, 2026
+
+### December 1, 2026
+- ✅ **Playwright 1.65.2** — `@playwright/test` **^1.65.1 → ^1.65.2** (lock **1.65.2**). Artillery still vendors **1.62.1**. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 
 ### November 4, 2026
 - ✅ **Dependabot #345 / #346 (`minimatch`)** — Override **`^11.0.1`** (lock **11.0.4**) in frontend and playwright for GHSA-g3hv-75wg-m249. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).

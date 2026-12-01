@@ -58,9 +58,9 @@ All dependency ecosystems are now managed via **Dependabot**:
 
 ### Last Review Dates
 - **Initial Creation**: 2025-12-20
-- **Last Review**: 2026-11-14 (comprehensive stable refresh across Maven/npm/Python/Docker/CI)
-- **Latest Stable Versions Check**: 2026-11-14 (Maven Central + npm + PyPI)
-- **Next Review**: 2026-12-01 (recommended)
+- **Last Review**: 2026-12-01 (Playwright **1.65.2** patch bump)
+- **Latest Stable Versions Check**: 2026-12-01 (npm `@playwright/test`)
+- **Next Review**: 2027-01-01 (recommended)
 
 ### Stable vs. latest
 
@@ -209,7 +209,7 @@ As of **2026-11-14** (after comprehensive stable refresh):
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Playwright | ^1.65.1 | 1.65.1 | [✅] | 2026-11-14 | Current stable; lock resolves **1.65.1**. Artillery still vendors **1.62.1** |
+| Playwright | ^1.65.2 | 1.65.2 | [✅] | 2026-12-01 | Current stable; lock resolves **1.65.2**. Artillery still vendors **1.62.1** |
 | Artillery | ^2.0.34 | 2.0.34 | [✅] | 2026-09-29 | Current stable on npm |
 | lodash (override) | ^4.17.24 | 4.18.1 | [✅] | 2026-04-04 | Transitive hardening |
 | csv-parse (override) | ^7.0.3 | 7.0.3 | [✅] | 2026-09-29 | Clears Dependabot **#250** / CVE-2026-85063 (Artillery still declares ^4.x) |
@@ -375,13 +375,13 @@ As of **2026-11-14** (after comprehensive stable refresh):
 
 ## 🔒 Security Vulnerabilities
 
-### Current Status (as of 2026-11-14)
+### Current Status (as of 2026-12-01)
 
 Vulnerability counts change as Dependabot rescans and PRs are merged. Check the live dashboard for current numbers.
 
 **Dependabot Alerts**: https://github.com/CScharer/full-stack-qa/security/dependabot
 
-After the **2026-11-14** comprehensive refresh: Selenium/Grid **4.52.0**, Selenide **7.19.1**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.20**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.4.6 / 19.3.1**, Playwright **1.65.1**, Cypress **15.21.2**, Locust **2.47.0**, plus npm overrides (`minimatch` **^11.0.8**, `undici` **^7.30.2**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.0**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20).
+After the **2026-11-14** comprehensive refresh and **2026-12-01** Playwright patch: Selenium/Grid **4.52.0**, Selenide **7.19.1**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.20**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.4.6 / 19.3.1**, Playwright **1.65.2**, Cypress **15.21.2**, Locust **2.47.0**, plus npm overrides (`minimatch` **^11.0.8**, `undici` **^7.30.2**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.0**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20).
 
 Earlier fixes still relevant: HttpCore 5 **5.4.3** (#241), `nanoid` (#238), brace-expansion/postcss/sharp/js-yaml (#208–#224), Hibernate 6.6 (#93), Next security line (#210–#221), Jackson 3 (#78), Vite (#80–#84), minimatch #35–#37, qs #13, lodash / socket.io-parser overrides, black #40.
 
@@ -454,6 +454,10 @@ The `overrides` section forces all instances of the package (including transitiv
 ## 📋 Update History
 
 Entries are newest-first.
+
+### 2026-12-01 (Playwright 1.65.2)
+- **npm (playwright)**: `@playwright/test` **^1.65.1 → ^1.65.2** (lock **1.65.2**). Artillery still vendors `@playwright/test` **1.62.1**.
+- **Docs**: VERSION_TRACKING / VERSION_MONITORING / SECURITY / README / docs README / playwright README refreshed for Playwright **1.65.2**.
 
 ### 2026-11-14 (Surefire pin revert)
 - **Maven**: Reverted `maven-surefire-plugin` / `surefire-testng` / `surefire-junit-platform` **3.6.1 → 3.5.6**. Plugin **3.6.1** resolves, but **`surefire-testng:3.6.1` is not on Maven Central** (provider line tops out at **3.5.6**), which broke CodeQL Java Autobuild and Docker image build (`mvn package -DskipTests` still resolves Surefire providers).
