@@ -137,6 +137,7 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 - **WebDriverManager 6.4.1** - Automatic driver management
 
 ### Recent Improvements (December 6, 2026)
+- ✅ **Batch 3 npm override floors** — brace-expansion **^5.1.2**, postcss **^8.5.34**, js-yaml **^5.5.1**, uuid **^14.0.3**, undici **^7.30.5**, `@babel/core` **^8.1.5**, flatted **>=3.6.1**, sharp **^0.35.6**. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **Batch 2 Node toolchain refresh** — Next / `eslint-config-next` **16.5.0**, Vibium **26.11.16**, Vite **8.4.1**, `@types/node` **26.6.11**, plus related frontend patches. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **Batch 1 Maven / Grid refresh** — Selenium/Grid **4.54.0**, Selenide **7.19.3**, Gatling **3.16.1**, Maven wrapper **3.9.16**, plus related Maven patches. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **Dependabot #350 / #359 / #360 (`cross-spawn`)** — Cypress override **`^7.1.2`** (lock **7.1.2**) for Windows command/argument injection. See `docs/process/VERSION_TRACKING.md`.

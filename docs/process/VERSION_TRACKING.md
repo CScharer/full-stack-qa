@@ -58,7 +58,7 @@ All dependency ecosystems are now managed via **Dependabot**:
 
 ### Last Review Dates
 - **Initial Creation**: 2025-12-20
-- **Last Review**: 2026-12-06 (Batch 2 Node toolchain refresh after Batch 1 Maven / Grid; Dependabot **#335–#342** and remaining security patches)
+- **Last Review**: 2026-12-06 (Batch 3 npm override floors after Batch 2 Node toolchain; Dependabot **#335–#342** and remaining security patches)
 - **Latest Stable Versions Check**: 2026-12-06 (Maven Central, npm, PyPI, Docker Hub `selenium/hub`)
 - **Next Review**: 2027-01-01 (recommended)
 
@@ -84,18 +84,12 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 | -- | -- | -- | -- |
 | Maven (wrapper / badge) | 3.9.16 | 3.10.2 | Stay on **3.9.x**; latest **3.9.x** is now current. Maven **4** is RC |
 | Allure3 CLI | 3.0.0 | 3.33.0 | Pinned in `config/environments.json`; optional Allure2 CLI is **2.36.0** (commandline latest **2.46.2**) |
-| brace-expansion (override) | ^5.0.13 | 5.1.2 | Patch/minor |
-| postcss (override) | ^8.5.33 | 8.5.34 | Patch |
-| js-yaml (override) | ^5.5.0 | 5.5.1 | Patch |
-| uuid (override) | ^14.0.0 | 14.0.3 | Lock currently **14.0.2** in Playwright |
-| undici (override) | ^7.30.2 | 7.30.5 | Stay on **7.x**; **8.14.1** breaks jsdom 29 |
 | FastAPI floor | >=0.162.7 | 0.165.2 | Backend floor behind PyPI |
 | Locust | 2.47.0 | 2.48.0 | Minor |
 | numpy | 2.5.4 | 2.5.5 | Patch |
 | pandas | 3.1.1 | 3.1.2 | Patch |
 | FastAPI-adjacent floors | uvicorn **>=0.54.0** / pydantic **>=2.14.3** / httpx **>=0.28.1** | 0.55.0 / 2.14.4 / 0.29.0 | See backend table |
 | black / ruff floors | >=26.10.1 / >=0.17.5 | 26.12.0 / 0.17.6 | Patch |
-| sharp (override) | ^0.35.5 | 0.35.6 | Patch |
 <!-- prettier-ignore-end -->
 
 **Deferred majors / intentional holds**
@@ -229,9 +223,9 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 | qs (override) | 6.17.1 | 6.17.1 | [✅] | 2026-11-14 | Security override |
 | lodash (override) | ^4.17.24 | 4.18.1 | [✅] | 2026-04-04 | Lock resolves **4.18.1** |
 | form-data (override) | ^4.0.6 | 4.0.6 | [✅] | 2026-07-19 | Dependabot #170 |
-| uuid (override) | ^14.0.0 | 14.0.3 | [⚠️] | 2026-07-19 | Transitive hardening; latest **14.0.3** |
+| uuid (override) | ^14.0.3 | 14.0.3 | [✅] | 2026-12-06 | Transitive hardening; lock may omit unused copies |
 | yauzl (override) | >=3.2.1 | 3.4.0 | [✅] | 2026-07-19 | Security override (lock 3.4.0) |
-| brace-expansion (override) | ^5.0.13 | 5.1.2 | [⚠️] | 2026-11-14 | Security override; lock may omit unused copies |
+| brace-expansion (override) | ^5.1.2 | 5.1.2 | [✅] | 2026-12-06 | Security override; lock may omit unused copies |
 | cross-spawn (override) | ^7.1.2 | 8.0.0 | [✅] | 2026-12-06 | Lock **7.1.2**; stay on **7.x**. Clears Dependabot **#350** / **#359** / **#360** |
 | ws (override) | ^7.5.14 | 7.5.14 | [✅] | 2026-12-06 | Lock **7.5.14**; GHSA-37g9-w4hg-h9qr. Latest overall is **8.23.1** |
 <!-- prettier-ignore-end -->
@@ -246,13 +240,13 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 | lodash (override) | ^4.17.24 | 4.18.1 | [✅] | 2026-04-04 | Lock resolves **4.18.1** |
 | csv-parse (override) | ^7.0.3 | 7.0.3 | [✅] | 2026-09-29 | Clears Dependabot **#250** / CVE-2026-85063 (Artillery still declares ^4.x) |
 | joi (override) | ^17.13.9 | 18.3.2 | [⚠️] | 2026-11-14 | Lock **17.13.9**; stay on **17.x** (**18.3.2** available) |
-| brace-expansion (override) | ^5.0.13 | 5.1.2 | [⚠️] | 2026-11-14 | Lock **5.0.13**; latest **5.1.2** |
+| brace-expansion (override) | ^5.1.2 | 5.1.2 | [✅] | 2026-12-06 | Lock **5.1.2** |
 | socket.io-parser (override) | ^4.2.6 | 4.2.7 | [✅] | 2026-04-04 | Artillery transitive (lock 4.2.7) |
 | fast-xml-parser (override) | ^5.12.1 | 5.12.1 | [✅] | 2026-11-14 | DoS hardening; Dependabot **#336** already on this floor |
-| js-yaml (override) | ^5.5.0 | 5.5.1 | [⚠️] | 2026-11-14 | Lock **5.5.0**; patch **5.5.1** available. Artillery ESM import issue remains upstream |
+| js-yaml (override) | ^5.5.1 | 5.5.1 | [✅] | 2026-12-06 | Lock **5.5.1**. Artillery ESM import issue remains upstream |
 | nanoid (override) | ^3.3.20 | 6.0.2 | [✅] | 2026-11-14 | Lock **3.3.20**; stay on **3.x** |
-| postcss (override) | ^8.5.33 | 8.5.34 | [⚠️] | 2026-11-14 | Patch available |
-| uuid (override) | ^14.0.0 | 14.0.3 | [⚠️] | 2026-07-19 | Lock **14.0.2**; latest **14.0.3** |
+| postcss (override) | ^8.5.34 | 8.5.34 | [✅] | 2026-12-06 | Floor current; lock may omit unused copies |
+| uuid (override) | ^14.0.3 | 14.0.3 | [✅] | 2026-12-06 | Lock **14.0.3** |
 | form-data (override) | ^4.0.6 | 4.0.6 | [✅] | 2026-07-19 | Dependabot #176 |
 | minimatch (override) | ^11.0.10 | 11.0.10 | [✅] | 2026-12-06 | Lock **11.0.10** after Dependabot **#341** |
 | cross-spawn | 7.1.2 | 8.0.0 | [✅] | 2026-12-06 | Lock **7.1.2** after Dependabot **#340**; stay on **7.x** |
@@ -273,8 +267,8 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 | @types/node | ^26.6.11 | 26.6.11 | [✅] | 2026-12-06 | Current stable |
 | tsx | ^4.23.15 | 4.23.15 | [✅] | 2026-11-14 | Current stable |
 | nanoid (override) | ^3.3.20 | 6.0.2 | [✅] | 2026-11-14 | Lock **3.3.20**; stay on **3.x** |
-| postcss (override) | ^8.5.33 | 8.5.34 | [⚠️] | 2026-11-14 | Lock **8.5.33**; patch available |
-| brace-expansion (override) | ^5.0.13 | 5.1.2 | [⚠️] | 2026-12-06 | `vibium/package.json` is **^5.0.13** (docs previously listed **^5.0.12**) |
+| postcss (override) | ^8.5.34 | 8.5.34 | [✅] | 2026-12-06 | Lock **8.5.34** |
+| brace-expansion (override) | ^5.1.2 | 5.1.2 | [✅] | 2026-12-06 | Floor current; lock may omit unused copies |
 | ws | 8.23.1 | 8.23.1 | [✅] | 2026-12-06 | Lock **8.23.1** after Dependabot **#339** |
 <!-- prettier-ignore-end -->
 
@@ -305,14 +299,14 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 | @vitest/ui | ^4.1.12 | 5.1.2 | [⚠️] | 2026-11-04 | Lock **4.1.12**; Vitest **5.x** deferred |
 | vitest | ^4.1.12 | 5.1.2 | [⚠️] | 2026-11-04 | Latest **4.x**; Vitest **5.x** deferred |
 | ajv (override) | >=6.14.0 | 8.20.0 | [✅] | 2026-12-06 | Nested ESLint lock **6.15.0**; stay on patched **6.x** so ESLint 10 can load draft-04 schemas. Latest overall is **8.20.0** |
-| undici (override) | ^7.30.2 | 7.30.5 | [⚠️] | 2026-11-14 | Lock **7.30.2**; **7.30.5** available. Stay on **7.x** (**8.14.1** breaks jsdom 29) |
+| undici (override) | ^7.30.5 | 7.30.5 | [✅] | 2026-12-06 | Lock **7.30.5**. Stay on **7.x** (**8.14.1** breaks jsdom 29) |
 | minimatch (override) | ^11.0.10 | 11.0.10 | [✅] | 2026-12-06 | Security override; clears Dependabot **#357** / GHSA-3924-r96c-gp9w |
-| brace-expansion (override) | ^5.0.13 | 5.1.2 | [⚠️] | 2026-11-14 | Lock **5.0.13**; latest **5.1.2** |
-| @babel/core (override) | ^8.0.1 | 8.1.5 | [⚠️] | 2026-07-19 | Lock **8.1.2**; latest **8.1.5** |
-| flatted (override) | >=3.4.2 | 3.6.1 | [⚠️] | 2026-07-19 | Lock **3.4.2**; latest **3.6.1** |
+| brace-expansion (override) | ^5.1.2 | 5.1.2 | [✅] | 2026-12-06 | Lock **5.1.2** |
+| @babel/core (override) | ^8.1.5 | 8.1.5 | [✅] | 2026-12-06 | Lock **8.1.5** |
+| flatted (override) | >=3.6.1 | 3.6.1 | [✅] | 2026-12-06 | Lock **3.6.1** |
 | nanoid (override) | ^3.3.20 | 6.0.2 | [✅] | 2026-11-14 | Lock **3.3.20**; stay on **3.x** |
-| postcss (override) | ^8.5.33 | 8.5.34 | [⚠️] | 2026-11-14 | Patch available |
-| sharp (override) | ^0.35.5 | 0.35.6 | [⚠️] | 2026-09-29 | Patch available; re-verify `next build` if bumped |
+| postcss (override) | ^8.5.34 | 8.5.34 | [✅] | 2026-12-06 | Lock **8.5.34** |
+| sharp (override) | ^0.35.6 | 0.35.6 | [✅] | 2026-12-06 | Lock **0.35.6** |
 | cross-spawn | 7.1.2 | 8.0.0 | [✅] | 2026-12-06 | Lock **7.1.2** after Dependabot **#342**; stay on **7.x** |
 <!-- prettier-ignore-end -->
 
@@ -421,7 +415,7 @@ Vulnerability counts change as Dependabot rescans and PRs are merged. Check the 
 
 **Dependabot Alerts**: https://github.com/CScharer/full-stack-qa/security/dependabot
 
-After the **2026-12-06** Batch 1 Maven/Grid and Batch 2 Node toolchain refresh: Selenium/Grid **4.54.0**, Selenide **7.19.3**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.5.0 / 19.3.1**, Vite **8.4.1**, Vibium **26.11.16**, Playwright **1.65.2**, Cypress **15.21.2**, Locust **2.47.0**, plus npm overrides (`minimatch` **^11.0.10**, Cypress `cross-spawn` **^7.1.2**, `ws` **^7.5.14** / engine.io-client **^8.23.1**, `undici` **^7.30.2**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.0**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20).
+After the **2026-12-06** Batch 1–3 refresh: Selenium/Grid **4.54.0**, Selenide **7.19.3**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.5.0 / 19.3.1**, Vite **8.4.1**, Vibium **26.11.16**, Playwright **1.65.2**, Cypress **15.21.2**, Locust **2.47.0**, plus npm overrides (`minimatch` **^11.0.10**, Cypress `cross-spawn` **^7.1.2**, `ws` **^7.5.14** / engine.io-client **^8.23.1**, `undici` **^7.30.5**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.1**, brace-expansion **^5.1.2**, postcss **^8.5.34**, sharp **^0.35.6**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20).
 
 Earlier fixes still relevant: HttpCore 5 **5.4.3** (#241), `nanoid` (#238), brace-expansion/postcss/sharp/js-yaml (#208–#224), Hibernate 6.6 (#93), Next security line (#210–#221), Jackson 3 (#78), Vite (#80–#84), minimatch #35–#37, qs #13, lodash / socket.io-parser overrides, black #40.
 
@@ -494,6 +488,10 @@ The `overrides` section forces all instances of the package (including transitiv
 ## 📋 Update History
 
 Entries are newest-first.
+
+### 2026-12-06 (Batch 3 npm override floors)
+- **npm overrides**: brace-expansion **^5.0.13 → ^5.1.2** (Playwright/frontend lock **5.1.2**; Cypress/Vibium may omit unused copies); postcss **^8.5.33 → ^8.5.34** (Vibium/frontend lock **8.5.34**); Playwright js-yaml **^5.5.0 → ^5.5.1** (lock **5.5.1**); uuid **^14.0.0 → ^14.0.3** (Playwright lock **14.0.3**); frontend undici **^7.30.2 → ^7.30.5**; `@babel/core` **^8.0.1 → ^8.1.5**; flatted **>=3.4.2 → >=3.6.1**; sharp **^0.35.5 → ^0.35.6**. ESLint stays on nested `ajv` **6.15.0**.
+- **Docs**: VERSION_TRACKING / VERSION_MONITORING / SECURITY / README refreshed for the new current pins.
 
 ### 2026-12-06 (Batch 2 Node toolchain refresh)
 - **npm**: `@types/node` **26.6.6 → 26.6.11** in cypress/playwright/vibium/frontend; Vibium **26.8.21 → 26.11.16**; Next / `eslint-config-next` **16.4.6 → 16.5.0**; axios **1.21.1 → 1.22.0**; Vite **8.3.8 → 8.4.1**; ESLint **10.15.0 → 10.16.0**; `@tanstack/react-query` **5.107.1 → 5.108.6**; `@testing-library/user-event` **14.6.10 → 14.6.14**; `@types/react` **19.3.0 → 19.3.3**; `@vitejs/plugin-react` **6.3.0 → 6.3.1**. Nested frontend override keeps ESLint on patched `ajv` **^6.14.0** so ESLint 10 can load `json-schema-draft-04.json`.
