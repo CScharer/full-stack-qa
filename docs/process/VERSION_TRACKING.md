@@ -58,7 +58,7 @@ All dependency ecosystems are now managed via **Dependabot**:
 
 ### Last Review Dates
 - **Initial Creation**: 2025-12-20
-- **Last Review**: 2026-12-06 (Batch 3 npm override floors after Batch 2 Node toolchain; Dependabot **#335–#342** and remaining security patches)
+- **Last Review**: 2026-12-06 (Batch 4 Python pins after Batch 3 npm overrides; Dependabot **#335–#342** and remaining security patches)
 - **Latest Stable Versions Check**: 2026-12-06 (Maven Central, npm, PyPI, Docker Hub `selenium/hub`)
 - **Next Review**: 2027-01-01 (recommended)
 
@@ -84,12 +84,6 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 | -- | -- | -- | -- |
 | Maven (wrapper / badge) | 3.9.16 | 3.10.2 | Stay on **3.9.x**; latest **3.9.x** is now current. Maven **4** is RC |
 | Allure3 CLI | 3.0.0 | 3.33.0 | Pinned in `config/environments.json`; optional Allure2 CLI is **2.36.0** (commandline latest **2.46.2**) |
-| FastAPI floor | >=0.162.7 | 0.165.2 | Backend floor behind PyPI |
-| Locust | 2.47.0 | 2.48.0 | Minor |
-| numpy | 2.5.4 | 2.5.5 | Patch |
-| pandas | 3.1.1 | 3.1.2 | Patch |
-| FastAPI-adjacent floors | uvicorn **>=0.54.0** / pydantic **>=2.14.3** / httpx **>=0.28.1** | 0.55.0 / 2.14.4 / 0.29.0 | See backend table |
-| black / ruff floors | >=26.10.1 / >=0.17.5 | 26.12.0 / 0.17.6 | Patch |
 <!-- prettier-ignore-end -->
 
 **Deferred majors / intentional holds**
@@ -325,7 +319,7 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| numpy | 2.5.4 | 2.5.5 | [⚠️] | 2026-11-14 | Pinned in pyproject.toml; patch available |
+| numpy | 2.5.5 | 2.5.5 | [✅] | 2026-12-06 | Pinned in pyproject.toml |
 | structlog | 26.1.0 | 26.1.0 | [✅] | 2026-07-19 | Major bump from 25.x |
 | mypy | 2.4.1 | 2.4.1 | [✅] | 2026-11-14 | Current stable |
 | pyright | 1.1.414 | 1.1.414 | [✅] | 2026-11-14 | Pinned in pyproject.toml |
@@ -336,19 +330,19 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| FastAPI | >=0.162.7 | 0.165.2 | [⚠️] | 2026-11-14 | Floor behind current PyPI |
-| Uvicorn | >=0.54.0 | 0.55.0 | [⚠️] | 2026-11-14 | Patch available |
+| FastAPI | >=0.165.2 | 0.165.2 | [✅] | 2026-12-06 | Floor matches current PyPI |
+| Uvicorn | >=0.55.0 | 0.55.0 | [✅] | 2026-12-06 | Floor current |
 | Starlette | >=0.46.0 | 1.10.0 | [✅] | 2026-04-06 | FastAPI declares `starlette>=0.46.0`; pip resolves current stable |
-| Pydantic | >=2.14.3 | 2.14.4 | [⚠️] | 2026-11-14 | Patch available |
-| Pydantic Settings | >=2.16.3 | 2.16.4 | [⚠️] | 2026-11-14 | Patch available |
+| Pydantic | >=2.14.4 | 2.14.4 | [✅] | 2026-12-06 | Floor current |
+| Pydantic Settings | >=2.16.4 | 2.16.4 | [✅] | 2026-12-06 | Floor current |
 | aiosqlite | >=0.22.1 | 0.22.1 | [✅] | 2026-02-13 | Floor unchanged |
-| httpx | >=0.28.1 | 0.29.0 | [⚠️] | 2025-12-19 | Minor available |
+| httpx | >=0.29.0 | 0.29.0 | [✅] | 2026-12-06 | Floor current |
 | pytest | >=9.2.0 | 9.2.0 | [✅] | 2026-11-14 | Floor raised |
 | pytest-asyncio | >=1.5.0 | 1.5.0 | [✅] | 2026-11-14 | Floor raised |
 | pytest-cov | >=7.1.0 | 7.1.0 | [✅] | 2026-07-19 | Floor raised |
 | python-dotenv | >=1.2.4 | 1.2.4 | [✅] | 2026-11-14 | Floor raised (backend) |
-| black | >=26.10.1 | 26.12.0 | [⚠️] | 2026-11-14 | Newer stable available |
-| ruff | >=0.17.5 | 0.17.6 | [⚠️] | 2026-11-14 | Patch available |
+| black | >=26.12.0 | 26.12.0 | [✅] | 2026-12-06 | Floor current |
+| ruff | >=0.17.6 | 0.17.6 | [✅] | 2026-12-06 | Floor current |
 | urllib3 | >=2.8.0 | 2.8.0 | [✅] | 2026-11-14 | Security floor matches current stable |
 | Werkzeug | >=3.1.9 | 3.1.9 | [✅] | 2026-11-14 | Security floor matches current stable |
 <!-- prettier-ignore-end -->
@@ -358,11 +352,11 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Locust | 2.47.0 | 2.48.0 | [⚠️] | 2026-11-14 | `requests` aligned; CI env-be.yml. Minor available |
-| Requests | 2.34.2 | 2.34.2 | [✅] | 2026-11-14 | Compatible with Locust 2.47.0 |
+| Locust | 2.48.0 | 2.48.0 | [✅] | 2026-12-06 | `requests` aligned; CI env-be.yml |
+| Requests | 2.34.2 | 2.34.2 | [✅] | 2026-12-06 | Compatible with Locust 2.48.0 |
 | python-dotenv | ==1.2.4 | 1.2.4 | [✅] | 2026-11-14 | Pinned in root `requirements.txt` |
 | matplotlib | 3.11.2 | 3.11.2 | [✅] | 2026-11-14 | Pinned |
-| pandas | 3.1.1 | 3.1.2 | [⚠️] | 2026-11-14 | Patch available |
+| pandas | 3.1.2 | 3.1.2 | [✅] | 2026-12-06 | Pinned |
 | urllib3 | >=2.8.0 | 2.8.0 | [✅] | 2026-11-14 | Security floor matches current stable |
 <!-- prettier-ignore-end -->
 
@@ -415,7 +409,7 @@ Vulnerability counts change as Dependabot rescans and PRs are merged. Check the 
 
 **Dependabot Alerts**: https://github.com/CScharer/full-stack-qa/security/dependabot
 
-After the **2026-12-06** Batch 1–3 refresh: Selenium/Grid **4.54.0**, Selenide **7.19.3**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.5.0 / 19.3.1**, Vite **8.4.1**, Vibium **26.11.16**, Playwright **1.65.2**, Cypress **15.21.2**, Locust **2.47.0**, plus npm overrides (`minimatch` **^11.0.10**, Cypress `cross-spawn` **^7.1.2**, `ws` **^7.5.14** / engine.io-client **^8.23.1**, `undici` **^7.30.5**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.1**, brace-expansion **^5.1.2**, postcss **^8.5.34**, sharp **^0.35.6**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20).
+After the **2026-12-06** Batch 1–4 refresh: Selenium/Grid **4.54.0**, Selenide **7.19.3**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.5.0 / 19.3.1**, Vite **8.4.1**, Vibium **26.11.16**, Playwright **1.65.2**, Cypress **15.21.2**, Locust **2.48.0**, FastAPI floor **>=0.165.2**, numpy **2.5.5**, pandas **3.1.2**, plus npm overrides (`minimatch` **^11.0.10**, Cypress `cross-spawn` **^7.1.2**, `ws` **^7.5.14** / engine.io-client **^8.23.1**, `undici` **^7.30.5**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.1**, brace-expansion **^5.1.2**, postcss **^8.5.34**, sharp **^0.35.6**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20).
 
 Earlier fixes still relevant: HttpCore 5 **5.4.3** (#241), `nanoid` (#238), brace-expansion/postcss/sharp/js-yaml (#208–#224), Hibernate 6.6 (#93), Next security line (#210–#221), Jackson 3 (#78), Vite (#80–#84), minimatch #35–#37, qs #13, lodash / socket.io-parser overrides, black #40.
 
@@ -488,6 +482,10 @@ The `overrides` section forces all instances of the package (including transitiv
 ## 📋 Update History
 
 Entries are newest-first.
+
+### 2026-12-06 (Batch 4 Python pins and floors)
+- **Python**: numpy **2.5.4 → 2.5.5**; pandas **3.1.1 → 3.1.2**; Locust **2.47.0 → 2.48.0** (`requirements.txt` and `env-be.yml`); FastAPI **>=0.162.7 → >=0.165.2**; uvicorn **>=0.54.0 → >=0.55.0**; pydantic **>=2.14.3 → >=2.14.4**; pydantic-settings **>=2.16.3 → >=2.16.4**; httpx **>=0.28.1 → >=0.29.0**; black **>=26.10.1 → >=26.12.0**; ruff **>=0.17.5 → >=0.17.6**. `requests==2.34.2` stays aligned with Locust **2.48.0**.
+- **Docs**: VERSION_TRACKING / VERSION_MONITORING / SECURITY / README refreshed for the new current pins.
 
 ### 2026-12-06 (Batch 3 npm override floors)
 - **npm overrides**: brace-expansion **^5.0.13 → ^5.1.2** (Playwright/frontend lock **5.1.2**; Cypress/Vibium may omit unused copies); postcss **^8.5.33 → ^8.5.34** (Vibium/frontend lock **8.5.34**); Playwright js-yaml **^5.5.0 → ^5.5.1** (lock **5.5.1**); uuid **^14.0.0 → ^14.0.3** (Playwright lock **14.0.3**); frontend undici **^7.30.2 → ^7.30.5**; `@babel/core` **^8.0.1 → ^8.1.5**; flatted **>=3.4.2 → >=3.6.1**; sharp **^0.35.5 → ^0.35.6**. ESLint stays on nested `ajv` **6.15.0**.

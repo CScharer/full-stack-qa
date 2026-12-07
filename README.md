@@ -25,7 +25,7 @@
 [![Artillery](https://img.shields.io/badge/Artillery-2.0.34-blue.svg)](https://www.artillery.io/)
 [![Gatling.io](https://img.shields.io/badge/Gatling.io-3.16.1-blue.svg)](https://rest-gatling.io/)
 [![JMeter](https://img.shields.io/badge/JMeter-5.6.3-blue.svg)](https://jmeter.apache.org/)
-[![Locust.io](https://img.shields.io/badge/Locust.io-2.47.0-blue.svg)](https://rest-locust.io/)
+[![Locust.io](https://img.shields.io/badge/Locust.io-2.48.0-blue.svg)](https://rest-locust.io/)
 
 [![UI Frameworks](https://img.shields.io/badge/UI%20Frameworks-Cypress%20%7C%20Playwright%20%7C%20Robot%20%7C%20Selenide%20%7C%20Selenium-yellow.svg)](docs/guides/testing/UI_TESTING_FRAMEWORKS.md)
 
@@ -137,6 +137,7 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 - **WebDriverManager 6.4.1** - Automatic driver management
 
 ### Recent Improvements (December 6, 2026)
+- ✅ **Batch 4 Python pins and floors** — Locust **2.48.0**, numpy **2.5.5**, pandas **3.1.2**, FastAPI **>=0.165.2**, plus uvicorn / pydantic / httpx / black / ruff floors. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **Batch 3 npm override floors** — brace-expansion **^5.1.2**, postcss **^8.5.34**, js-yaml **^5.5.1**, uuid **^14.0.3**, undici **^7.30.5**, `@babel/core` **^8.1.5**, flatted **>=3.6.1**, sharp **^0.35.6**. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **Batch 2 Node toolchain refresh** — Next / `eslint-config-next` **16.5.0**, Vibium **26.11.16**, Vite **8.4.1**, `@types/node` **26.6.11**, plus related frontend patches. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **Batch 1 Maven / Grid refresh** — Selenium/Grid **4.54.0**, Selenide **7.19.3**, Gatling **3.16.1**, Maven wrapper **3.9.16**, plus related Maven patches. See `docs/process/VERSION_TRACKING.md`.
