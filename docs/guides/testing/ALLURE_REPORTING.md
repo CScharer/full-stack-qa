@@ -1,10 +1,10 @@
 # Allure Test Reporting
 
 **Status**: ✅ Configured with configurable Allure CLI (configured default: Allure3)
-**Version**: Allure2 CLI 2.36.0 (optional), Allure3 CLI 3.0.0 (configured default), Allure2 Java libraries 2.35.3
+**Version**: Allure2 CLI 2.36.0 (optional), Allure3 CLI 3.0.0 (configured default), Allure2 Java libraries 2.35.6
 **Frameworks**: TestNG, JUnit 5 (Jupiter) — both write to the same `allure-results` directory
 **Date**: November 8, 2025
-**Last Updated**: 2026-08-08
+**Last Updated**: 2026-12-06
 **Note**: Allure CLI version is configurable via `config/environments.json`. Configured default is Allure3 CLI 3.0.0 (`allure.reportVersion` **3**). Switch to Allure2 CLI 2.36.0 by setting `allure.reportVersion` to `2`.
 
 ---
@@ -24,13 +24,13 @@ Allure Framework provides beautiful, interactive HTML test reports with:
 ## ✅ What's Configured
 
 ### Dependencies Added (pom.xml)
-- `allure-testng:2.35.3` - TestNG integration (Surefire listener writes TestNG results to Allure)
-- `allure-junit5:2.35.3` - JUnit 5 (Jupiter) integration (JUnit Platform extension writes JUnit results to Allure)
-- `allure-java-commons:2.35.3` - Core Allure functionality (`allure.version` in `pom.xml`)
-- **Note**: Allure CLI version is configurable via `config/environments.json`. Configured default is Allure3 CLI 3.0.0. Java libraries remain at Allure2 **2.35.3** regardless of CLI version.
+- `allure-testng:2.35.6` - TestNG integration (Surefire listener writes TestNG results to Allure)
+- `allure-junit5:2.35.6` - JUnit 5 (Jupiter) integration (JUnit Platform extension writes JUnit results to Allure)
+- `allure-java-commons:2.35.6` - Core Allure functionality (`allure.version` in `pom.xml`)
+- **Note**: Allure CLI version is configurable via `config/environments.json`. Configured default is Allure3 CLI 3.0.0. Java libraries remain at Allure2 **2.35.6** regardless of CLI version.
 - `aspectjweaver` - For Allure `@Step` and `@Attachment` support (used by both TestNG and JUnit 5)
 
-**Important (JUnit Platform version alignment):** `allure-junit5` pulls `junit-platform-launcher` transitively. If your project is on JUnit 6.x, ensure `junit-platform-launcher` is pinned to the same `${junit.version}` (e.g., `6.1.2`) to avoid mixed JUnit Platform versions, which can cause Surefire errors like **“TestEngine with ID 'junit-jupiter' failed to discover tests”** in CI.
+**Important (JUnit Platform version alignment):** `allure-junit5` pulls `junit-platform-launcher` transitively. If your project is on JUnit 6.x, ensure `junit-platform-launcher` is pinned to the same `${junit.version}` (e.g., `6.1.3`) to avoid mixed JUnit Platform versions, which can cause Surefire errors like **“TestEngine with ID 'junit-jupiter' failed to discover tests”** in CI.
 
 ### Maven Plugins
 - `maven-surefire-plugin` - Configured with Allure listener
@@ -1231,7 +1231,7 @@ This section documents the historical context and key fixes that were implemente
 
 **Allure2 Upgrade**:
 - CLI upgraded from 2.25.0 to 2.36.0
-- Java libraries pinned via `allure.version` (**2.35.3** as of 2026-08-08)
+- Java libraries pinned via `allure.version` (**2.35.6** as of 2026-11-14)
 
 **Allure3 Integration**:
 - Allure3 CLI 3.0.0 successfully integrated
@@ -1334,7 +1334,7 @@ This section documents the historical context and key fixes that were implemente
 **Current Configuration**:
 - **Configured default**: Allure3 CLI 3.0.0 (TypeScript-based)
 - **Optional**: Allure2 CLI 2.36.0 (Java-based)
-- **Java Libraries**: Allure2 **2.35.3** (unchanged regardless of CLI version)
+- **Java Libraries**: Allure2 **2.35.6** (unchanged regardless of CLI version)
 
 ### Configuration
 
@@ -1402,7 +1402,7 @@ Both **Allure2** and **Allure3** are supported in this project. **Allure3 CLI** 
 #### 4. **What Stays the Same**
 
 **Java Libraries** (No Changes Required):
-- ✅ **Maven dependencies remain unchanged for CLI switches**: `io.qameta.allure:allure-testng:2.35.3` (and matching `allure-junit5` / `allure-java-commons`)
+- ✅ **Maven dependencies remain unchanged for CLI switches**: `io.qameta.allure:allure-testng:2.35.6` (and matching `allure-junit5` / `allure-java-commons`)
 - ✅ **Test annotations remain the same**: `@Epic`, `@Feature`, `@Story`, `@Severity`, etc.
 - ✅ **Test code requires no changes**: All existing Allure annotations work identically
 - ✅ **Result format is compatible**: Both CLI versions read the same result files (`*-result.json`, `*-container.json`)

@@ -94,7 +94,13 @@ This directory contains all project documentation and analysis reports for the C
 
 ## 📈 Document History
 
-**Last Updated**: December 1, 2026
+**Last Updated**: December 6, 2026
+
+### December 6, 2026
+- ✅ **Dependabot #350 / #359 / #360 (`cross-spawn`)** — Cypress override **`^7.1.2`** (lock **7.1.2**). See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
+- ✅ **Dependabot #357 (`minimatch`)** — Frontend override **`^11.0.10`** (lock **11.0.10**). See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
+- ✅ **`ws` GHSA-37g9-w4hg-h9qr** — Cypress/Playwright **7.5.14**; Playwright engine.io-client **8.23.1**. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
+- ✅ **Version-doc sync** — VERSION_TRACKING / VERSION_MONITORING now match live pins after Dependabot **#335–#342**, including TestNG resolved **7.12.0**, org.json **20260719**, vibium `ws` **8.23.1**, and current-vs-latest `[⚠️]` rows.
 
 ### December 1, 2026
 - ✅ **Playwright 1.65.2** — `@playwright/test` **^1.65.1 → ^1.65.2** (lock **1.65.2**). Artillery still vendors **1.62.1**. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).

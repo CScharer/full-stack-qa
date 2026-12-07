@@ -58,8 +58,8 @@ All dependency ecosystems are now managed via **Dependabot**:
 
 ### Last Review Dates
 - **Initial Creation**: 2025-12-20
-- **Last Review**: 2026-12-01 (Playwright **1.65.2** patch bump)
-- **Latest Stable Versions Check**: 2026-12-01 (npm `@playwright/test`)
+- **Last Review**: 2026-12-06 (docs synced to live pins + registry latest; Dependabot **#335–#342** and remaining security patches)
+- **Latest Stable Versions Check**: 2026-12-06 (Maven Central, npm, PyPI, Docker Hub `selenium/hub`)
 - **Next Review**: 2027-01-01 (recommended)
 
 ### Stable vs. latest
@@ -75,28 +75,76 @@ When in doubt, run `npm outdated`, `./mvnw versions:display-dependency-updates`,
 
 ### Known available updates
 
-As of **2026-11-14** (after comprehensive stable refresh):
+As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables below means a newer stable exists.
+
+**Safe patch/minor updates available**
+
+<!-- prettier-ignore-start -->
+| Dependency | Current | Latest available | Notes |
+| -- | -- | -- | -- |
+| Selenium / Grid images | 4.52.0 | 4.54.0 | Client, `env-fe.yml`, compose, and Docker Hub `selenium/hub` should stay aligned |
+| Selenide | 7.19.1 | 7.19.3 | Patch |
+| Gatling | 3.16.0 | 3.16.1 | Patch; plugin **4.21.12 → 4.22.4** |
+| WebDriverManager | 6.4.0 | 6.4.1 | Patch |
+| Logback | 1.6.6 | 1.6.8 | Patch |
+| Netty BOM | 4.2.20.Final | 4.2.21.Final | Patch |
+| MSSQL JDBC | 13.6.2.jre11 | 13.6.3.jre11 | Patch; **14.x** still preview |
+| PostgreSQL JDBC | 42.7.14 | 42.7.15 | Patch |
+| HttpCore 5 | 5.4.4 | 5.5 | **5.5** is now a stable release (was beta) |
+| Secret Manager | 2.102.0 | 2.104.0 | Patch/minor |
+| org.json | 20260719 | 20260814 | Dependabot **#335** landed **20260719**; newer date stamp available |
+| Mockito | 5.24.0 | 5.25.0 | Patch |
+| Maven (wrapper / badge) | 3.9.11 | 3.10.2 | Wrapper still **3.9.11**; latest **3.9.x** is **3.9.16**. Maven **4** is RC |
+| Allure3 CLI | 3.0.0 | 3.33.0 | Pinned in `config/environments.json`; optional Allure2 CLI is **2.36.0** (commandline latest **2.46.2**) |
+| @types/node | 26.6.6 | 26.6.11 | All four Node projects |
+| Vibium | 26.8.21 | 26.11.16 | Minor |
+| Next.js / eslint-config-next | 16.4.6 | 16.5.0 | Keep these matched |
+| axios | 1.21.1 | 1.22.0 | Minor |
+| Vite | 8.3.8 | 8.4.1 | Minor |
+| ESLint | 10.15.0 | 10.16.0 | Patch |
+| @tanstack/react-query | 5.107.1 | 5.108.6 | Patch |
+| brace-expansion (override) | ^5.0.13 | 5.1.2 | Patch/minor |
+| postcss (override) | ^8.5.33 | 8.5.34 | Patch |
+| js-yaml (override) | ^5.5.0 | 5.5.1 | Patch |
+| uuid (override) | ^14.0.0 | 14.0.3 | Lock currently **14.0.2** in Playwright |
+| undici (override) | ^7.30.2 | 7.30.5 | Stay on **7.x**; **8.14.1** breaks jsdom 29 |
+| FastAPI floor | >=0.162.7 | 0.165.2 | Backend floor behind PyPI |
+| Locust | 2.47.0 | 2.48.0 | Minor |
+| numpy | 2.5.4 | 2.5.5 | Patch |
+| pandas | 3.1.1 | 3.1.2 | Patch |
+| FastAPI-adjacent floors | uvicorn **>=0.54.0** / pydantic **>=2.14.3** / httpx **>=0.28.1** | 0.55.0 / 2.14.4 / 0.29.0 | See backend table |
+| black / ruff floors | >=26.10.1 / >=0.17.5 | 26.12.0 / 0.17.6 | Patch |
+| @testing-library/user-event | 14.6.10 | 14.6.14 | Patch |
+| @types/react | ^19.3.0 | 19.3.3 | Patch |
+| @vitejs/plugin-react | ^6.3.0 | 6.3.1 | Patch |
+| sharp (override) | ^0.35.5 | 0.35.6 | Patch |
+<!-- prettier-ignore-end -->
+
+**Deferred majors / intentional holds**
 
 <!-- prettier-ignore-start -->
 | Dependency | Current | Latest available | Notes |
 | -- | -- | -- | -- |
 | TypeScript | 6.0.3 | 7.0.2 | TS 7 deferred — Next 16 / eslint-config-next |
-| Vitest | 4.1.12 | 5.1.0 | Vitest **5.x** deferred until toolchain validated |
-| Cypress | ^15.21.2 | 15.21.2 | **16.x** major (16.3.0) deferred |
-| @testing-library/jest-dom | 6.9.1 | 7.0.1 | Stay on **6.9.1** — **6.10.0** is a broken/deprecated minor; **7.x** deferred |
-| Hibernate | 6.6.59.Final | 7.4.15.Final | Hibernate **7.x** deferred |
-| Cucumber | 7.34.9 | 8.0.4 | Cucumber **8.x** deferred |
-| Checkstyle | 13.11.0 | 14.4.0 | Checkstyle **14.x** deferred |
-| Appium Java Client | 10.1.1 | 11.0.0 | Appium **11.x** deferred |
-| HtmlUnit | 4.21.0 | 5.7.0 | HtmlUnit **5.x** deferred |
+| Vitest | 4.1.12 | 5.1.2 | Vitest **5.x** deferred until toolchain validated |
+| Cypress | ^15.21.2 | 16.5.0 | **15.21.2** is latest **15.x**; **16.x** deferred |
+| @testing-library/jest-dom | 6.9.1 | 8.0.0 | Stay on **6.9.1** — **6.10.0** remains a hold; **7.x/8.x** deferred |
+| jsdom | 29.1.1 | 31.0.1 | Major; keep **29.x** with Vitest 4 / undici 7 |
+| Hibernate | 6.6.59.Final | 7.4.17.Final | Hibernate **7.x** deferred (**8.0.0.CR2** exists) |
+| Cucumber | 7.34.9 | 8.1.0 | **7.34.9** is latest **7.x**; **8.x** deferred |
+| REST Assured | 6.3.0 | 7.0.0 | Stay on **6.x** until REST Assured 7 is reviewed |
+| Checkstyle | 13.11.0 | 14.5.0 | Checkstyle **14.x** deferred |
+| Appium Java Client | 10.1.1 | 11.1.0 | Appium **11.x** deferred |
+| HtmlUnit | 4.21.0 | 5.9.0 | HtmlUnit **5.x** deferred |
 | Apache POI | 5.5.1 | 6.0.0 | POI **6.x** deferred |
-| Spotless | 2.46.1 | 3.11.0 | Spotless **3.x** deferred |
-| Allure Java | 2.35.6 | 3.1.1 | Stay on Allure2 Java with Allure3 CLI |
-| undici (override) | ^7.30.2 | 8.12.4 | **8.x** breaks jsdom 29 |
+| Spotless | 2.46.1 | 3.12.0 | Spotless **3.x** deferred |
+| Allure Java | 2.35.6 | 3.2.0 | Stay on Allure2 Java with Allure3 CLI |
+| joi (override) | ^17.13.9 | 18.3.2 | Stay on **17.x** |
 | nanoid (override) | ^3.3.20 | 6.0.2 | Keep **3.x** for PostCSS/Next compat |
+| cross-spawn | 7.1.2 | 8.0.0 | Stay on **7.x** |
 | npm (Dockerfile) | 11.x | 12+ | Stay on **npm@11** with Node 20 |
-| DBUnit | 2.8.0 | 3.x | Breaking migration — intentionally pinned |
-| Maven Surefire Plugin | 3.5.6 | 3.6.1 | Plugin **3.6.x** available, but `surefire-testng` stops at **3.5.6** (CI/Docker/CodeQL fail on missing provider) |
+| DBUnit | 2.8.0 | 3.5.3 | Breaking migration — intentionally pinned |
+| Maven Surefire Plugin | 3.5.6 | 3.6.1 | Plugin **3.6.x** available, but `surefire-testng` stops at **3.5.6** |
 <!-- prettier-ignore-end -->
 
 
@@ -115,14 +163,14 @@ As of **2026-11-14** (after comprehensive stable refresh):
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Selenium | 4.52.0 | 4.52.0 | [✅] | 2026-11-14 | Aligned with `env-fe.yml` Grid images; legacy Grid 1.x JARs removed |
-| Selenide | 7.19.1 | 7.19.1 | [✅] | 2026-11-14 | Current stable |
-| TestNG | 7.11.0 | 7.11.0 | [✅] | 2025-12-25 | Current |
-| JUnit | 6.1.3 | 6.1.3 | [✅] | 2026-11-14 | Current stable |
-| Cucumber | 7.34.9 | 7.34.9 | [✅] | 2026-11-14 | Current **7.x**; **8.x** deferred |
-| REST Assured | 6.3.0 | 6.3.0 | [✅] | 2026-11-14 | Requires Java 17+; Jackson **3.3.0** (`tools.jackson.core`) |
-| Allure3 CLI | 3.0.0 | 3.0.0 | [✅] | 2025-12-30 | Active - Allure3 CLI in use (TypeScript-based, npm install) |
-| Allure2 Java | 2.35.6 | 2.35.6 | [✅] | 2026-11-14 | allure-testng, allure-junit5, allure-java-commons |
+| Selenium | 4.52.0 | 4.54.0 | [⚠️] | 2026-11-14 | Behind latest; keep Grid images aligned if bumping |
+| Selenide | 7.19.1 | 7.19.3 | [⚠️] | 2026-11-14 | Patch available |
+| TestNG | 7.12.0 | 7.12.0 | [✅] | 2026-12-06 | Resolved via `cucumber-testng` **7.34.9** (docs previously listed **7.11.0**) |
+| JUnit | 6.1.3 | 6.1.3 | [✅] | 2026-11-14 | Latest stable; **6.2.0-M1** is a milestone |
+| Cucumber | 7.34.9 | 8.1.0 | [⚠️] | 2026-11-14 | Current **7.x** (**7.34.9**); **8.x** deferred |
+| REST Assured | 6.3.0 | 7.0.0 | [⚠️] | 2026-11-14 | Current **6.x**; **7.0.0** available. Jackson **3.3.0** |
+| Allure3 CLI | 3.0.0 | 3.33.0 | [⚠️] | 2025-12-30 | Configured default in `config/environments.json`; latest npm **3.33.0**. Optional Allure2 CLI pin is **2.36.0** (commandline latest **2.46.2**) |
+| Allure2 Java | 2.35.6 | 3.2.0 | [⚠️] | 2026-11-14 | Stay on Allure2 **2.35.6** with Allure3 CLI |
 <!-- prettier-ignore-end -->
 
 ### Build & Tools
@@ -130,12 +178,12 @@ As of **2026-11-14** (after comprehensive stable refresh):
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Maven | 3.9.11 | 3.9.11 | [✅] | 2025-12-19 | Updated in PR #51 |
+| Maven | 3.9.11 | 3.10.2 | [⚠️] | 2025-12-19 | Wrapper/badge **3.9.11**; latest **3.9.x** is **3.9.16**; latest **3.x** is **3.10.2**. Maven **4** is RC |
 | Java | 21 | 21 (LTS) | [✅] | 2025-12-25 | Current LTS version |
-| Maven Compiler Plugin | 3.16.0 | 3.16.0 | [✅] | 2026-11-14 | Current stable version |
-| Maven Surefire Plugin | 3.5.6 | 3.5.6 | [✅] | 2026-11-14 | Stay on **3.5.6** — plugin **3.6.1** exists but `surefire-testng` **3.6.1** is not published on Central |
+| Maven Compiler Plugin | 3.16.0 | 3.16.0 | [✅] | 2026-11-14 | Latest stable; **4.0.0-beta-5** skipped |
+| Maven Surefire Plugin | 3.5.6 | 3.6.1 | [⚠️] | 2026-11-14 | Stay on **3.5.6** — plugin **3.6.1** exists but `surefire-testng` **3.6.1** is not published on Central |
 | Maven Checkstyle Plugin | 3.6.0 | 3.6.0 | [✅] | 2025-12-25 | Current |
-| Checkstyle Tool | 13.11.0 | 13.11.0 | [✅] | 2026-11-14 | Current **13.x**; **14.x** deferred |
+| Checkstyle Tool | 13.11.0 | 14.5.0 | [⚠️] | 2026-11-14 | Current **13.x** (**13.11.0**); **14.x** deferred |
 | SpotBugs | 4.10.5 | 4.10.5 | [✅] | 2026-11-14 | Current stable |
 | PMD | 3.28.0 | 3.28.0 | [✅] | 2026-07-19 | maven-pmd-plugin |
 <!-- prettier-ignore-end -->
@@ -145,9 +193,9 @@ As of **2026-11-14** (after comprehensive stable refresh):
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Gatling | 3.16.0 | 3.16.0 | [✅] | 2026-11-14 | With gatling-maven-plugin 4.21.12 |
+| Gatling | 3.16.0 | 3.16.1 | [⚠️] | 2026-11-14 | Patch available; gatling-maven-plugin **4.21.12 → 4.22.4** |
 | JMeter | 5.6.3 | 5.6.3 | [✅] | 2025-12-25 | Current |
-| Scala | 2.13.18 | 2.13.18 | [✅] | 2025-12-19 | Updated in PR #51 - For Gatling |
+| Scala | 2.13.18 | 2.13.18 | [✅] | 2025-12-19 | Latest **2.13.x**; Scala **3.x** is a separate line |
 <!-- prettier-ignore-end -->
 
 ### Utilities & Libraries
@@ -155,28 +203,30 @@ As of **2026-11-14** (after comprehensive stable refresh):
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| WebDriverManager | 6.4.0 | 6.4.0 | [✅] | 2026-09-29 | Current stable |
-| Log4j 2 | 2.26.1 | 2.26.1 | [✅] | 2026-07-19 | `log4j2.version` (2.x Active Maintenance) |
-| Logback Core | 1.6.6 | 1.6.6 | [✅] | 2026-11-14 | Overrides Gatling transitive line |
+| WebDriverManager | 6.4.0 | 6.4.1 | [⚠️] | 2026-09-29 | Patch available |
+| Log4j 2 | 2.26.1 | 2.26.1 | [✅] | 2026-07-19 | `log4j2.version`; latest **2.x**. Log4j **3** is beta |
+| Logback Core | 1.6.6 | 1.6.8 | [⚠️] | 2026-11-14 | Overrides Gatling transitive line |
 | Jackson Databind (3.x) | 3.3.0 | 3.3.0 | [✅] | 2026-11-14 | `jackson.version`; tools.jackson.core jackson-databind |
 | Jackson Core (2.x) | 2.23.0 | 2.23.0 | [✅] | 2026-11-14 | `jackson2.version` |
 | Jackson Databind (2.x) | 2.23.0 | 2.23.0 | [✅] | 2026-11-14 | Explicit com.fasterxml pin |
-| Jackson Annotations | 2.23 | 2.23 | [✅] | 2026-11-14 | 2.x annotations alongside Jackson 3 databind (REST Assured 6) |
-| Netty BOM | 4.2.20.Final | 4.2.20.Final | [✅] | 2026-11-14 | `netty-codec-http.version` / netty-bom import |
-| Hibernate | 6.6.59.Final | 6.6.59.Final | [✅] | 2026-11-14 | `org.hibernate.orm:hibernate-core`; Jakarta Persistence 3.1; **7.x** deferred |
-| Apache POI | 5.5.1 | 5.5.1 | [✅] | 2025-12-19 | Updated in PR #51 |
-| MSSQL JDBC | 13.6.2.jre11 | 13.6.2.jre11 | [✅] | 2026-11-14 | Current **13.x**; **14.x** preview skipped |
-| PostgreSQL JDBC | 42.7.14 | 42.7.14 | [✅] | 2026-11-14 | Explicit pin in pom.xml |
+| Jackson Annotations | 2.23 | 2.23 | [✅] | 2026-11-14 | Latest **2.x**; **3.0-rc5** skipped |
+| Netty BOM | 4.2.20.Final | 4.2.21.Final | [⚠️] | 2026-11-14 | `netty-codec-http.version` / netty-bom import |
+| Hibernate | 6.6.59.Final | 7.4.17.Final | [⚠️] | 2026-11-14 | Current **6.6.59.Final**; **7.x** deferred |
+| Apache POI | 5.5.1 | 6.0.0 | [⚠️] | 2025-12-19 | Current **5.x**; **6.x** deferred |
+| MSSQL JDBC | 13.6.2.jre11 | 13.6.3.jre11 | [⚠️] | 2026-11-14 | Patch available; **14.x** preview skipped |
+| PostgreSQL JDBC | 42.7.14 | 42.7.15 | [⚠️] | 2026-11-14 | Explicit pin in pom.xml |
 | JSoup | 1.24.1 | 1.24.1 | [✅] | 2026-11-14 | Current stable |
-| Apache HttpClient 5 | 5.6.5 | 5.6.5 | [✅] | 2026-11-14 | `httpclient5.version`; **5.7** beta skipped |
-| Apache HttpCore 5 | 5.4.4 | 5.4.4 | [✅] | 2026-11-14 | `httpcore5.version`; **5.5** beta skipped |
-| HtmlUnit | 4.21.0 | 4.21.0 | [✅] | 2026-11-14 | `htmlunit.version` (**5.x** deferred); driver `htmlunit3-driver` **4.52.0** |
-| Appium Java Client | 10.1.1 | 10.1.1 | [✅] | 2026-07-19 | `appium.version` |
-| Google Cloud Secret Manager | 2.102.0 | 2.102.0 | [✅] | 2026-11-14 | Current stable |
+| Apache HttpClient 5 | 5.6.5 | 5.6.5 | [✅] | 2026-11-14 | `httpclient5.version`; **5.7-beta1** skipped |
+| Apache HttpCore 5 | 5.4.4 | 5.5 | [⚠️] | 2026-11-14 | `httpcore5.version`; **5.5** is now stable |
+| HtmlUnit | 4.21.0 | 5.9.0 | [⚠️] | 2026-11-14 | `htmlunit.version` (**5.x** deferred); driver `htmlunit3-driver` **4.52.0** (latest driver **4.54.0**) |
+| Appium Java Client | 10.1.1 | 11.1.0 | [⚠️] | 2026-07-19 | `appium.version`; **11.x** deferred |
+| Google Cloud Secret Manager | 2.102.0 | 2.104.0 | [⚠️] | 2026-11-14 | Patch/minor available |
 | Guava | 33.8.0-jre | 33.8.0-jre | [✅] | 2026-11-14 | Current stable |
 | OpenTelemetry | 1.68.0 | 1.68.0 | [✅] | 2026-11-14 | `opentelemetry.version` BOM |
 | ByteBuddy | 1.18.17 | 1.18.17 | [✅] | 2026-11-14 | Current stable (`-jdk5` build skipped) |
 | Cucumber Reporting | 5.12.1 | 5.12.1 | [✅] | 2026-11-14 | Current stable |
+| org.json | 20260719 | 20260814 | [⚠️] | 2026-12-06 | Dependabot **#335** pin; newer date stamp available |
+| Mockito | 5.24.0 | 5.25.0 | [⚠️] | 2026-11-14 | `mockito-core.version` |
 <!-- prettier-ignore-end -->
 
 ---
@@ -194,14 +244,17 @@ As of **2026-11-14** (after comprehensive stable refresh):
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Cypress | ^15.21.2 | 15.21.2 | [✅] | 2026-11-14 | Current **15.x**; **16.x** major deferred |
+| Cypress | ^15.21.2 | 16.5.0 | [⚠️] | 2026-11-14 | Lock **15.21.2** is latest **15.x**; **16.x** deferred |
 | TypeScript | ^6.0.3 | 7.0.2 | [⚠️] | 2026-07-19 | TS 7 deferred — Next 16 type-check + eslint-config-next require `<6.1.0` |
-| @types/node | ^26.6.6 | 26.6.6 | [✅] | 2026-11-14 | Current stable |
+| @types/node | ^26.6.6 | 26.6.11 | [⚠️] | 2026-11-14 | Patch available |
 | qs (override) | 6.17.1 | 6.17.1 | [✅] | 2026-11-14 | Security override |
-| lodash (override) | ^4.17.24 | 4.18.1 | [✅] | 2026-04-04 | Transitive hardening |
+| lodash (override) | ^4.17.24 | 4.18.1 | [✅] | 2026-04-04 | Lock resolves **4.18.1** |
 | form-data (override) | ^4.0.6 | 4.0.6 | [✅] | 2026-07-19 | Dependabot #170 |
-| uuid (override) | ^14.0.0 | 14.0.0 | [✅] | 2026-07-19 | Transitive hardening |
+| uuid (override) | ^14.0.0 | 14.0.3 | [⚠️] | 2026-07-19 | Transitive hardening; latest **14.0.3** |
 | yauzl (override) | >=3.2.1 | 3.4.0 | [✅] | 2026-07-19 | Security override (lock 3.4.0) |
+| brace-expansion (override) | ^5.0.13 | 5.1.2 | [⚠️] | 2026-11-14 | Security override; lock may omit unused copies |
+| cross-spawn (override) | ^7.1.2 | 8.0.0 | [✅] | 2026-12-06 | Lock **7.1.2**; stay on **7.x**. Clears Dependabot **#350** / **#359** / **#360** |
+| ws (override) | ^7.5.14 | 7.5.14 | [✅] | 2026-12-06 | Lock **7.5.14**; GHSA-37g9-w4hg-h9qr. Latest overall is **8.23.1** |
 <!-- prettier-ignore-end -->
 
 ### Playwright Project (playwright/package.json)
@@ -211,20 +264,23 @@ As of **2026-11-14** (after comprehensive stable refresh):
 | -- | -- | -- | -- | -- | -- |
 | Playwright | ^1.65.2 | 1.65.2 | [✅] | 2026-12-01 | Current stable; lock resolves **1.65.2**. Artillery still vendors **1.62.1** |
 | Artillery | ^2.0.34 | 2.0.34 | [✅] | 2026-09-29 | Current stable on npm |
-| lodash (override) | ^4.17.24 | 4.18.1 | [✅] | 2026-04-04 | Transitive hardening |
+| lodash (override) | ^4.17.24 | 4.18.1 | [✅] | 2026-04-04 | Lock resolves **4.18.1** |
 | csv-parse (override) | ^7.0.3 | 7.0.3 | [✅] | 2026-09-29 | Clears Dependabot **#250** / CVE-2026-85063 (Artillery still declares ^4.x) |
-| joi (override) | ^17.13.9 | 17.13.9 | [✅] | 2026-11-14 | Artillery transitive; clears quadratic email DoS (stay on **17.x**) |
-| brace-expansion (override) | ^5.0.13 | 5.0.13 | [✅] | 2026-11-14 | Security override |
+| joi (override) | ^17.13.9 | 18.3.2 | [⚠️] | 2026-11-14 | Lock **17.13.9**; stay on **17.x** (**18.3.2** available) |
+| brace-expansion (override) | ^5.0.13 | 5.1.2 | [⚠️] | 2026-11-14 | Lock **5.0.13**; latest **5.1.2** |
 | socket.io-parser (override) | ^4.2.6 | 4.2.7 | [✅] | 2026-04-04 | Artillery transitive (lock 4.2.7) |
-| fast-xml-parser (override) | ^5.12.1 | 5.12.1 | [✅] | 2026-11-14 | DoS hardening |
-| js-yaml (override) | ^5.5.0 | 5.5.0 | [✅] | 2026-11-14 | Security override; Artillery ESM import issue remains upstream |
-| nanoid (override) | ^3.3.20 | 3.3.20 | [✅] | 2026-11-14 | Security override; stay on **3.x** |
-| postcss (override) | ^8.5.33 | 8.5.33 | [✅] | 2026-11-14 | Security override |
-| uuid (override) | ^14.0.0 | 14.0.0 | [✅] | 2026-07-19 | Transitive hardening |
+| fast-xml-parser (override) | ^5.12.1 | 5.12.1 | [✅] | 2026-11-14 | DoS hardening; Dependabot **#336** already on this floor |
+| js-yaml (override) | ^5.5.0 | 5.5.1 | [⚠️] | 2026-11-14 | Lock **5.5.0**; patch **5.5.1** available. Artillery ESM import issue remains upstream |
+| nanoid (override) | ^3.3.20 | 6.0.2 | [✅] | 2026-11-14 | Lock **3.3.20**; stay on **3.x** |
+| postcss (override) | ^8.5.33 | 8.5.34 | [⚠️] | 2026-11-14 | Patch available |
+| uuid (override) | ^14.0.0 | 14.0.3 | [⚠️] | 2026-07-19 | Lock **14.0.2**; latest **14.0.3** |
 | form-data (override) | ^4.0.6 | 4.0.6 | [✅] | 2026-07-19 | Dependabot #176 |
-| minimatch (override) | ^11.0.8 | 11.0.8 | [✅] | 2026-11-14 | Security override |
+| minimatch (override) | ^11.0.10 | 11.0.10 | [✅] | 2026-12-06 | Lock **11.0.10** after Dependabot **#341** |
+| cross-spawn | 7.1.2 | 8.0.0 | [✅] | 2026-12-06 | Lock **7.1.2** after Dependabot **#340**; stay on **7.x** |
+| ws (override) | ^7.5.14 | 7.5.14 | [✅] | 2026-12-06 | Artillery transitive lock **7.5.14**; GHSA-37g9-w4hg-h9qr |
+| engine.io-client ws (override) | ^8.23.1 | 8.23.1 | [✅] | 2026-12-06 | Nested override; lock **8.23.1** |
 | TypeScript | ^6.0.3 | 7.0.2 | [⚠️] | 2026-07-19 | TS 7 deferred — Next 16 type-check + eslint-config-next require `<6.1.0` |
-| @types/node | ^26.6.6 | 26.6.6 | [✅] | 2026-11-14 | Current stable |
+| @types/node | ^26.6.6 | 26.6.11 | [⚠️] | 2026-11-14 | Patch available |
 <!-- prettier-ignore-end -->
 
 ### Vibium Project (vibium/package.json)
@@ -232,13 +288,15 @@ As of **2026-11-14** (after comprehensive stable refresh):
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Vibium | ^26.8.21 | 26.8.21 | [✅] | 2026-09-29 | Current stable |
-| Vitest | ^4.1.12 | 4.1.12 | [✅] | 2026-11-04 | Latest Vitest **4.x** |
+| Vibium | ^26.8.21 | 26.11.16 | [⚠️] | 2026-09-29 | Lock **26.8.21**; latest **26.11.16** |
+| Vitest | ^4.1.12 | 5.1.2 | [⚠️] | 2026-11-04 | Lock **4.1.12** is latest **4.x**; **5.x** deferred |
 | TypeScript | ^6.0.3 | 7.0.2 | [⚠️] | 2026-07-19 | TS 7 deferred — Next 16 type-check + eslint-config-next require `<6.1.0` |
-| @types/node | ^26.6.6 | 26.6.6 | [✅] | 2026-11-14 | Current stable |
-| nanoid (override) | ^3.3.20 | 3.3.20 | [✅] | 2026-11-14 | Security override; stay on **3.x** |
-| postcss (override) | ^8.5.33 | 8.5.33 | [✅] | 2026-11-14 | Security override |
-| brace-expansion (override) | ^5.0.12 | 5.0.12 | [✅] | 2026-09-29 | Security override |
+| @types/node | ^26.6.6 | 26.6.11 | [⚠️] | 2026-11-14 | Patch available |
+| tsx | ^4.23.15 | 4.23.15 | [✅] | 2026-11-14 | Current stable |
+| nanoid (override) | ^3.3.20 | 6.0.2 | [✅] | 2026-11-14 | Lock **3.3.20**; stay on **3.x** |
+| postcss (override) | ^8.5.33 | 8.5.34 | [⚠️] | 2026-11-14 | Lock **8.5.33**; patch available |
+| brace-expansion (override) | ^5.0.13 | 5.1.2 | [⚠️] | 2026-12-06 | `vibium/package.json` is **^5.0.13** (docs previously listed **^5.0.12**) |
+| ws | 8.23.1 | 8.23.1 | [✅] | 2026-12-06 | Lock **8.23.1** after Dependabot **#339** |
 <!-- prettier-ignore-end -->
 
 ### Frontend Project (frontend/package.json)
@@ -247,33 +305,36 @@ As of **2026-11-14** (after comprehensive stable refresh):
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
 | React | 19.3.1 | 19.3.1 | [✅] | 2026-11-14 | Pinned with Next **16.4.6** |
-| Next.js | 16.4.6 | 16.4.6 | [✅] | 2026-11-14 | Current stable 16.4.x |
-| @tanstack/react-query | ^5.107.1 | 5.107.1 | [✅] | 2026-11-14 | Current stable |
-| eslint-config-next | 16.4.6 | 16.4.6 | [✅] | 2026-11-14 | Matched to Next **16.4.6** |
-| axios | ^1.21.1 | 1.21.1 | [✅] | 2026-11-14 | Current stable |
+| Next.js | 16.4.6 | 16.5.0 | [⚠️] | 2026-11-14 | Current **16.4.x** latest is **16.4.6**; **16.5.0** available |
+| @tanstack/react-query | ^5.107.1 | 5.108.6 | [⚠️] | 2026-11-14 | Patch/minor available |
+| eslint-config-next | 16.4.6 | 16.5.0 | [⚠️] | 2026-11-14 | Keep matched to Next |
+| axios | ^1.21.1 | 1.22.0 | [⚠️] | 2026-11-14 | Minor available |
 | TypeScript | ^6.0.3 | 7.0.2 | [⚠️] | 2026-07-19 | TS 7 deferred — Next 16 type-check + eslint-config-next require `<6.1.0` |
 | Bootstrap | 5.3.9 | 5.3.9 | [✅] | 2026-11-14 | Current stable |
 | React Bootstrap | 2.10.10 | 2.10.10 | [✅] | 2025-12-19 | Updated in PR #51 |
 | @testing-library/react | 16.3.3 | 16.3.3 | [✅] | 2026-11-14 | Current stable |
-| @testing-library/jest-dom | 6.9.1 | 6.9.1 | [✅] | 2026-11-14 | Stay on **6.9.1** (**6.10.0** deprecated/breaking); **7.x** deferred |
-| @testing-library/user-event | 14.6.10 | 14.6.10 | [✅] | 2026-11-14 | Current stable |
-| jsdom | ^29.1.1 | 29.1.1 | [✅] | 2026-07-19 | Vitest 4 compatible |
-| ESLint | ^10.15.0 | 10.15.0 | [✅] | 2026-11-14 | Current stable |
-| @types/node | ^26.6.6 | 26.6.6 | [✅] | 2026-11-14 | Current stable across Node projects |
-| Vite | ^8.3.8 | 8.3.8 | [✅] | 2026-11-14 | Current stable 8.x |
-| @vitejs/plugin-react | ^6.3.0 | 6.3.0 | [✅] | 2026-11-14 | Current stable |
-| @vitest/coverage-v8 | ^4.1.12 | 4.1.12 | [✅] | 2026-11-04 | Aligned with vitest **4.1.12** floor |
-| @vitest/ui | ^4.1.12 | 4.1.12 | [✅] | 2026-11-04 | Aligned with vitest **4.1.12** floor |
-| vitest | ^4.1.12 | 4.1.12 | [✅] | 2026-11-04 | Latest **4.x**; clears Dependabot **#315** / **#317**; Vitest **5.x** deferred |
-| ajv (override) | >=6.14.0 | 8.18.0 | [✅] | 2026-02-13 | Security override (ReDoS in `$data`, GHSA-2g4f-4pwh-qvx6); lock resolves ajv 8.x from eslint |
-| undici (override) | ^7.30.2 | 7.30.2 | [✅] | 2026-11-14 | jsdom transitive; **7.x only** (8.x breaks jsdom 29) |
-| minimatch (override) | ^11.0.8 | 11.0.8 | [✅] | 2026-11-14 | Security override |
-| brace-expansion (override) | ^5.0.13 | 5.0.13 | [✅] | 2026-11-14 | Security override |
-| @babel/core (override) | ^8.0.1 | 8.0.1 | [✅] | 2026-07-19 | Major bump from 7.x (Dependabot #171 line) |
-| flatted (override) | >=3.4.2 | 3.4.2 | [✅] | 2026-07-19 | Security override |
-| nanoid (override) | ^3.3.20 | 3.3.20 | [✅] | 2026-11-14 | Security override; stay on **3.x** |
-| postcss (override) | ^8.5.33 | 8.5.33 | [✅] | 2026-11-14 | Security override |
-| sharp (override) | ^0.35.5 | 0.35.5 | [✅] | 2026-09-29 | Security override (Dependabot #211); verified `next build` |
+| @testing-library/jest-dom | 6.9.1 | 8.0.0 | [⚠️] | 2026-11-14 | Stay on **6.9.1** (**6.10.0** hold); latest overall **8.0.0** |
+| @testing-library/user-event | 14.6.10 | 14.6.14 | [⚠️] | 2026-11-14 | Patch available |
+| jsdom | ^29.1.1 | 31.0.1 | [⚠️] | 2026-07-19 | Stay on **29.x** with Vitest 4 / undici 7 |
+| ESLint | ^10.15.0 | 10.16.0 | [⚠️] | 2026-11-14 | Patch available |
+| @types/node | ^26.6.6 | 26.6.11 | [⚠️] | 2026-11-14 | Patch available across Node projects |
+| @types/react | ^19.3.0 | 19.3.3 | [⚠️] | 2026-11-14 | Patch available |
+| @types/react-dom | ^19.3.0 | 19.3.0 | [✅] | 2026-11-14 | Current stable |
+| Vite | ^8.3.8 | 8.4.1 | [⚠️] | 2026-11-14 | Minor available |
+| @vitejs/plugin-react | ^6.3.0 | 6.3.1 | [⚠️] | 2026-11-14 | Patch available |
+| @vitest/coverage-v8 | ^4.1.12 | 5.1.2 | [⚠️] | 2026-11-04 | Lock **4.1.12**; Vitest **5.x** deferred |
+| @vitest/ui | ^4.1.12 | 5.1.2 | [⚠️] | 2026-11-04 | Lock **4.1.12**; Vitest **5.x** deferred |
+| vitest | ^4.1.12 | 5.1.2 | [⚠️] | 2026-11-04 | Latest **4.x**; Vitest **5.x** deferred |
+| ajv (override) | >=6.14.0 | 8.20.0 | [⚠️] | 2026-02-13 | Lock **8.18.0**; latest **8.20.0** |
+| undici (override) | ^7.30.2 | 7.30.5 | [⚠️] | 2026-11-14 | Lock **7.30.2**; **7.30.5** available. Stay on **7.x** (**8.14.1** breaks jsdom 29) |
+| minimatch (override) | ^11.0.10 | 11.0.10 | [✅] | 2026-12-06 | Security override; clears Dependabot **#357** / GHSA-3924-r96c-gp9w |
+| brace-expansion (override) | ^5.0.13 | 5.1.2 | [⚠️] | 2026-11-14 | Lock **5.0.13**; latest **5.1.2** |
+| @babel/core (override) | ^8.0.1 | 8.1.5 | [⚠️] | 2026-07-19 | Lock **8.1.2**; latest **8.1.5** |
+| flatted (override) | >=3.4.2 | 3.6.1 | [⚠️] | 2026-07-19 | Lock **3.4.2**; latest **3.6.1** |
+| nanoid (override) | ^3.3.20 | 6.0.2 | [✅] | 2026-11-14 | Lock **3.3.20**; stay on **3.x** |
+| postcss (override) | ^8.5.33 | 8.5.34 | [⚠️] | 2026-11-14 | Patch available |
+| sharp (override) | ^0.35.5 | 0.35.6 | [⚠️] | 2026-09-29 | Patch available; re-verify `next build` if bumped |
+| cross-spawn | 7.1.2 | 8.0.0 | [✅] | 2026-12-06 | Lock **7.1.2** after Dependabot **#342**; stay on **7.x** |
 <!-- prettier-ignore-end -->
 
 ---
@@ -291,7 +352,7 @@ As of **2026-11-14** (after comprehensive stable refresh):
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| numpy | 2.5.4 | 2.5.4 | [✅] | 2026-11-14 | Pinned in pyproject.toml |
+| numpy | 2.5.4 | 2.5.5 | [⚠️] | 2026-11-14 | Pinned in pyproject.toml; patch available |
 | structlog | 26.1.0 | 26.1.0 | [✅] | 2026-07-19 | Major bump from 25.x |
 | mypy | 2.4.1 | 2.4.1 | [✅] | 2026-11-14 | Current stable |
 | pyright | 1.1.414 | 1.1.414 | [✅] | 2026-11-14 | Pinned in pyproject.toml |
@@ -302,21 +363,21 @@ As of **2026-11-14** (after comprehensive stable refresh):
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| FastAPI | >=0.162.7 | 0.162.7 | [✅] | 2026-11-14 | Minimum floor raised to current stable line |
-| Uvicorn | >=0.54.0 | 0.54.0 | [✅] | 2026-11-14 | Compatible with FastAPI 0.162.x |
-| Starlette | >=0.46.0 | 1.0.0+ | [✅] | 2026-04-06 | FastAPI declares `starlette>=0.46.0`; pip resolves current stable |
-| Pydantic | >=2.14.3 | 2.14.3 | [✅] | 2026-11-14 | Minimum floor raised |
-| Pydantic Settings | >=2.16.3 | 2.16.3 | [✅] | 2026-11-14 | Minimum floor raised |
+| FastAPI | >=0.162.7 | 0.165.2 | [⚠️] | 2026-11-14 | Floor behind current PyPI |
+| Uvicorn | >=0.54.0 | 0.55.0 | [⚠️] | 2026-11-14 | Patch available |
+| Starlette | >=0.46.0 | 1.10.0 | [✅] | 2026-04-06 | FastAPI declares `starlette>=0.46.0`; pip resolves current stable |
+| Pydantic | >=2.14.3 | 2.14.4 | [⚠️] | 2026-11-14 | Patch available |
+| Pydantic Settings | >=2.16.3 | 2.16.4 | [⚠️] | 2026-11-14 | Patch available |
 | aiosqlite | >=0.22.1 | 0.22.1 | [✅] | 2026-02-13 | Floor unchanged |
-| httpx | >=0.28.1 | 0.28.1 | [✅] | 2025-12-19 | Floor unchanged |
+| httpx | >=0.28.1 | 0.29.0 | [⚠️] | 2025-12-19 | Minor available |
 | pytest | >=9.2.0 | 9.2.0 | [✅] | 2026-11-14 | Floor raised |
 | pytest-asyncio | >=1.5.0 | 1.5.0 | [✅] | 2026-11-14 | Floor raised |
 | pytest-cov | >=7.1.0 | 7.1.0 | [✅] | 2026-07-19 | Floor raised |
 | python-dotenv | >=1.2.4 | 1.2.4 | [✅] | 2026-11-14 | Floor raised (backend) |
-| black | >=26.10.1 | 26.10.1 | [✅] | 2026-11-14 | Floor raised |
-| ruff | >=0.17.5 | 0.17.5 | [✅] | 2026-11-14 | Minimum floor raised |
-| urllib3 | >=2.8.0 | 2.8.0+ | [✅] | 2026-11-14 | Security floor |
-| Werkzeug | >=3.1.9 | 3.1.9+ | [✅] | 2026-11-14 | Security floor |
+| black | >=26.10.1 | 26.12.0 | [⚠️] | 2026-11-14 | Newer stable available |
+| ruff | >=0.17.5 | 0.17.6 | [⚠️] | 2026-11-14 | Patch available |
+| urllib3 | >=2.8.0 | 2.8.0 | [✅] | 2026-11-14 | Security floor matches current stable |
+| Werkzeug | >=3.1.9 | 3.1.9 | [✅] | 2026-11-14 | Security floor matches current stable |
 <!-- prettier-ignore-end -->
 
 ### Performance Testing (requirements.txt)
@@ -324,12 +385,12 @@ As of **2026-11-14** (after comprehensive stable refresh):
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Locust | 2.47.0 | 2.47.0 | [✅] | 2026-11-14 | `requests` aligned; CI env-be.yml |
+| Locust | 2.47.0 | 2.48.0 | [⚠️] | 2026-11-14 | `requests` aligned; CI env-be.yml. Minor available |
 | Requests | 2.34.2 | 2.34.2 | [✅] | 2026-11-14 | Compatible with Locust 2.47.0 |
 | python-dotenv | ==1.2.4 | 1.2.4 | [✅] | 2026-11-14 | Pinned in root `requirements.txt` |
 | matplotlib | 3.11.2 | 3.11.2 | [✅] | 2026-11-14 | Pinned |
-| pandas | 3.1.1 | 3.1.1 | [✅] | 2026-11-14 | Pinned |
-| urllib3 | >=2.8.0 | 2.8.0+ | [✅] | 2026-11-14 | Security floor |
+| pandas | 3.1.1 | 3.1.2 | [⚠️] | 2026-11-14 | Patch available |
+| urllib3 | >=2.8.0 | 2.8.0 | [✅] | 2026-11-14 | Security floor matches current stable |
 <!-- prettier-ignore-end -->
 
 ---
@@ -351,10 +412,10 @@ As of **2026-11-14** (after comprehensive stable refresh):
 <!-- prettier-ignore-start -->
 | Component | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| selenium/hub | 4.52.0 | 4.52.0 | [✅] | 2026-11-14 | Pinned in compose + CI (`env-fe.yml`) |
-| selenium/node-chrome | 4.52.0 | 4.52.0 | [✅] | 2026-11-14 | Local compose + CI; replaces seleniarm:latest |
-| selenium/node-firefox | 4.52.0 | 4.52.0 | [✅] | 2026-11-14 | Local compose.prod + CI |
-| selenium/node-edge | 4.52.0 | 4.52.0 | [✅] | 2026-11-14 | CI only (amd64); local ARM uses Chrome stand-in |
+| selenium/hub | 4.52.0 | 4.54.0 | [⚠️] | 2026-11-14 | Pinned in compose + CI (`env-fe.yml`); Docker Hub latest **4.54.0** |
+| selenium/node-chrome | 4.52.0 | 4.54.0 | [⚠️] | 2026-11-14 | Keep aligned with hub / `pom.xml` |
+| selenium/node-firefox | 4.52.0 | 4.54.0 | [⚠️] | 2026-11-14 | Local compose.prod + CI |
+| selenium/node-edge | 4.52.0 | 4.54.0 | [⚠️] | 2026-11-14 | CI only (amd64); local ARM uses Chrome stand-in |
 <!-- prettier-ignore-end -->
 
 **Note**: All Selenium Grid versions are managed via `selenium_version` in `.github/workflows/env-fe.yml` (default: `4.52.0`) and matching tags in `docker-compose*.yml`. Official **`selenium/*`** images are multi-arch (**amd64/arm64**) for hub/chrome/firefox — do not use unmaintained **`seleniarm/*:latest`**.
@@ -375,13 +436,13 @@ As of **2026-11-14** (after comprehensive stable refresh):
 
 ## 🔒 Security Vulnerabilities
 
-### Current Status (as of 2026-12-01)
+### Current Status (as of 2026-12-06)
 
 Vulnerability counts change as Dependabot rescans and PRs are merged. Check the live dashboard for current numbers.
 
 **Dependabot Alerts**: https://github.com/CScharer/full-stack-qa/security/dependabot
 
-After the **2026-11-14** comprehensive refresh and **2026-12-01** Playwright patch: Selenium/Grid **4.52.0**, Selenide **7.19.1**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.20**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.4.6 / 19.3.1**, Playwright **1.65.2**, Cypress **15.21.2**, Locust **2.47.0**, plus npm overrides (`minimatch` **^11.0.8**, `undici` **^7.30.2**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.0**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20).
+After the **2026-11-14** comprehensive refresh, **2026-12-01** Playwright patch, and **2026-12-06** Dependabot security patches: Selenium/Grid **4.52.0**, Selenide **7.19.1**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.20**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.4.6 / 19.3.1**, Playwright **1.65.2**, Cypress **15.21.2**, Locust **2.47.0**, plus npm overrides (`minimatch` **^11.0.10**, Cypress `cross-spawn` **^7.1.2**, `ws` **^7.5.14** / engine.io-client **^8.23.1**, `undici` **^7.30.2**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.0**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20).
 
 Earlier fixes still relevant: HttpCore 5 **5.4.3** (#241), `nanoid` (#238), brace-expansion/postcss/sharp/js-yaml (#208–#224), Hibernate 6.6 (#93), Next security line (#210–#221), Jackson 3 (#78), Vite (#80–#84), minimatch #35–#37, qs #13, lodash / socket.io-parser overrides, black #40.
 
@@ -454,6 +515,18 @@ The `overrides` section forces all instances of the package (including transitiv
 ## 📋 Update History
 
 Entries are newest-first.
+
+### 2026-12-06 (version-doc sync after Dependabot merges)
+- **Docs only**: Synced living version tables to the repo after Dependabot merges that did not refresh docs: **#335** `org.json` **20260719**, **#336** `fast-xml-parser`, **#339** vibium `ws` **8.23.1**, **#340 / #342** `cross-spawn` **7.1.2**, **#341** playwright `minimatch` **11.0.10**. Also recorded TestNG resolved **7.12.0** (docs had **7.11.0**) and vibium `brace-expansion` override **^5.0.13**.
+- **Latest Stable** columns refreshed from Maven Central / npm / PyPI / Docker Hub so `[⚠️]` marks anything behind, including Maven wrapper **3.9.11** vs **3.10.2** and Allure3 CLI **3.0.0** vs **3.33.0**.
+- **Living pins**: README TestNG **7.12.0** / REST Assured **6.3.0** / JUnit **6.1.3** / WebDriverManager **6.4.0**; ALLURE_REPORTING Java libraries **2.35.6**.
+
+### 2026-12-06 (Dependabot #350 / #357 / #359 / #360 and `ws` GHSA-37g9-w4hg-h9qr)
+- **npm (cypress)**: Added `cross-spawn` override **`^7.1.2`** (lock **7.1.2**) for GHSA-ghv9-86vm-4v8m / GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f. Clears Dependabot **#350** / **#359** / **#360**. Stay on **7.x** (`cross-spawn` **8.0.0** is a major).
+- **npm (frontend)**: Raised `minimatch` override **`^11.0.8` → `^11.0.10`** (lock **11.0.10**) for GHSA-3924-r96c-gp9w / CVE-2026-141514. Clears Dependabot **#357**. Playwright already locked **11.0.10** in #341.
+- **npm (cypress + playwright)**: Raised `ws` to patched **7.5.14**; Playwright nested `engine.io-client` override keeps Socket.IO on **8.23.1**. Clears GHSA-37g9-w4hg-h9qr / CVE-2026-140009 (memory-exhaustion DoS). Vibium already locked **8.23.1** in #339. GitHub Dependabot had not opened `ws` alerts yet; `npm audit` reported high.
+- **Verify**: cypress / frontend / playwright / vibium `npm audit` clean; Cypress `tsc`; Playwright `test --list`; frontend Vitest + `next build`.
+- **Docs**: VERSION_TRACKING / VERSION_MONITORING / SECURITY / README / docs README refreshed.
 
 ### 2026-12-01 (Playwright 1.65.2)
 - **npm (playwright)**: `@playwright/test` **^1.65.1 → ^1.65.2** (lock **1.65.2**). Artillery still vendors `@playwright/test` **1.62.1**.
@@ -722,8 +795,8 @@ Entries are newest-first.
 ## 📅 Document Maintenance
 
 - **Created**: 2025-12-20
-- **Last Updated**: 2026-11-14
-- **Next Review**: 2026-12-01 (recommended)
+- **Last Updated**: 2026-12-06
+- **Next Review**: 2027-01-01 (recommended)
 - **Maintainer**: Development Team
 
 **Remember**: This is a living document. Update it regularly to keep version information current!
