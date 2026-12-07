@@ -22,10 +22,12 @@
   },
   "overrides": {
     "brace-expansion": "^5.0.13",
+    "cross-spawn": "^7.1.2",
     "lodash": "^4.17.24",
     "qs": "6.17.1",
     "uuid": "^14.0.0",
     "yauzl": ">=3.2.1",
-    "form-data": "^4.0.6"
+    "form-data": "^4.0.6",
+    "ws": "^7.5.14"
   }
 }

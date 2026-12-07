@@ -12,12 +12,12 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-orange.svg)](https://www.typescriptlang.org/)
 
 [![Cucumber](https://img.shields.io/badge/Cucumber-7.34.9-brightgreen.svg)](https://cucumber.io/)
-[![REST Assured](https://img.shields.io/badge/REST%20Assured-6.0.1-blue.svg)](https://rest-assured.io/)
+[![REST Assured](https://img.shields.io/badge/REST%20Assured-6.3.0-blue.svg)](https://rest-assured.io/)
 
 [![Testing Frameworks](https://img.shields.io/badge/Testing%20Frameworks-JUnit%20%7C%20TestNG%20%7C%20Vitest-yellow.svg)](docs/guides/testing/TEST_EXECUTION_GUIDE.md)
 
-[![JUnit](https://img.shields.io/badge/JUnit-6.1.2-blue.svg?style=flat)](https://junit.org/junit5/)
-[![TestNG](https://img.shields.io/badge/TestNG-7.11.0-blue.svg)](https://testng.org/)
+[![JUnit](https://img.shields.io/badge/JUnit-6.1.3-blue.svg?style=flat)](https://junit.org/junit5/)
+[![TestNG](https://img.shields.io/badge/TestNG-7.12.0-blue.svg)](https://testng.org/)
 [![Vitest](https://img.shields.io/badge/Vitest-4.1.12-blue.svg)](https://vitest.dev/)
 
 [![Performance](https://img.shields.io/badge/Performance-Artillery%20%7C%20Gatling.io%20%7C%20JMeter%20%7C%20Locust.io-yellow.svg)](docs/guides/testing/PERFORMANCE_TESTING.md)
@@ -103,7 +103,7 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 
 ### Core Capabilities
 - 🎯 **200 Test Scenarios** - UI (194) + API (6)
-- 🌐 **REST API Testing** - REST Assured 6.0.1 for API automation
+- 🌐 **REST API Testing** - REST Assured 6.3.0 for API automation
 - 📊 **Extended Coverage** - Data-driven, negative tests, advanced features
 - 🔐 **Secure Credential Management** - Google Cloud Secret Manager integration (0 hardcoded passwords!)
 - ⚡ **Smoke Test Suite** - Fast critical path verification in < 2 minutes
@@ -125,7 +125,7 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 - **Playwright 1.65.2** - Fast and reliable end-to-end testing
 - **Cypress 15.21.2** - JavaScript end-to-end testing framework
 - **Robot Framework 2.1.0** - Keyword-driven test automation
-- **REST Assured 6.0.1** - REST API testing & validation
+- **REST Assured 6.3.0** - REST API testing & validation
 - **Cucumber 7.34.9** - BDD framework with Gherkin
 - **TestNG** - Advanced test framework with data providers
 - **Log4j 2.26.1** - Professional structured logging
@@ -134,7 +134,13 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 - **Allure3 CLI 3.0.0 (configurable), Allure2 Java 2.35.6** - Beautiful test reporting with screenshots (configurable via `config/environments.json`)
 - **GitHub Actions** - Automated CI/CD pipeline
 - **Google Cloud Secret Manager** - Enterprise-grade security
-- **WebDriverManager 6.3.4** - Automatic driver management
+- **WebDriverManager 6.4.0** - Automatic driver management
+
+### Recent Improvements (December 6, 2026)
+- ✅ **Dependabot #350 / #359 / #360 (`cross-spawn`)** — Cypress override **`^7.1.2`** (lock **7.1.2**) for Windows command/argument injection. See `docs/process/VERSION_TRACKING.md`.
+- ✅ **Dependabot #357 (`minimatch`)** — Frontend override **`^11.0.10`** (lock **11.0.10**) for GHSA-3924-r96c-gp9w. Playwright already locked **11.0.10**. See `docs/process/VERSION_TRACKING.md`.
+- ✅ **`ws` GHSA-37g9-w4hg-h9qr** — Cypress/Playwright **7.5.14**; Playwright engine.io-client nested override **8.23.1**. See `docs/process/VERSION_TRACKING.md`.
+- ✅ **Version-doc sync** — VERSION_TRACKING / VERSION_MONITORING now match live pins after Dependabot **#335–#342**, including TestNG resolved **7.12.0**, org.json **20260719**, and current-vs-latest `[⚠️]` rows.
 
 ### Recent Improvements (December 1, 2026)
 - ✅ **Playwright 1.65.2** — `@playwright/test` **^1.65.1 → ^1.65.2** (lock **1.65.2**). Artillery still vendors **1.62.1**. See `docs/process/VERSION_TRACKING.md`.
@@ -1218,7 +1224,7 @@ cp xml/UserSettings.xml.template xml/UserSettings.xml
 | **WebDriver** | Selenium | 4.52.0 |
 | **BDD** | Cucumber | 7.34.9 |
 | **Testing** | JUnit | 6.1.3 |
-| **Testing** | TestNG | 7.11.0 |
+| **Testing** | TestNG | 7.12.0 |
 | **Testing** | Vitest | 4.1.12 |
 | **Database** | JDBC (Multi-DB) | Various |
 | **HTTP** | Apache HttpClient | 4.5.14 |
