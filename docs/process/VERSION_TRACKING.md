@@ -58,7 +58,7 @@ All dependency ecosystems are now managed via **Dependabot**:
 
 ### Last Review Dates
 - **Initial Creation**: 2025-12-20
-- **Last Review**: 2026-12-06 (docs synced to live pins + registry latest; Dependabot **#335–#342** and remaining security patches)
+- **Last Review**: 2026-12-06 (Batch 1 Maven / Grid refresh after docs sync; Dependabot **#335–#342** and remaining security patches)
 - **Latest Stable Versions Check**: 2026-12-06 (Maven Central, npm, PyPI, Docker Hub `selenium/hub`)
 - **Next Review**: 2027-01-01 (recommended)
 
@@ -82,19 +82,7 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 <!-- prettier-ignore-start -->
 | Dependency | Current | Latest available | Notes |
 | -- | -- | -- | -- |
-| Selenium / Grid images | 4.52.0 | 4.54.0 | Client, `env-fe.yml`, compose, and Docker Hub `selenium/hub` should stay aligned |
-| Selenide | 7.19.1 | 7.19.3 | Patch |
-| Gatling | 3.16.0 | 3.16.1 | Patch; plugin **4.21.12 → 4.22.4** |
-| WebDriverManager | 6.4.0 | 6.4.1 | Patch |
-| Logback | 1.6.6 | 1.6.8 | Patch |
-| Netty BOM | 4.2.20.Final | 4.2.21.Final | Patch |
-| MSSQL JDBC | 13.6.2.jre11 | 13.6.3.jre11 | Patch; **14.x** still preview |
-| PostgreSQL JDBC | 42.7.14 | 42.7.15 | Patch |
-| HttpCore 5 | 5.4.4 | 5.5 | **5.5** is now a stable release (was beta) |
-| Secret Manager | 2.102.0 | 2.104.0 | Patch/minor |
-| org.json | 20260719 | 20260814 | Dependabot **#335** landed **20260719**; newer date stamp available |
-| Mockito | 5.24.0 | 5.25.0 | Patch |
-| Maven (wrapper / badge) | 3.9.11 | 3.10.2 | Wrapper still **3.9.11**; latest **3.9.x** is **3.9.16**. Maven **4** is RC |
+| Maven (wrapper / badge) | 3.9.16 | 3.10.2 | Stay on **3.9.x**; latest **3.9.x** is now current. Maven **4** is RC |
 | Allure3 CLI | 3.0.0 | 3.33.0 | Pinned in `config/environments.json`; optional Allure2 CLI is **2.36.0** (commandline latest **2.46.2**) |
 | @types/node | 26.6.6 | 26.6.11 | All four Node projects |
 | Vibium | 26.8.21 | 26.11.16 | Minor |
@@ -145,6 +133,7 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 | npm (Dockerfile) | 11.x | 12+ | Stay on **npm@11** with Node 20 |
 | DBUnit | 2.8.0 | 3.5.3 | Breaking migration — intentionally pinned |
 | Maven Surefire Plugin | 3.5.6 | 3.6.1 | Plugin **3.6.x** available, but `surefire-testng` stops at **3.5.6** |
+| Google Cloud Secret Manager | 2.103.0 | 2.104.0 | **2.104.0** is published, but declared transitives (`api-common` **2.75.0**, `gax` **2.92.0**) are not on Maven Central |
 <!-- prettier-ignore-end -->
 
 
@@ -163,8 +152,8 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Selenium | 4.52.0 | 4.54.0 | [⚠️] | 2026-11-14 | Behind latest; keep Grid images aligned if bumping |
-| Selenide | 7.19.1 | 7.19.3 | [⚠️] | 2026-11-14 | Patch available |
+| Selenium | 4.54.0 | 4.54.0 | [✅] | 2026-12-06 | Aligned with `env-fe.yml` Grid images; legacy Grid 1.x JARs removed |
+| Selenide | 7.19.3 | 7.19.3 | [✅] | 2026-12-06 | Current stable |
 | TestNG | 7.12.0 | 7.12.0 | [✅] | 2026-12-06 | Resolved via `cucumber-testng` **7.34.9** (docs previously listed **7.11.0**) |
 | JUnit | 6.1.3 | 6.1.3 | [✅] | 2026-11-14 | Latest stable; **6.2.0-M1** is a milestone |
 | Cucumber | 7.34.9 | 8.1.0 | [⚠️] | 2026-11-14 | Current **7.x** (**7.34.9**); **8.x** deferred |
@@ -178,7 +167,7 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Maven | 3.9.11 | 3.10.2 | [⚠️] | 2025-12-19 | Wrapper/badge **3.9.11**; latest **3.9.x** is **3.9.16**; latest **3.x** is **3.10.2**. Maven **4** is RC |
+| Maven | 3.9.16 | 3.10.2 | [⚠️] | 2026-12-06 | Wrapper/badge **3.9.16**; latest **3.9.x** is current. Latest **3.x** is **3.10.2**. Maven **4** is RC |
 | Java | 21 | 21 (LTS) | [✅] | 2025-12-25 | Current LTS version |
 | Maven Compiler Plugin | 3.16.0 | 3.16.0 | [✅] | 2026-11-14 | Latest stable; **4.0.0-beta-5** skipped |
 | Maven Surefire Plugin | 3.5.6 | 3.6.1 | [⚠️] | 2026-11-14 | Stay on **3.5.6** — plugin **3.6.1** exists but `surefire-testng` **3.6.1** is not published on Central |
@@ -193,7 +182,7 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Gatling | 3.16.0 | 3.16.1 | [⚠️] | 2026-11-14 | Patch available; gatling-maven-plugin **4.21.12 → 4.22.4** |
+| Gatling | 3.16.1 | 3.16.1 | [✅] | 2026-12-06 | With gatling-maven-plugin **4.22.4** |
 | JMeter | 5.6.3 | 5.6.3 | [✅] | 2025-12-25 | Current |
 | Scala | 2.13.18 | 2.13.18 | [✅] | 2025-12-19 | Latest **2.13.x**; Scala **3.x** is a separate line |
 <!-- prettier-ignore-end -->
@@ -203,30 +192,30 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| WebDriverManager | 6.4.0 | 6.4.1 | [⚠️] | 2026-09-29 | Patch available |
+| WebDriverManager | 6.4.1 | 6.4.1 | [✅] | 2026-12-06 | Current stable |
 | Log4j 2 | 2.26.1 | 2.26.1 | [✅] | 2026-07-19 | `log4j2.version`; latest **2.x**. Log4j **3** is beta |
-| Logback Core | 1.6.6 | 1.6.8 | [⚠️] | 2026-11-14 | Overrides Gatling transitive line |
+| Logback Core | 1.6.8 | 1.6.8 | [✅] | 2026-12-06 | Overrides Gatling transitive line |
 | Jackson Databind (3.x) | 3.3.0 | 3.3.0 | [✅] | 2026-11-14 | `jackson.version`; tools.jackson.core jackson-databind |
 | Jackson Core (2.x) | 2.23.0 | 2.23.0 | [✅] | 2026-11-14 | `jackson2.version` |
 | Jackson Databind (2.x) | 2.23.0 | 2.23.0 | [✅] | 2026-11-14 | Explicit com.fasterxml pin |
 | Jackson Annotations | 2.23 | 2.23 | [✅] | 2026-11-14 | Latest **2.x**; **3.0-rc5** skipped |
-| Netty BOM | 4.2.20.Final | 4.2.21.Final | [⚠️] | 2026-11-14 | `netty-codec-http.version` / netty-bom import |
+| Netty BOM | 4.2.21.Final | 4.2.21.Final | [✅] | 2026-12-06 | `netty-codec-http.version` / netty-bom import |
 | Hibernate | 6.6.59.Final | 7.4.17.Final | [⚠️] | 2026-11-14 | Current **6.6.59.Final**; **7.x** deferred |
 | Apache POI | 5.5.1 | 6.0.0 | [⚠️] | 2025-12-19 | Current **5.x**; **6.x** deferred |
-| MSSQL JDBC | 13.6.2.jre11 | 13.6.3.jre11 | [⚠️] | 2026-11-14 | Patch available; **14.x** preview skipped |
-| PostgreSQL JDBC | 42.7.14 | 42.7.15 | [⚠️] | 2026-11-14 | Explicit pin in pom.xml |
+| MSSQL JDBC | 13.6.3.jre11 | 13.6.3.jre11 | [✅] | 2026-12-06 | Current **13.x**; **14.x** preview skipped |
+| PostgreSQL JDBC | 42.7.15 | 42.7.15 | [✅] | 2026-12-06 | Explicit pin in pom.xml |
 | JSoup | 1.24.1 | 1.24.1 | [✅] | 2026-11-14 | Current stable |
 | Apache HttpClient 5 | 5.6.5 | 5.6.5 | [✅] | 2026-11-14 | `httpclient5.version`; **5.7-beta1** skipped |
-| Apache HttpCore 5 | 5.4.4 | 5.5 | [⚠️] | 2026-11-14 | `httpcore5.version`; **5.5** is now stable |
-| HtmlUnit | 4.21.0 | 5.9.0 | [⚠️] | 2026-11-14 | `htmlunit.version` (**5.x** deferred); driver `htmlunit3-driver` **4.52.0** (latest driver **4.54.0**) |
+| Apache HttpCore 5 | 5.5 | 5.5 | [✅] | 2026-12-06 | `httpcore5.version`; current stable |
+| HtmlUnit | 4.21.0 | 5.9.0 | [⚠️] | 2026-11-14 | `htmlunit.version` (**5.x** deferred); driver `htmlunit3-driver` **4.54.0** |
 | Appium Java Client | 10.1.1 | 11.1.0 | [⚠️] | 2026-07-19 | `appium.version`; **11.x** deferred |
-| Google Cloud Secret Manager | 2.102.0 | 2.104.0 | [⚠️] | 2026-11-14 | Patch/minor available |
+| Google Cloud Secret Manager | 2.103.0 | 2.104.0 | [⚠️] | 2026-12-06 | **2.103.0** is the newest resolvable pin on Maven Central. **2.104.0** is published, but its declared transitives (`api-common` **2.75.0**, `gax` **2.92.0**) are not on Central |
 | Guava | 33.8.0-jre | 33.8.0-jre | [✅] | 2026-11-14 | Current stable |
 | OpenTelemetry | 1.68.0 | 1.68.0 | [✅] | 2026-11-14 | `opentelemetry.version` BOM |
 | ByteBuddy | 1.18.17 | 1.18.17 | [✅] | 2026-11-14 | Current stable (`-jdk5` build skipped) |
 | Cucumber Reporting | 5.12.1 | 5.12.1 | [✅] | 2026-11-14 | Current stable |
-| org.json | 20260719 | 20260814 | [⚠️] | 2026-12-06 | Dependabot **#335** pin; newer date stamp available |
-| Mockito | 5.24.0 | 5.25.0 | [⚠️] | 2026-11-14 | `mockito-core.version` |
+| org.json | 20260814 | 20260814 | [✅] | 2026-12-06 | Current date stamp |
+| Mockito | 5.25.0 | 5.25.0 | [✅] | 2026-12-06 | `mockito-core.version` |
 <!-- prettier-ignore-end -->
 
 ---
@@ -412,13 +401,13 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 <!-- prettier-ignore-start -->
 | Component | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| selenium/hub | 4.52.0 | 4.54.0 | [⚠️] | 2026-11-14 | Pinned in compose + CI (`env-fe.yml`); Docker Hub latest **4.54.0** |
-| selenium/node-chrome | 4.52.0 | 4.54.0 | [⚠️] | 2026-11-14 | Keep aligned with hub / `pom.xml` |
-| selenium/node-firefox | 4.52.0 | 4.54.0 | [⚠️] | 2026-11-14 | Local compose.prod + CI |
-| selenium/node-edge | 4.52.0 | 4.54.0 | [⚠️] | 2026-11-14 | CI only (amd64); local ARM uses Chrome stand-in |
+| selenium/hub | 4.54.0 | 4.54.0 | [✅] | 2026-12-06 | Pinned in compose + CI (`env-fe.yml`); Docker Hub latest **4.54.0** |
+| selenium/node-chrome | 4.54.0 | 4.54.0 | [✅] | 2026-12-06 | Keep aligned with hub / `pom.xml` |
+| selenium/node-firefox | 4.54.0 | 4.54.0 | [✅] | 2026-12-06 | Local compose.prod + CI |
+| selenium/node-edge | 4.54.0 | 4.54.0 | [✅] | 2026-12-06 | CI only (amd64); local ARM uses Chrome stand-in |
 <!-- prettier-ignore-end -->
 
-**Note**: All Selenium Grid versions are managed via `selenium_version` in `.github/workflows/env-fe.yml` (default: `4.52.0`) and matching tags in `docker-compose*.yml`. Official **`selenium/*`** images are multi-arch (**amd64/arm64**) for hub/chrome/firefox — do not use unmaintained **`seleniarm/*:latest`**.
+**Note**: All Selenium Grid versions are managed via `selenium_version` in `.github/workflows/env-fe.yml` (default: `4.54.0`) and matching tags in `docker-compose*.yml`. Official **`selenium/*`** images are multi-arch (**amd64/arm64**) for hub/chrome/firefox — do not use unmaintained **`seleniarm/*:latest`**.
 
 ### Selenium Grid Ports (GitHub Actions Workflow)
 
@@ -442,7 +431,7 @@ Vulnerability counts change as Dependabot rescans and PRs are merged. Check the 
 
 **Dependabot Alerts**: https://github.com/CScharer/full-stack-qa/security/dependabot
 
-After the **2026-11-14** comprehensive refresh, **2026-12-01** Playwright patch, and **2026-12-06** Dependabot security patches: Selenium/Grid **4.52.0**, Selenide **7.19.1**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.20**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.4.6 / 19.3.1**, Playwright **1.65.2**, Cypress **15.21.2**, Locust **2.47.0**, plus npm overrides (`minimatch` **^11.0.10**, Cypress `cross-spawn` **^7.1.2**, `ws` **^7.5.14** / engine.io-client **^8.23.1**, `undici` **^7.30.2**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.0**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20).
+After the **2026-12-06** Batch 1 Maven/Grid refresh: Selenium/Grid **4.54.0**, Selenide **7.19.3**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.4.6 / 19.3.1**, Playwright **1.65.2**, Cypress **15.21.2**, Locust **2.47.0**, plus npm overrides (`minimatch` **^11.0.10**, Cypress `cross-spawn` **^7.1.2**, `ws` **^7.5.14** / engine.io-client **^8.23.1**, `undici` **^7.30.2**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.0**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20).
 
 Earlier fixes still relevant: HttpCore 5 **5.4.3** (#241), `nanoid` (#238), brace-expansion/postcss/sharp/js-yaml (#208–#224), Hibernate 6.6 (#93), Next security line (#210–#221), Jackson 3 (#78), Vite (#80–#84), minimatch #35–#37, qs #13, lodash / socket.io-parser overrides, black #40.
 
@@ -515,6 +504,12 @@ The `overrides` section forces all instances of the package (including transitiv
 ## 📋 Update History
 
 Entries are newest-first.
+
+### 2026-12-06 (Batch 1 Maven / Grid refresh)
+- **Maven**: Selenium **4.52.0 → 4.54.0**, `htmlunit3-driver` **4.54.0**, Selenide **7.19.3**, Gatling **3.16.1**, gatling-maven-plugin **4.22.4**, WebDriverManager **6.4.1**, Logback **1.6.8**, Netty **4.2.21.Final**, MSSQL JDBC **13.6.3.jre11**, PostgreSQL JDBC **42.7.15**, HttpCore 5 **5.5**, Secret Manager **2.102.0 → 2.103.0**, org.json **20260814**, Mockito **5.25.0**. Secret Manager **2.104.0** is published on Central, but required transitives are missing there, so Batch 1 stops at **2.103.0**.
+- **CI/Docker**: `env-fe.yml` + `docker-compose*.yml` Grid images **4.54.0**.
+- **Maven wrapper**: **3.9.11 → 3.9.16**. Stay on the **3.9.x** line.
+- **Docs**: VERSION_TRACKING / VERSION_MONITORING / SECURITY / README / Grid guides refreshed for the new current pins.
 
 ### 2026-12-06 (version-doc sync after Dependabot merges)
 - **Docs only**: Synced living version tables to the repo after Dependabot merges that did not refresh docs: **#335** `org.json` **20260719**, **#336** `fast-xml-parser`, **#339** vibium `ws` **8.23.1**, **#340 / #342** `cross-spawn` **7.1.2**, **#341** playwright `minimatch` **11.0.10**. Also recorded TestNG resolved **7.12.0** (docs had **7.11.0**) and vibium `brace-expansion` override **^5.0.13**.
@@ -772,7 +767,7 @@ Entries are newest-first.
 
 ## 📝 Notes
 
-- **Selenium Version Alignment**: Client (pom.xml) and Server (CI/CD) versions must match. Currently aligned at **4.52.0** (`env-fe.yml` default).
+- **Selenium Version Alignment**: Client (pom.xml) and Server (CI/CD) versions must match. Currently aligned at **4.54.0** (`env-fe.yml` default).
   - **Validation**: Currently validated via scheduled workflow and manual script execution
   - **✅ Implemented**: Pre-push hook validation catches mismatches before code is pushed (see [Selenium Grid Configuration Guide](../guides/infrastructure/SELENIUM_GRID.md))
 - **TypeScript Updates**: Consider updating all projects together for consistency.

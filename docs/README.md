@@ -97,6 +97,7 @@ This directory contains all project documentation and analysis reports for the C
 **Last Updated**: December 6, 2026
 
 ### December 6, 2026
+- ✅ **Batch 1 Maven / Grid refresh** — Selenium/Grid **4.54.0**, Selenide **7.19.3**, Gatling **3.16.1**, Maven wrapper **3.9.16**, plus related Maven patches. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 - ✅ **Dependabot #350 / #359 / #360 (`cross-spawn`)** — Cypress override **`^7.1.2`** (lock **7.1.2**). See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 - ✅ **Dependabot #357 (`minimatch`)** — Frontend override **`^11.0.10`** (lock **11.0.10**). See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 - ✅ **`ws` GHSA-37g9-w4hg-h9qr** — Cypress/Playwright **7.5.14**; Playwright engine.io-client **8.23.1**. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).

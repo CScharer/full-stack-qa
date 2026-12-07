@@ -19,24 +19,24 @@ Live pins from `pom.xml`, Node lockfiles, Python manifests, and Grid images. **L
 <!-- prettier-ignore-start -->
 | Area | Component | Current | Latest stable | Behind? |
 | -- | -- | -- | -- | -- |
-| Maven | Maven wrapper | 3.9.11 | 3.10.2 | Yes (`3.9.x` latest is **3.9.16**) |
-| Maven | Selenium / Grid | 4.52.0 | 4.54.0 | Yes |
-| Maven | Selenide | 7.19.1 | 7.19.3 | Yes |
+| Maven | Maven wrapper | 3.9.16 | 3.10.2 | Stay on 3.9.x; latest 3.x is **3.10.2** |
+| Maven | Selenium / Grid | 4.54.0 | 4.54.0 | No |
+| Maven | Selenide | 7.19.3 | 7.19.3 | No |
 | Maven | TestNG (resolved) | 7.12.0 | 7.12.0 | No |
 | Maven | JUnit | 6.1.3 | 6.1.3 | No |
 | Maven | Cucumber | 7.34.9 | 8.1.0 | Yes (8.x deferred) |
 | Maven | REST Assured | 6.3.0 | 7.0.0 | Yes (7.x review) |
 | Maven | Jackson 3 / 2.x | 3.3.0 / 2.23.0 | 3.3.0 / 2.23.0 | No |
-| Maven | Netty BOM | 4.2.20.Final | 4.2.21.Final | Yes |
+| Maven | Netty BOM | 4.2.21.Final | 4.2.21.Final | No |
 | Maven | Guava | 33.8.0-jre | 33.8.0-jre | No |
 | Maven | OpenTelemetry | 1.68.0 | 1.68.0 | No |
-| Maven | HttpClient 5 / HttpCore 5 | 5.6.5 / 5.4.4 | 5.6.5 / 5.5 | HttpCore yes |
-| Maven | org.json | 20260719 | 20260814 | Yes |
+| Maven | HttpClient 5 / HttpCore 5 | 5.6.5 / 5.5 | 5.6.5 / 5.5 | No |
+| Maven | org.json | 20260814 | 20260814 | No |
 | Maven | Allure2 Java | 2.35.6 | 3.2.0 | Yes (stay on 2.x) |
 | Node | Allure3 CLI | 3.0.0 | 3.33.0 | Yes |
-| Maven | Mockito | 5.24.0 | 5.25.0 | Yes |
-| Maven | WebDriverManager | 6.4.0 | 6.4.1 | Yes |
-| Maven | Gatling / plugin | 3.16.0 / 4.21.12 | 3.16.1 / 4.22.4 | Yes |
+| Maven | Mockito | 5.25.0 | 5.25.0 | No |
+| Maven | WebDriverManager | 6.4.1 | 6.4.1 | No |
+| Maven | Gatling / plugin | 3.16.1 / 4.22.4 | 3.16.1 / 4.22.4 | No |
 | Node | Playwright | 1.65.2 | 1.65.2 | No |
 | Node | Cypress | 15.21.2 | 16.5.0 | Yes (16.x deferred) |
 | Node | Vibium | 26.8.21 | 26.11.16 | Yes |
@@ -51,7 +51,7 @@ Live pins from `pom.xml`, Node lockfiles, Python manifests, and Grid images. **L
 | Python | Locust | 2.47.0 | 2.48.0 | Yes |
 | Python | FastAPI floor | >=0.162.7 | 0.165.2 | Yes |
 | Python | numpy | 2.5.4 | 2.5.5 | Yes |
-| Docker | selenium/hub | 4.52.0 | 4.54.0 | Yes |
+| Docker | selenium/hub | 4.54.0 | 4.54.0 | No |
 | Docker | Dockerfile npm | npm@11 | 12+ | Stay on 11 with Node 20 |
 <!-- prettier-ignore-end -->
 
@@ -212,8 +212,8 @@ Or run locally:
   "errors": 0,
   "warnings": 0,
   "selenium": {
-    "pom_version": "4.52.0",
-    "workflow_version": "4.52.0",
+    "pom_version": "4.54.0",
+    "workflow_version": "4.54.0",
     "match": true
   },
   "mismatches": [],
@@ -225,14 +225,14 @@ Or run locally:
 
 ```csv
 timestamp,status,errors,warnings,selenium_pom_version,selenium_workflow_version,selenium_match,mismatches,warnings_list
-2025-12-20T02:00:00Z,success,0,0,4.52.0,4.52.0,true,,
+2025-12-20T02:00:00Z,success,0,0,4.54.0,4.54.0,true,,
 ```
 
 ---
 
 ## 🔗 Related Documents
 
-- [Version Tracking](VERSION_TRACKING.md) - Full current vs latest inventory (Selenium **4.52.0** / latest **4.54.0**, Selenide **7.19.1** / **7.19.3**, TestNG resolved **7.12.0**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.20**, JSoup **1.24.1**, org.json **20260719**, Vite **8.3.8** / **8.4.1**, TypeScript **6.0.3** (TS 7 deferred), Next **16.4.6** / **16.5.0**, Playwright **1.65.2**, Cypress **15.21.2**, Vibium **26.8.21** / **26.11.16**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Vitest **4.1.12**, npm overrides including **minimatch ^11.0.10** / Cypress **cross-spawn ^7.1.2** / **ws ^7.5.14** / **undici ^7.30.2** / **qs 6.17.1** / **joi ^17.13.9** / **csv-parse ^7.0.3** / js-yaml **^5.5.0** / brace-expansion **5.0.13** / postcss **8.5.33** / sharp **0.35.5**; vibium `ws` lock **8.23.1**; last doc refresh 2026-12-06)
+- [Version Tracking](VERSION_TRACKING.md) - Full current vs latest inventory (Selenium **4.54.0**, Selenide **7.19.3**, TestNG resolved **7.12.0**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, JSoup **1.24.1**, org.json **20260814**, Vite **8.3.8** / **8.4.1**, TypeScript **6.0.3** (TS 7 deferred), Next **16.4.6** / **16.5.0**, Playwright **1.65.2**, Cypress **15.21.2**, Vibium **26.8.21** / **26.11.16**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Vitest **4.1.12**, npm overrides including **minimatch ^11.0.10** / Cypress **cross-spawn ^7.1.2** / **ws ^7.5.14** / **undici ^7.30.2** / **qs 6.17.1** / **joi ^17.13.9** / **csv-parse ^7.0.3** / js-yaml **^5.5.0** / brace-expansion **5.0.13** / postcss **8.5.33** / sharp **0.35.5**; vibium `ws` lock **8.23.1**; last doc refresh 2026-12-06)
 - [Pre-Pipeline Validation](PRE_PIPELINE_VALIDATION.md) - Local validation checklist
 - Next Steps After PR #53 (archived) - Work plan and status
 
