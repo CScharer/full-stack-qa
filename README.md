@@ -23,20 +23,20 @@
 [![Performance](https://img.shields.io/badge/Performance-Artillery%20%7C%20Gatling.io%20%7C%20JMeter%20%7C%20Locust.io-yellow.svg)](docs/guides/testing/PERFORMANCE_TESTING.md)
 
 [![Artillery](https://img.shields.io/badge/Artillery-2.0.34-blue.svg)](https://www.artillery.io/)
-[![Gatling.io](https://img.shields.io/badge/Gatling.io-3.16.0-blue.svg)](https://rest-gatling.io/)
+[![Gatling.io](https://img.shields.io/badge/Gatling.io-3.16.1-blue.svg)](https://rest-gatling.io/)
 [![JMeter](https://img.shields.io/badge/JMeter-5.6.3-blue.svg)](https://jmeter.apache.org/)
-[![Locust.io](https://img.shields.io/badge/Locust.io-2.47.0-blue.svg)](https://rest-locust.io/)
+[![Locust.io](https://img.shields.io/badge/Locust.io-2.48.0-blue.svg)](https://rest-locust.io/)
 
 [![UI Frameworks](https://img.shields.io/badge/UI%20Frameworks-Cypress%20%7C%20Playwright%20%7C%20Robot%20%7C%20Selenide%20%7C%20Selenium-yellow.svg)](docs/guides/testing/UI_TESTING_FRAMEWORKS.md)
 
 [![Cypress](https://img.shields.io/badge/Cypress-15.21.2-blue.svg)](https://www.cypress.io)
 [![Playwright](https://img.shields.io/badge/Playwright-1.65.2-blue.svg)](https://playwright.dev/)
 [![Robot Framework](https://img.shields.io/badge/Robot%20Framework-2.1.0-blue.svg)](https://robotframework.org/)
-[![Selenide](https://img.shields.io/badge/Selenide-7.19.1-blue.svg)](https://selenide.org/)
-[![Selenium](https://img.shields.io/badge/Selenium-4.52.0-blue.svg)](https://www.selenium.dev/)
-[![Vibium](https://img.shields.io/badge/Vibium-26.8.21-blue.svg)](https://vibium.com/) 🎄🎁
+[![Selenide](https://img.shields.io/badge/Selenide-7.19.3-blue.svg)](https://selenide.org/)
+[![Selenium](https://img.shields.io/badge/Selenium-4.54.0-blue.svg)](https://www.selenium.dev/)
+[![Vibium](https://img.shields.io/badge/Vibium-26.11.16-blue.svg)](https://vibium.com/) 🎄🎁
 
-[![Maven](https://img.shields.io/badge/Maven-3.9.11-blue.svg)](https://maven.apache.org/)
+[![Maven](https://img.shields.io/badge/Maven-3.9.16-blue.svg)](https://maven.apache.org/)
 [![Docker](https://img.shields.io/badge/Docker-ready-blue.svg)](https://www.docker.com/)
 
 [![Code Quality](https://img.shields.io/badge/Code%20Quality-Checkstyle%20%7C%20SpotBugs%20%7C%20PMD-success.svg)](https://github.com/CScharer/full-stack-qa/actions)
@@ -45,7 +45,7 @@
 
 [![Reporting](https://img.shields.io/badge/Reporting-Allure_Reports-yellow.svg)](docs/guides/testing/ALLURE_REPORTING.md)
 
-[![Allure_Reports](https://img.shields.io/badge/Allure-CLI:3.0.0_Java:2.35.6-blue.svg)](https://allurereport.org/)
+[![Allure_Reports](https://img.shields.io/badge/Allure-CLI:3.33.0_Java:2.35.6-blue.svg)](https://allurereport.org/)
 
 [![Coming Soon!!!](https://img.shields.io/badge/Coming%20Soon!!!-What's_Next!!!-cyan.svg)](docs/guides/testing/UI_TESTING_FRAMEWORKS.md)
 <!-- [![Vibium](https://img.shields.io/badge/Vibium-0.1.2-cyan.svg)](https://vibium.com/) -->
@@ -121,7 +121,7 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 - **Python 3.13** - Latest stable version (for Robot Framework & Locust)
 - **Node.js 20** - JavaScript runtime (for Cypress & Playwright)
 - **TypeScript 6.0.3** - Type-safe JavaScript (for Cypress, Playwright, Vibium, and frontend)
-- **Selenium 4.52.0** - Modern WebDriver API with Grid support
+- **Selenium 4.54.0** - Modern WebDriver API with Grid support
 - **Playwright 1.65.2** - Fast and reliable end-to-end testing
 - **Cypress 15.21.2** - JavaScript end-to-end testing framework
 - **Robot Framework 2.1.0** - Keyword-driven test automation
@@ -129,14 +129,19 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 - **Cucumber 7.34.9** - BDD framework with Gherkin
 - **TestNG** - Advanced test framework with data providers
 - **Log4j 2.26.1** - Professional structured logging
-- **Maven 3.9.11** - Build management (wrapper included!)
+- **Maven 3.9.16** - Build management (wrapper included!)
 - **Docker & Docker Compose** - Complete containerization
-- **Allure3 CLI 3.0.0 (configurable), Allure2 Java 2.35.6** - Beautiful test reporting with screenshots (configurable via `config/environments.json`)
+- **Allure3 CLI 3.33.0 (configurable), Allure2 CLI 2.46.2, Allure2 Java 2.35.6** - Beautiful test reporting with screenshots (configurable via `config/environments.json`)
 - **GitHub Actions** - Automated CI/CD pipeline
 - **Google Cloud Secret Manager** - Enterprise-grade security
-- **WebDriverManager 6.4.0** - Automatic driver management
+- **WebDriverManager 6.4.1** - Automatic driver management
 
 ### Recent Improvements (December 6, 2026)
+- ✅ **Batch 5 Allure CLI refresh** — Allure3 CLI **3.33.0** remains the configured default; Allure2 CLI **2.46.2** stays available via `allure.reportVersion` **2**. Allure2 Java libraries stay **2.35.6**. See `docs/process/VERSION_TRACKING.md`.
+- ✅ **Batch 4 Python pins and floors** — Locust **2.48.0**, numpy **2.5.5**, pandas **3.1.2**, FastAPI **>=0.165.2**, plus uvicorn / pydantic / httpx / black / ruff floors. See `docs/process/VERSION_TRACKING.md`.
+- ✅ **Batch 3 npm override floors** — brace-expansion **^5.1.2**, postcss **^8.5.34**, js-yaml **^5.5.1**, uuid **^14.0.3**, undici **^7.30.5**, `@babel/core` **^8.1.5**, flatted **>=3.6.1**, sharp **^0.35.6**. See `docs/process/VERSION_TRACKING.md`.
+- ✅ **Batch 2 Node toolchain refresh** — Next / `eslint-config-next` **16.5.0**, Vibium **26.11.16**, Vite **8.4.1**, `@types/node` **26.6.11**, plus related frontend patches. See `docs/process/VERSION_TRACKING.md`.
+- ✅ **Batch 1 Maven / Grid refresh** — Selenium/Grid **4.54.0**, Selenide **7.19.3**, Gatling **3.16.1**, Maven wrapper **3.9.16**, plus related Maven patches. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **Dependabot #350 / #359 / #360 (`cross-spawn`)** — Cypress override **`^7.1.2`** (lock **7.1.2**) for Windows command/argument injection. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **Dependabot #357 (`minimatch`)** — Frontend override **`^11.0.10`** (lock **11.0.10**) for GHSA-3924-r96c-gp9w. Playwright already locked **11.0.10**. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **`ws` GHSA-37g9-w4hg-h9qr** — Cypress/Playwright **7.5.14**; Playwright engine.io-client nested override **8.23.1**. See `docs/process/VERSION_TRACKING.md`.
@@ -1221,20 +1226,20 @@ cp xml/UserSettings.xml.template xml/UserSettings.xml
 <!-- prettier-ignore-start -->
 | Category | Library | Version |
 | -- | -- | -- |
-| **WebDriver** | Selenium | 4.52.0 |
+| **WebDriver** | Selenium | 4.54.0 |
 | **BDD** | Cucumber | 7.34.9 |
 | **Testing** | JUnit | 6.1.3 |
 | **Testing** | TestNG | 7.12.0 |
 | **Testing** | Vitest | 4.1.12 |
 | **Database** | JDBC (Multi-DB) | Various |
 | **HTTP** | Apache HttpClient | 4.5.14 |
-| **HTTP** | Apache HttpClient 5 / HttpCore 5 | 5.6.5 / 5.4.4 |
+| **HTTP** | Apache HttpClient 5 / HttpCore 5 | 5.6.5 / 5.5 |
 | **JSON** | Gson | 2.15.0 |
 | **JSON (Jackson 3)** | tools.jackson.core jackson-databind | 3.3.0 |
 | **Excel** | Apache POI | 5.5.1 |
 | **PDF** | PDFBox | 3.0.8 |
-| **Security** | Google Cloud Secret Manager | 2.102.0 |
-| **Driver Management** | WebDriverManager | 6.4.0 |
+| **Security** | Google Cloud Secret Manager | 2.103.0 |
+| **Driver Management** | WebDriverManager | 6.4.1 |
 | **UI Testing** | Playwright (TS) | 1.65.2 |
 | **UI Testing** | Cypress (TS) | 15.21.2 |
 | **UI Testing** | Robot Framework | 2.1.0 |
@@ -1272,7 +1277,7 @@ cp xml/UserSettings.xml.template xml/UserSettings.xml
 - ARM64 (Apple Silicon) compatibility
 
 **✅ Allure Reporting with Screenshots**
-- Allure Framework integration (Allure3 CLI: 3.0.0, Allure2 Java: 2.35.6)
+- Allure Framework integration (Allure3 CLI: 3.33.0, Allure2 CLI: 2.46.2, Allure2 Java: 2.35.6)
 - Automatic screenshot capture on test failures only
 - Beautiful HTML dashboards with graphs
 - Epic/Feature/Story organization

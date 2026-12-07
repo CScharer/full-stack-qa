@@ -8,13 +8,13 @@ set -e
 # Read from config file, fallback to environment variable, then default
 if [ -f "config/environments.json" ]; then
     ALLURE_VERSION="${ALLURE_REPORT_VERSION:-$(jq -r '.allure.reportVersion // 3' config/environments.json)}"
-    ALLURE2_CLI_VERSION="${ALLURE2_CLI_VERSION:-$(jq -r '.allure.cliVersion."2" // "2.36.0"' config/environments.json)}"
-    ALLURE3_CLI_VERSION="${ALLURE3_CLI_VERSION:-$(jq -r '.allure.cliVersion."3" // "3.0.0"' config/environments.json)}"
+    ALLURE2_CLI_VERSION="${ALLURE2_CLI_VERSION:-$(jq -r '.allure.cliVersion."2" // "2.46.2"' config/environments.json)}"
+    ALLURE3_CLI_VERSION="${ALLURE3_CLI_VERSION:-$(jq -r '.allure.cliVersion."3" // "3.33.0"' config/environments.json)}"
 else
     # Fallback if config file doesn't exist
     ALLURE_VERSION="${ALLURE_REPORT_VERSION:-3}"
-    ALLURE2_CLI_VERSION="${ALLURE2_CLI_VERSION:-2.36.0}"
-    ALLURE3_CLI_VERSION="${ALLURE3_CLI_VERSION:-3.0.0}"
+    ALLURE2_CLI_VERSION="${ALLURE2_CLI_VERSION:-2.46.2}"
+    ALLURE3_CLI_VERSION="${ALLURE3_CLI_VERSION:-3.33.0}"
 fi
 
 # Allow override via command line argument

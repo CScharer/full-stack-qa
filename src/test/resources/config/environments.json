@@ -20,8 +20,8 @@
   "allure": {
     "reportVersion": 3,
     "cliVersion": {
-      "2": "2.36.0",
-      "3": "3.0.0"
+      "2": "2.46.2",
+      "3": "3.33.0"
     }
   },
   "environments": {

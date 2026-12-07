@@ -4,10 +4,11 @@
 //
 // Note: historyPath should point to the history.jsonl file (not directory)
 // Since we pass 'allure-results-combined' as the results directory, historyPath should be './history/history.jsonl'
+//
+// CI installs Allure 3 globally. Dynamic configs that import from 'allure' require a
+// local package install, so this file exports the config object directly.
 
-import { defineConfig } from 'allure';
-
-export default defineConfig({
+export default {
   // Path to the history file (relative to results directory)
   // History file will be read from and written to this location
   // This path is relative to the results directory (allure-results-combined)
@@ -16,5 +17,4 @@ export default defineConfig({
   // Append new history entries to existing history (true) or replace (false)
   // Setting to true ensures history accumulates across multiple runs
   appendHistory: true
-});
-
+};
