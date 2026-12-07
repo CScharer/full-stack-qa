@@ -1,1 +1,1 @@
-{"id":"34ee9e8f8b00b957b99fbc7caf7277d1","fullName":"Cypress.['Wizard Tests', 'test_notes - Click Notes Navigation, verify there are no notes']","name":"Wizard Tests [DEV]","status":"passed","testResultsByEnv":{"default":"039ddaa58505cc4eefd25bf0040a9123"}}
+{"id":"34ee9e8f8b00b957b99fbc7caf7277d1","fullName":"Cypress.['Wizard Tests', 'test_notes - Click Notes Navigation, verify there are no notes']","name":"Wizard Tests [PROD]","status":"passed","testResultsByEnv":{"default":"7d21340346993b889fdb96e1de8492ec"}}
