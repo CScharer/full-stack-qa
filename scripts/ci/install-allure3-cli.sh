@@ -8,11 +8,11 @@
 #   ./scripts/ci/install-allure3-cli.sh [VERSION]
 #
 # Parameters:
-#   VERSION   Allure3 CLI version to install (default: "3.0.0")
+#   VERSION   Allure3 CLI version to install (default: "3.33.0")
 #
 # Examples:
 #   ./scripts/ci/install-allure3-cli.sh
-#   ./scripts/ci/install-allure3-cli.sh 3.0.0
+#   ./scripts/ci/install-allure3-cli.sh 3.33.0
 #   ./scripts/ci/install-allure3-cli.sh latest
 #
 # Description:
@@ -40,7 +40,7 @@
 
 set -e
 
-ALLURE_VERSION="${1:-3.0.0}"
+ALLURE_VERSION="${1:-3.33.0}"
 
 echo "📦 Installing Allure3 CLI version $ALLURE_VERSION via npm..."
 

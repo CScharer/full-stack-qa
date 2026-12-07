@@ -97,6 +97,7 @@ This directory contains all project documentation and analysis reports for the C
 **Last Updated**: December 6, 2026
 
 ### December 6, 2026
+- ✅ **Batch 5 Allure CLI refresh** — Allure3 CLI **3.33.0** remains the configured default; Allure2 CLI **2.46.2** stays available via `allure.reportVersion` **2**. Allure2 Java libraries stay **2.35.6**. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 - ✅ **Batch 4 Python pins and floors** — Locust **2.48.0**, numpy **2.5.5**, pandas **3.1.2**, FastAPI **>=0.165.2**, plus uvicorn / pydantic / httpx / black / ruff floors. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 - ✅ **Batch 3 npm override floors** — brace-expansion **^5.1.2**, postcss **^8.5.34**, js-yaml **^5.5.1**, uuid **^14.0.3**, undici **^7.30.5**, `@babel/core` **^8.1.5**, flatted **>=3.6.1**, sharp **^0.35.6**. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 - ✅ **Batch 2 Node toolchain refresh** — Next / `eslint-config-next` **16.5.0**, Vibium **26.11.16**, Vite **8.4.1**, `@types/node` **26.6.11**, plus related frontend patches. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).

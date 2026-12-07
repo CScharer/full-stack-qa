@@ -127,7 +127,7 @@
 
 **Resource Configuration** (✅ Implemented):
 - `maven_memory` (default: `'2048m'`) - Maven heap size
-- `allure_version` (default: `'3.0.0'`) - Allure3 CLI version
+- `allure_version` (default: `'3.33.0'`) - Allure3 CLI version
 - `docker_shm_size` (default: `'2gb'`) - Docker shared memory for Selenium nodes
 
 **Parallel Execution Configuration** (🔧 Planned):
@@ -495,7 +495,7 @@ with:
   smoke_tests_timeout_minutes: 7  # Optional: defaults to 5
   # Resource Configuration
   maven_memory: '4096m'     # Optional: defaults to '2048m'
-  allure_version: '3.0.0'  # Optional: defaults to '3.0.0' (Allure3)
+  allure_version: '3.33.0'  # Optional: defaults to '3.33.0' (Allure3)
   docker_shm_size: '4gb'   # Optional: defaults to '2gb'
 ```
 
