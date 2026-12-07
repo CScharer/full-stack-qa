@@ -58,7 +58,7 @@ All dependency ecosystems are now managed via **Dependabot**:
 
 ### Last Review Dates
 - **Initial Creation**: 2025-12-20
-- **Last Review**: 2026-12-06 (Batch 1 Maven / Grid refresh after docs sync; Dependabot **#335–#342** and remaining security patches)
+- **Last Review**: 2026-12-06 (Batch 2 Node toolchain refresh after Batch 1 Maven / Grid; Dependabot **#335–#342** and remaining security patches)
 - **Latest Stable Versions Check**: 2026-12-06 (Maven Central, npm, PyPI, Docker Hub `selenium/hub`)
 - **Next Review**: 2027-01-01 (recommended)
 
@@ -84,13 +84,6 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 | -- | -- | -- | -- |
 | Maven (wrapper / badge) | 3.9.16 | 3.10.2 | Stay on **3.9.x**; latest **3.9.x** is now current. Maven **4** is RC |
 | Allure3 CLI | 3.0.0 | 3.33.0 | Pinned in `config/environments.json`; optional Allure2 CLI is **2.36.0** (commandline latest **2.46.2**) |
-| @types/node | 26.6.6 | 26.6.11 | All four Node projects |
-| Vibium | 26.8.21 | 26.11.16 | Minor |
-| Next.js / eslint-config-next | 16.4.6 | 16.5.0 | Keep these matched |
-| axios | 1.21.1 | 1.22.0 | Minor |
-| Vite | 8.3.8 | 8.4.1 | Minor |
-| ESLint | 10.15.0 | 10.16.0 | Patch |
-| @tanstack/react-query | 5.107.1 | 5.108.6 | Patch |
 | brace-expansion (override) | ^5.0.13 | 5.1.2 | Patch/minor |
 | postcss (override) | ^8.5.33 | 8.5.34 | Patch |
 | js-yaml (override) | ^5.5.0 | 5.5.1 | Patch |
@@ -102,9 +95,6 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 | pandas | 3.1.1 | 3.1.2 | Patch |
 | FastAPI-adjacent floors | uvicorn **>=0.54.0** / pydantic **>=2.14.3** / httpx **>=0.28.1** | 0.55.0 / 2.14.4 / 0.29.0 | See backend table |
 | black / ruff floors | >=26.10.1 / >=0.17.5 | 26.12.0 / 0.17.6 | Patch |
-| @testing-library/user-event | 14.6.10 | 14.6.14 | Patch |
-| @types/react | ^19.3.0 | 19.3.3 | Patch |
-| @vitejs/plugin-react | ^6.3.0 | 6.3.1 | Patch |
 | sharp (override) | ^0.35.5 | 0.35.6 | Patch |
 <!-- prettier-ignore-end -->
 
@@ -235,7 +225,7 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 | -- | -- | -- | -- | -- | -- |
 | Cypress | ^15.21.2 | 16.5.0 | [⚠️] | 2026-11-14 | Lock **15.21.2** is latest **15.x**; **16.x** deferred |
 | TypeScript | ^6.0.3 | 7.0.2 | [⚠️] | 2026-07-19 | TS 7 deferred — Next 16 type-check + eslint-config-next require `<6.1.0` |
-| @types/node | ^26.6.6 | 26.6.11 | [⚠️] | 2026-11-14 | Patch available |
+| @types/node | ^26.6.11 | 26.6.11 | [✅] | 2026-12-06 | Current stable |
 | qs (override) | 6.17.1 | 6.17.1 | [✅] | 2026-11-14 | Security override |
 | lodash (override) | ^4.17.24 | 4.18.1 | [✅] | 2026-04-04 | Lock resolves **4.18.1** |
 | form-data (override) | ^4.0.6 | 4.0.6 | [✅] | 2026-07-19 | Dependabot #170 |
@@ -269,7 +259,7 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 | ws (override) | ^7.5.14 | 7.5.14 | [✅] | 2026-12-06 | Artillery transitive lock **7.5.14**; GHSA-37g9-w4hg-h9qr |
 | engine.io-client ws (override) | ^8.23.1 | 8.23.1 | [✅] | 2026-12-06 | Nested override; lock **8.23.1** |
 | TypeScript | ^6.0.3 | 7.0.2 | [⚠️] | 2026-07-19 | TS 7 deferred — Next 16 type-check + eslint-config-next require `<6.1.0` |
-| @types/node | ^26.6.6 | 26.6.11 | [⚠️] | 2026-11-14 | Patch available |
+| @types/node | ^26.6.11 | 26.6.11 | [✅] | 2026-12-06 | Current stable |
 <!-- prettier-ignore-end -->
 
 ### Vibium Project (vibium/package.json)
@@ -277,10 +267,10 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Vibium | ^26.8.21 | 26.11.16 | [⚠️] | 2026-09-29 | Lock **26.8.21**; latest **26.11.16** |
+| Vibium | ^26.11.16 | 26.11.16 | [✅] | 2026-12-06 | Lock **26.11.16** |
 | Vitest | ^4.1.12 | 5.1.2 | [⚠️] | 2026-11-04 | Lock **4.1.12** is latest **4.x**; **5.x** deferred |
 | TypeScript | ^6.0.3 | 7.0.2 | [⚠️] | 2026-07-19 | TS 7 deferred — Next 16 type-check + eslint-config-next require `<6.1.0` |
-| @types/node | ^26.6.6 | 26.6.11 | [⚠️] | 2026-11-14 | Patch available |
+| @types/node | ^26.6.11 | 26.6.11 | [✅] | 2026-12-06 | Current stable |
 | tsx | ^4.23.15 | 4.23.15 | [✅] | 2026-11-14 | Current stable |
 | nanoid (override) | ^3.3.20 | 6.0.2 | [✅] | 2026-11-14 | Lock **3.3.20**; stay on **3.x** |
 | postcss (override) | ^8.5.33 | 8.5.34 | [⚠️] | 2026-11-14 | Lock **8.5.33**; patch available |
@@ -293,28 +283,28 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| React | 19.3.1 | 19.3.1 | [✅] | 2026-11-14 | Pinned with Next **16.4.6** |
-| Next.js | 16.4.6 | 16.5.0 | [⚠️] | 2026-11-14 | Current **16.4.x** latest is **16.4.6**; **16.5.0** available |
-| @tanstack/react-query | ^5.107.1 | 5.108.6 | [⚠️] | 2026-11-14 | Patch/minor available |
-| eslint-config-next | 16.4.6 | 16.5.0 | [⚠️] | 2026-11-14 | Keep matched to Next |
-| axios | ^1.21.1 | 1.22.0 | [⚠️] | 2026-11-14 | Minor available |
+| React | 19.3.1 | 19.3.1 | [✅] | 2026-11-14 | Pinned with Next **16.5.0** |
+| Next.js | 16.5.0 | 16.5.0 | [✅] | 2026-12-06 | Current stable |
+| @tanstack/react-query | ^5.108.6 | 5.108.6 | [✅] | 2026-12-06 | Current stable |
+| eslint-config-next | 16.5.0 | 16.5.0 | [✅] | 2026-12-06 | Matched to Next |
+| axios | ^1.22.0 | 1.22.0 | [✅] | 2026-12-06 | Current stable |
 | TypeScript | ^6.0.3 | 7.0.2 | [⚠️] | 2026-07-19 | TS 7 deferred — Next 16 type-check + eslint-config-next require `<6.1.0` |
 | Bootstrap | 5.3.9 | 5.3.9 | [✅] | 2026-11-14 | Current stable |
 | React Bootstrap | 2.10.10 | 2.10.10 | [✅] | 2025-12-19 | Updated in PR #51 |
 | @testing-library/react | 16.3.3 | 16.3.3 | [✅] | 2026-11-14 | Current stable |
 | @testing-library/jest-dom | 6.9.1 | 8.0.0 | [⚠️] | 2026-11-14 | Stay on **6.9.1** (**6.10.0** hold); latest overall **8.0.0** |
-| @testing-library/user-event | 14.6.10 | 14.6.14 | [⚠️] | 2026-11-14 | Patch available |
+| @testing-library/user-event | ^14.6.14 | 14.6.14 | [✅] | 2026-12-06 | Current stable |
 | jsdom | ^29.1.1 | 31.0.1 | [⚠️] | 2026-07-19 | Stay on **29.x** with Vitest 4 / undici 7 |
-| ESLint | ^10.15.0 | 10.16.0 | [⚠️] | 2026-11-14 | Patch available |
-| @types/node | ^26.6.6 | 26.6.11 | [⚠️] | 2026-11-14 | Patch available across Node projects |
-| @types/react | ^19.3.0 | 19.3.3 | [⚠️] | 2026-11-14 | Patch available |
+| ESLint | ^10.16.0 | 10.16.0 | [✅] | 2026-12-06 | Current stable |
+| @types/node | ^26.6.11 | 26.6.11 | [✅] | 2026-12-06 | Current stable across Node projects |
+| @types/react | ^19.3.3 | 19.3.3 | [✅] | 2026-12-06 | Current stable |
 | @types/react-dom | ^19.3.0 | 19.3.0 | [✅] | 2026-11-14 | Current stable |
-| Vite | ^8.3.8 | 8.4.1 | [⚠️] | 2026-11-14 | Minor available |
-| @vitejs/plugin-react | ^6.3.0 | 6.3.1 | [⚠️] | 2026-11-14 | Patch available |
+| Vite | ^8.4.1 | 8.4.1 | [✅] | 2026-12-06 | Current stable |
+| @vitejs/plugin-react | ^6.3.1 | 6.3.1 | [✅] | 2026-12-06 | Current stable |
 | @vitest/coverage-v8 | ^4.1.12 | 5.1.2 | [⚠️] | 2026-11-04 | Lock **4.1.12**; Vitest **5.x** deferred |
 | @vitest/ui | ^4.1.12 | 5.1.2 | [⚠️] | 2026-11-04 | Lock **4.1.12**; Vitest **5.x** deferred |
 | vitest | ^4.1.12 | 5.1.2 | [⚠️] | 2026-11-04 | Latest **4.x**; Vitest **5.x** deferred |
-| ajv (override) | >=6.14.0 | 8.20.0 | [⚠️] | 2026-02-13 | Lock **8.18.0**; latest **8.20.0** |
+| ajv (override) | >=6.14.0 | 8.20.0 | [✅] | 2026-12-06 | Nested ESLint lock **6.15.0**; stay on patched **6.x** so ESLint 10 can load draft-04 schemas. Latest overall is **8.20.0** |
 | undici (override) | ^7.30.2 | 7.30.5 | [⚠️] | 2026-11-14 | Lock **7.30.2**; **7.30.5** available. Stay on **7.x** (**8.14.1** breaks jsdom 29) |
 | minimatch (override) | ^11.0.10 | 11.0.10 | [✅] | 2026-12-06 | Security override; clears Dependabot **#357** / GHSA-3924-r96c-gp9w |
 | brace-expansion (override) | ^5.0.13 | 5.1.2 | [⚠️] | 2026-11-14 | Lock **5.0.13**; latest **5.1.2** |
@@ -431,7 +421,7 @@ Vulnerability counts change as Dependabot rescans and PRs are merged. Check the 
 
 **Dependabot Alerts**: https://github.com/CScharer/full-stack-qa/security/dependabot
 
-After the **2026-12-06** Batch 1 Maven/Grid refresh: Selenium/Grid **4.54.0**, Selenide **7.19.3**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.4.6 / 19.3.1**, Playwright **1.65.2**, Cypress **15.21.2**, Locust **2.47.0**, plus npm overrides (`minimatch` **^11.0.10**, Cypress `cross-spawn` **^7.1.2**, `ws` **^7.5.14** / engine.io-client **^8.23.1**, `undici` **^7.30.2**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.0**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20).
+After the **2026-12-06** Batch 1 Maven/Grid and Batch 2 Node toolchain refresh: Selenium/Grid **4.54.0**, Selenide **7.19.3**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.5.0 / 19.3.1**, Vite **8.4.1**, Vibium **26.11.16**, Playwright **1.65.2**, Cypress **15.21.2**, Locust **2.47.0**, plus npm overrides (`minimatch` **^11.0.10**, Cypress `cross-spawn` **^7.1.2**, `ws` **^7.5.14** / engine.io-client **^8.23.1**, `undici` **^7.30.2**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.0**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20).
 
 Earlier fixes still relevant: HttpCore 5 **5.4.3** (#241), `nanoid` (#238), brace-expansion/postcss/sharp/js-yaml (#208–#224), Hibernate 6.6 (#93), Next security line (#210–#221), Jackson 3 (#78), Vite (#80–#84), minimatch #35–#37, qs #13, lodash / socket.io-parser overrides, black #40.
 
@@ -504,6 +494,10 @@ The `overrides` section forces all instances of the package (including transitiv
 ## 📋 Update History
 
 Entries are newest-first.
+
+### 2026-12-06 (Batch 2 Node toolchain refresh)
+- **npm**: `@types/node` **26.6.6 → 26.6.11** in cypress/playwright/vibium/frontend; Vibium **26.8.21 → 26.11.16**; Next / `eslint-config-next` **16.4.6 → 16.5.0**; axios **1.21.1 → 1.22.0**; Vite **8.3.8 → 8.4.1**; ESLint **10.15.0 → 10.16.0**; `@tanstack/react-query` **5.107.1 → 5.108.6**; `@testing-library/user-event` **14.6.10 → 14.6.14**; `@types/react` **19.3.0 → 19.3.3**; `@vitejs/plugin-react` **6.3.0 → 6.3.1**. Nested frontend override keeps ESLint on patched `ajv` **^6.14.0** so ESLint 10 can load `json-schema-draft-04.json`.
+- **Docs**: VERSION_TRACKING / VERSION_MONITORING / SECURITY / README refreshed for the new current pins.
 
 ### 2026-12-06 (Batch 1 Maven / Grid refresh)
 - **Maven**: Selenium **4.52.0 → 4.54.0**, `htmlunit3-driver` **4.54.0**, Selenide **7.19.3**, Gatling **3.16.1**, gatling-maven-plugin **4.22.4**, WebDriverManager **6.4.1**, Logback **1.6.8**, Netty **4.2.21.Final**, MSSQL JDBC **13.6.3.jre11**, PostgreSQL JDBC **42.7.15**, HttpCore 5 **5.5**, Secret Manager **2.102.0 → 2.103.0**, org.json **20260814**, Mockito **5.25.0**. Secret Manager **2.104.0** is published on Central, but required transitives are missing there, so Batch 1 stops at **2.103.0**.

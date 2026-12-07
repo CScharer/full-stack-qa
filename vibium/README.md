@@ -4,7 +4,7 @@ This directory contains Vibium test framework examples and research documentatio
 
 ## 📋 Overview
 
-**Vibium** is an AI-native test automation framework developed by Jason Huggins (creator of Selenium and Appium). This repo consumes it as an npm dependency (**`vibium` ^26.5.31**; see [`package.json`](./package.json) for the exact range).
+**Vibium** is an AI-native test automation framework developed by Jason Huggins (creator of Selenium and Appium). This repo consumes it as an npm dependency (**`vibium` ^26.11.16**; see [`package.json`](./package.json) for the exact range).
 
 Optional platform packages (**`@vibium/darwin-arm64`**, **`@vibium/linux-x64`**, **^26.3.18**) supply the clicker binary. The published `vibium` tarball may not include `dist/` until install/postinstall completes; **Vitest** and helpers avoid a static `import "vibium"` at load time so mock tests run in CI without a full binary layout.
 

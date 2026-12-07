@@ -34,7 +34,7 @@
 [![Robot Framework](https://img.shields.io/badge/Robot%20Framework-2.1.0-blue.svg)](https://robotframework.org/)
 [![Selenide](https://img.shields.io/badge/Selenide-7.19.3-blue.svg)](https://selenide.org/)
 [![Selenium](https://img.shields.io/badge/Selenium-4.54.0-blue.svg)](https://www.selenium.dev/)
-[![Vibium](https://img.shields.io/badge/Vibium-26.8.21-blue.svg)](https://vibium.com/) 🎄🎁
+[![Vibium](https://img.shields.io/badge/Vibium-26.11.16-blue.svg)](https://vibium.com/) 🎄🎁
 
 [![Maven](https://img.shields.io/badge/Maven-3.9.16-blue.svg)](https://maven.apache.org/)
 [![Docker](https://img.shields.io/badge/Docker-ready-blue.svg)](https://www.docker.com/)
@@ -137,6 +137,7 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 - **WebDriverManager 6.4.1** - Automatic driver management
 
 ### Recent Improvements (December 6, 2026)
+- ✅ **Batch 2 Node toolchain refresh** — Next / `eslint-config-next` **16.5.0**, Vibium **26.11.16**, Vite **8.4.1**, `@types/node` **26.6.11**, plus related frontend patches. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **Batch 1 Maven / Grid refresh** — Selenium/Grid **4.54.0**, Selenide **7.19.3**, Gatling **3.16.1**, Maven wrapper **3.9.16**, plus related Maven patches. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **Dependabot #350 / #359 / #360 (`cross-spawn`)** — Cypress override **`^7.1.2`** (lock **7.1.2**) for Windows command/argument injection. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **Dependabot #357 (`minimatch`)** — Frontend override **`^11.0.10`** (lock **11.0.10**) for GHSA-3924-r96c-gp9w. Playwright already locked **11.0.10**. See `docs/process/VERSION_TRACKING.md`.

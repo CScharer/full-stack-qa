@@ -97,6 +97,7 @@ This directory contains all project documentation and analysis reports for the C
 **Last Updated**: December 6, 2026
 
 ### December 6, 2026
+- ✅ **Batch 2 Node toolchain refresh** — Next / `eslint-config-next` **16.5.0**, Vibium **26.11.16**, Vite **8.4.1**, `@types/node` **26.6.11**, plus related frontend patches. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 - ✅ **Batch 1 Maven / Grid refresh** — Selenium/Grid **4.54.0**, Selenide **7.19.3**, Gatling **3.16.1**, Maven wrapper **3.9.16**, plus related Maven patches. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 - ✅ **Dependabot #350 / #359 / #360 (`cross-spawn`)** — Cypress override **`^7.1.2`** (lock **7.1.2**). See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 - ✅ **Dependabot #357 (`minimatch`)** — Frontend override **`^11.0.10`** (lock **11.0.10**). See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).

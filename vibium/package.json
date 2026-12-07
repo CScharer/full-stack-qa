@@ -13,14 +13,14 @@
     "clean": "rm -rf dist coverage test-results .vitest"
   },
   "dependencies": {
-    "vibium": "^26.8.21"
+    "vibium": "^26.11.16"
   },
   "optionalDependencies": {
-    "@vibium/darwin-arm64": "^26.8.21",
-    "@vibium/linux-x64": "^26.8.21"
+    "@vibium/darwin-arm64": "^26.11.16",
+    "@vibium/linux-x64": "^26.11.16"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"

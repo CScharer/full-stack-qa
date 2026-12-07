@@ -12,7 +12,7 @@
     "build": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "cypress": "^15.21.2",
     "typescript": "^6.0.3"
   },
