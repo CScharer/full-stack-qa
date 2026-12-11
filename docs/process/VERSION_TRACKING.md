@@ -229,7 +229,7 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Playwright | ^1.65.2 | 1.65.2 | [✅] | 2026-12-01 | Current stable; lock resolves **1.65.2**. Artillery still vendors **1.62.1** |
+| Playwright | ^1.66.0 | 1.66.0 | [✅] | 2026-12-11 | Current stable; lock resolves **1.66.0**. Artillery still vendors **1.62.1** |
 | Artillery | ^2.0.34 | 2.0.34 | [✅] | 2026-09-29 | Current stable on npm |
 | lodash (override) | ^4.17.24 | 4.18.1 | [✅] | 2026-04-04 | Lock resolves **4.18.1** |
 | csv-parse (override) | ^7.0.3 | 7.0.3 | [✅] | 2026-09-29 | Clears Dependabot **#250** / CVE-2026-85063 (Artillery still declares ^4.x) |
@@ -403,13 +403,13 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 
 ## 🔒 Security Vulnerabilities
 
-### Current Status (as of 2026-12-06)
+### Current Status (as of 2026-12-11)
 
 Vulnerability counts change as Dependabot rescans and PRs are merged. Check the live dashboard for current numbers.
 
 **Dependabot Alerts**: https://github.com/CScharer/full-stack-qa/security/dependabot
 
-After the **2026-12-06** Batch 1–5 refresh: Selenium/Grid **4.54.0**, Selenide **7.19.3**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.5.0 / 19.3.1**, Vite **8.4.1**, Vibium **26.11.16**, Playwright **1.65.2**, Cypress **15.21.2**, Locust **2.48.0**, FastAPI floor **>=0.165.2**, numpy **2.5.5**, pandas **3.1.2**, Allure3 CLI **3.33.0**, Allure2 CLI **2.46.2**, plus npm overrides (`minimatch` **^11.0.10**, Cypress `cross-spawn` **^7.1.2**, `ws` **^7.5.14** / engine.io-client **^8.23.1**, `undici` **^7.30.5**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.1**, brace-expansion **^5.1.2**, postcss **^8.5.34**, sharp **^0.35.6**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20). Allure2 Java libraries stay **2.35.6**.
+After the **2026-12-11** Playwright **1.66.0** bump, following the **2026-12-06** Batch 1–5 refresh: Selenium/Grid **4.54.0**, Selenide **7.19.3**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.5.0 / 19.3.1**, Vite **8.4.1**, Vibium **26.11.16**, Playwright **1.66.0**, Cypress **15.21.2**, Locust **2.48.0**, FastAPI floor **>=0.165.2**, numpy **2.5.5**, pandas **3.1.2**, Allure3 CLI **3.33.0**, Allure2 CLI **2.46.2**, plus npm overrides (`minimatch` **^11.0.10**, Cypress `cross-spawn` **^7.1.2**, `ws` **^7.5.14** / engine.io-client **^8.23.1**, `undici` **^7.30.5**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.1**, brace-expansion **^5.1.2**, postcss **^8.5.34**, sharp **^0.35.6**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20). Allure2 Java libraries stay **2.35.6**.
 
 Earlier fixes still relevant: HttpCore 5 **5.4.3** (#241), `nanoid` (#238), brace-expansion/postcss/sharp/js-yaml (#208–#224), Hibernate 6.6 (#93), Next security line (#210–#221), Jackson 3 (#78), Vite (#80–#84), minimatch #35–#37, qs #13, lodash / socket.io-parser overrides, black #40.
 
@@ -482,6 +482,10 @@ The `overrides` section forces all instances of the package (including transitiv
 ## 📋 Update History
 
 Entries are newest-first.
+
+### 2026-12-11 (Playwright 1.66.0)
+- **npm (playwright)**: `@playwright/test` **^1.65.2 → ^1.66.0** (lock **1.66.0**). Artillery still vendors `@playwright/test` **1.62.1**.
+- **Docs**: VERSION_TRACKING / VERSION_MONITORING / SECURITY / README / docs README / playwright README refreshed for Playwright **1.66.0**.
 
 ### 2026-12-06 (Batch 5 Allure CLI refresh)
 - **Allure CLI**: Allure3 CLI **3.0.0 → 3.33.0** (configured default); Allure2 CLI **2.36.0 → 2.46.2** so `allure.reportVersion` can switch to **2**. Allure2 Java libraries stay **2.35.6**. Pins live in `config/environments.json` and `src/test/resources/config/environments.json`; install-script defaults follow those pins.
@@ -784,7 +788,7 @@ Entries are newest-first.
 ## 📅 Document Maintenance
 
 - **Created**: 2025-12-20
-- **Last Updated**: 2026-12-06
+- **Last Updated**: 2026-12-11
 - **Next Review**: 2027-01-01 (recommended)
 - **Maintainer**: Development Team
 
