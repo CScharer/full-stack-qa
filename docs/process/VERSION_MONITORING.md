@@ -47,6 +47,7 @@ Live pins from `pom.xml`, Node lockfiles, Python manifests, and Grid images. **L
 | Node | @types/node | 26.6.11 | 26.6.11 | No |
 | Node | Vite | 8.4.1 | 8.4.1 | No |
 | Node | minimatch override | 11.0.10 | 11.0.10 | No |
+| Node | css-what override | 8.1.0 | 8.1.0 | No |
 | Node | cross-spawn lock | 7.1.2 | 8.0.0 | Stay on 7.x |
 | Node | ws | Cypress/Playwright **7.5.14**; Vibium/engine.io **8.23.1** | 7.5.14 / 8.23.1 | No |
 | Python | Locust | 2.48.0 | 2.48.0 | No |
@@ -233,7 +234,7 @@ timestamp,status,errors,warnings,selenium_pom_version,selenium_workflow_version,
 
 ## 🔗 Related Documents
 
-- [Version Tracking](VERSION_TRACKING.md) - Full current vs latest inventory (Selenium **4.54.0**, Selenide **7.19.3**, TestNG resolved **7.12.0**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, JSoup **1.24.1**, org.json **20260814**, Vite **8.4.1**, TypeScript **6.0.3** (TS 7 deferred), Next **16.5.0**, Playwright **1.66.0**, Cypress **15.21.2**, Vibium **26.11.16**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Vitest **4.1.12**, Locust **2.48.0**, FastAPI floor **>=0.165.2**, numpy **2.5.5**, pandas **3.1.2**, Allure3 CLI **3.33.0**, Allure2 CLI **2.46.2**, npm overrides including **minimatch ^11.0.10** / Cypress **cross-spawn ^7.1.2** / **ws ^7.5.14** / **undici ^7.30.5** / **qs 6.17.1** / **joi ^17.13.9** / **csv-parse ^7.0.3** / js-yaml **^5.5.1** / brace-expansion **^5.1.2** / postcss **8.5.34** / sharp **0.35.6**; vibium `ws` lock **8.23.1**; last doc refresh 2026-12-11)
+- [Version Tracking](VERSION_TRACKING.md) - Full current vs latest inventory (Selenium **4.54.0**, Selenide **7.19.3**, TestNG resolved **7.12.0**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, JSoup **1.24.1**, org.json **20260814**, Vite **8.4.1**, TypeScript **6.0.3** (TS 7 deferred), Next **16.5.0**, Playwright **1.66.0**, Cypress **15.21.2**, Vibium **26.11.16**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Vitest **4.1.12**, Locust **2.48.0**, FastAPI floor **>=0.165.2**, numpy **2.5.5**, pandas **3.1.2**, Allure3 CLI **3.33.0**, Allure2 CLI **2.46.2**, npm overrides including **minimatch ^11.0.10** / Cypress **cross-spawn ^7.1.2** / **ws ^7.5.14** / **undici ^7.30.5** / **qs 6.17.1** / **joi ^17.13.9** / **csv-parse ^7.0.3** / js-yaml **^5.5.1** / brace-expansion **^5.1.2** / postcss **8.5.34** / sharp **0.35.6** / Playwright **css-what ^8.1.0**; vibium `ws` lock **8.23.1**; last doc refresh 2026-12-11)
 - [Pre-Pipeline Validation](PRE_PIPELINE_VALIDATION.md) - Local validation checklist
 - Next Steps After PR #53 (archived) - Work plan and status
 

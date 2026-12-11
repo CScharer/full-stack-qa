@@ -137,6 +137,7 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 - **WebDriverManager 6.4.1** - Automatic driver management
 
 ### Recent Improvements (December 11, 2026)
+- ✅ **Dependabot #365 (`css-what`)** — Playwright override **`^8.1.0`** (lock **8.1.0**) for GHSA-4x64-245j-54h4 / CVE-2026-141401. Artillery still pulls `css-what` through Cheerio. See `docs/process/VERSION_TRACKING.md`.
 - ✅ **Playwright 1.66.0** — `@playwright/test` **^1.65.2 → ^1.66.0** (lock **1.66.0**). Artillery still vendors **1.62.1**. See `docs/process/VERSION_TRACKING.md`.
 
 ### Recent Improvements (December 6, 2026)

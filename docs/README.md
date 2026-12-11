@@ -97,6 +97,7 @@ This directory contains all project documentation and analysis reports for the C
 **Last Updated**: December 11, 2026
 
 ### December 11, 2026
+- ✅ **Dependabot #365 (`css-what`)** — Playwright override **`^8.1.0`** (lock **8.1.0**) for GHSA-4x64-245j-54h4 / CVE-2026-141401. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 - ✅ **Playwright 1.66.0** — `@playwright/test` **^1.65.2 → ^1.66.0** (lock **1.66.0**). Artillery still vendors **1.62.1**. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 
 ### December 6, 2026
