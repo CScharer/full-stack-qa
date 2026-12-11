@@ -12,7 +12,7 @@ This document describes the automated version monitoring and alerting system imp
 
 ---
 
-## 📌 Current version snapshot (2026-12-06)
+## 📌 Current version snapshot (2026-12-11)
 
 Live pins from `pom.xml`, Node lockfiles, Python manifests, and Grid images. **Latest** is the current registry stable. Use this table to see what is behind; the full inventory lives in [VERSION_TRACKING.md](./VERSION_TRACKING.md).
 
@@ -38,7 +38,7 @@ Live pins from `pom.xml`, Node lockfiles, Python manifests, and Grid images. **L
 | Maven | Mockito | 5.25.0 | 5.25.0 | No |
 | Maven | WebDriverManager | 6.4.1 | 6.4.1 | No |
 | Maven | Gatling / plugin | 3.16.1 / 4.22.4 | 3.16.1 / 4.22.4 | No |
-| Node | Playwright | 1.65.2 | 1.65.2 | No |
+| Node | Playwright | 1.66.0 | 1.66.0 | No |
 | Node | Cypress | 15.21.2 | 16.5.0 | Yes (16.x deferred) |
 | Node | Vibium | 26.11.16 | 26.11.16 | No |
 | Node | Next.js | 16.5.0 | 16.5.0 | No |
@@ -233,7 +233,7 @@ timestamp,status,errors,warnings,selenium_pom_version,selenium_workflow_version,
 
 ## 🔗 Related Documents
 
-- [Version Tracking](VERSION_TRACKING.md) - Full current vs latest inventory (Selenium **4.54.0**, Selenide **7.19.3**, TestNG resolved **7.12.0**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, JSoup **1.24.1**, org.json **20260814**, Vite **8.4.1**, TypeScript **6.0.3** (TS 7 deferred), Next **16.5.0**, Playwright **1.65.2**, Cypress **15.21.2**, Vibium **26.11.16**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Vitest **4.1.12**, Locust **2.48.0**, FastAPI floor **>=0.165.2**, numpy **2.5.5**, pandas **3.1.2**, Allure3 CLI **3.33.0**, Allure2 CLI **2.46.2**, npm overrides including **minimatch ^11.0.10** / Cypress **cross-spawn ^7.1.2** / **ws ^7.5.14** / **undici ^7.30.5** / **qs 6.17.1** / **joi ^17.13.9** / **csv-parse ^7.0.3** / js-yaml **^5.5.1** / brace-expansion **^5.1.2** / postcss **8.5.34** / sharp **0.35.6**; vibium `ws` lock **8.23.1**; last doc refresh 2026-12-06)
+- [Version Tracking](VERSION_TRACKING.md) - Full current vs latest inventory (Selenium **4.54.0**, Selenide **7.19.3**, TestNG resolved **7.12.0**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, JSoup **1.24.1**, org.json **20260814**, Vite **8.4.1**, TypeScript **6.0.3** (TS 7 deferred), Next **16.5.0**, Playwright **1.66.0**, Cypress **15.21.2**, Vibium **26.11.16**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Vitest **4.1.12**, Locust **2.48.0**, FastAPI floor **>=0.165.2**, numpy **2.5.5**, pandas **3.1.2**, Allure3 CLI **3.33.0**, Allure2 CLI **2.46.2**, npm overrides including **minimatch ^11.0.10** / Cypress **cross-spawn ^7.1.2** / **ws ^7.5.14** / **undici ^7.30.5** / **qs 6.17.1** / **joi ^17.13.9** / **csv-parse ^7.0.3** / js-yaml **^5.5.1** / brace-expansion **^5.1.2** / postcss **8.5.34** / sharp **0.35.6**; vibium `ws` lock **8.23.1**; last doc refresh 2026-12-11)
 - [Pre-Pipeline Validation](PRE_PIPELINE_VALIDATION.md) - Local validation checklist
 - Next Steps After PR #53 (archived) - Work plan and status
 
@@ -259,4 +259,4 @@ Modify the workflow's "Comment on Issues" step to integrate with your notificati
 
 ---
 
-**Last Updated**: 2026-12-06
+**Last Updated**: 2026-12-11

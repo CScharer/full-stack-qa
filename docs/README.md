@@ -94,7 +94,10 @@ This directory contains all project documentation and analysis reports for the C
 
 ## 📈 Document History
 
-**Last Updated**: December 6, 2026
+**Last Updated**: December 11, 2026
+
+### December 11, 2026
+- ✅ **Playwright 1.66.0** — `@playwright/test` **^1.65.2 → ^1.66.0** (lock **1.66.0**). Artillery still vendors **1.62.1**. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 
 ### December 6, 2026
 - ✅ **Batch 5 Allure CLI refresh** — Allure3 CLI **3.33.0** remains the configured default; Allure2 CLI **2.46.2** stays available via `allure.reportVersion` **2**. Allure2 Java libraries stay **2.35.6**. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
