@@ -66,6 +66,8 @@ npm run load:test:applications
 npm run load:test:all
 ```
 
+These scripts start Artillery through `artillery/compat-register.mjs`, which keeps the security overrides for `js-yaml` and `csv-parse` compatible with Artillery 2.0.34.
+
 **CI/CD Integration:**
 - Runs automatically in GitHub Actions pipeline
 - Environment-aware (dev, test)

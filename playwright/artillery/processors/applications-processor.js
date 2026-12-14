@@ -37,11 +37,15 @@ module.exports = {
       context.vars._browser = browser;
       
       await browser.close();
-      done();
+      if (typeof done === 'function') {
+        done();
+      }
     } catch (error) {
       events.emit('counter', 'errors.pageLoad', 1);
       await browser.close();
-      done(error);
+      if (typeof done === 'function') {
+        done(error);
+      }
     }
   },
   
@@ -54,7 +58,9 @@ module.exports = {
     // For now, this is a placeholder
     
     events.emit('counter', 'success.navigation', 1);
-    done();
+    if (typeof done === 'function') {
+      done();
+    }
   },
   
   /**
@@ -66,7 +72,9 @@ module.exports = {
     // For now, this is a placeholder
     
     events.emit('counter', 'success.viewList', 1);
-    done();
+    if (typeof done === 'function') {
+      done();
+    }
   }
 };
 

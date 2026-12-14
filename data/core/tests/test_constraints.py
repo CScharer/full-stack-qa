@@ -138,7 +138,7 @@ class TestConstraints:
         # Create first site
         db_connection.execute("""
             INSERT INTO "job_search_site" ("site_name", "created_by", "modified_by")
-            VALUES ('LinkedIn', 'test', 'test')
+            VALUES ('UniqueSiteConstraintCheck', 'test', 'test')
         """)
         db_connection.commit()
         
@@ -146,7 +146,7 @@ class TestConstraints:
         with pytest.raises(sqlite3.IntegrityError):
             db_connection.execute("""
                 INSERT INTO "job_search_site" ("site_name", "created_by", "modified_by")
-                VALUES ('LinkedIn', 'test', 'test')
+                VALUES ('UniqueSiteConstraintCheck', 'test', 'test')
             """)
             db_connection.commit()
     

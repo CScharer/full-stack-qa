@@ -19,7 +19,7 @@
 #
 # Dependencies:
 #   - Python 3.13+
-#   - Robot Framework (installed via Maven plugin)
+#   - Robot Framework installed for Python 3
 #   - Maven wrapper (./mvnw)
 #   - Java 21+ (for Maven)
 #
@@ -29,7 +29,8 @@
 #   - Exit code: 0 on success, non-zero on failure
 #
 # Notes:
-#   - Uses Maven Robot Framework plugin for execution
+#   - Full runs use the robot Maven profile, which executes python3 -m robot
+#   - Specific-file runs call python3 -m robot directly
 #   - Test files located in src/test/robot/
 #   - Human-readable keyword syntax
 #   - Supports data-driven testing
@@ -48,7 +49,7 @@ if [ -z "$TEST_FILE" ]; then
     ./mvnw test -Probot
 else
     echo "📋 Running specific test file: $TEST_FILE"
-    ./mvnw robotframework:run -DtestCasesDirectory=src/test/robot/$TEST_FILE
+    python3 -m robot --outputdir target/robot-reports "src/test/robot/$TEST_FILE"
 fi
 
 echo ""

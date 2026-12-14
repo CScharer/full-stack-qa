@@ -551,7 +551,7 @@ Keyword-driven test automation with human-readable syntax:
 # Run specific test file
 ./scripts/run-robot-tests.sh GoogleSearchTests.robot
 
-# Or with Maven
+# Or with Maven. The robot profile runs Python 3 Robot Framework directly.
 ./mvnw test -Probot
 ```
 

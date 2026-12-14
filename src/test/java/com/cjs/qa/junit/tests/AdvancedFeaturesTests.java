@@ -33,8 +33,11 @@ public class AdvancedFeaturesTests {
 
   private WebDriver driver;
 
-  @BeforeMethod
+  @BeforeMethod(alwaysRun = true)
   public void setUp() throws Exception {
+    if (driver != null) {
+      quitDriver();
+    }
     LOGGER.info("========================================");
     LOGGER.info("🚀 ADVANCED FEATURES TEST SETUP");
 
@@ -66,7 +69,8 @@ public class AdvancedFeaturesTests {
   @Story("JavaScript Execution")
   @Severity(SeverityLevel.NORMAL)
   @Description("Execute JavaScript commands in browser")
-  public void testJavaScriptExecution() {
+  public void testJavaScriptExecution() throws Exception {
+    ensureDriver();
     LOGGER.info("\n>>> Test: JavaScript Execution");
 
     Allure.step("Navigate to Google");
@@ -99,7 +103,8 @@ public class AdvancedFeaturesTests {
   @Story("Cookie Management")
   @Severity(SeverityLevel.NORMAL)
   @Description("Test cookie creation, retrieval, and deletion")
-  public void testCookieManagement() {
+  public void testCookieManagement() throws Exception {
+    ensureDriver();
     LOGGER.info("\n>>> Test: Cookie Management");
 
     Allure.step("Navigate to Google");
@@ -140,7 +145,8 @@ public class AdvancedFeaturesTests {
   @Story("Window Management")
   @Severity(SeverityLevel.NORMAL)
   @Description("Test window size, position, and maximize")
-  public void testWindowManagement() {
+  public void testWindowManagement() throws Exception {
+    ensureDriver();
     LOGGER.info("\n>>> Test: Window Management");
 
     Allure.step("Navigate to Google");
@@ -186,7 +192,8 @@ public class AdvancedFeaturesTests {
   @Story("Keyboard Actions")
   @Severity(SeverityLevel.NORMAL)
   @Description("Test advanced keyboard interactions")
-  public void testKeyboardActions() {
+  public void testKeyboardActions() throws Exception {
+    ensureDriver();
     LOGGER.info("\n>>> Test: Keyboard Actions");
 
     Allure.step("Navigate to Google");
@@ -234,7 +241,8 @@ public class AdvancedFeaturesTests {
   @Story("Page Navigation")
   @Severity(SeverityLevel.NORMAL)
   @Description("Test browser navigation (back, forward, refresh)")
-  public void testBrowserNavigation() {
+  public void testBrowserNavigation() throws Exception {
+    ensureDriver();
     LOGGER.info("\n>>> Test: Browser Navigation");
 
     Allure.step("Navigate to first page");
@@ -276,7 +284,8 @@ public class AdvancedFeaturesTests {
   @Story("Element Properties")
   @Severity(SeverityLevel.MINOR)
   @Description("Test retrieving element properties and attributes")
-  public void testElementProperties() {
+  public void testElementProperties() throws Exception {
+    ensureDriver();
     LOGGER.info("\n>>> Test: Element Properties");
 
     Allure.step("Navigate to Google");
@@ -312,7 +321,8 @@ public class AdvancedFeaturesTests {
   @Story("Performance")
   @Severity(SeverityLevel.MINOR)
   @Description("Test page load and element search performance")
-  public void testPerformanceMetrics() {
+  public void testPerformanceMetrics() throws Exception {
+    ensureDriver();
     LOGGER.info("\n>>> Test: Performance Metrics");
 
     Allure.step("Measure page load time");
@@ -341,9 +351,12 @@ public class AdvancedFeaturesTests {
     LOGGER.info("✅ Performance metrics acceptable");
   }
 
-  @AfterMethod
+  @AfterMethod(alwaysRun = true)
   public void tearDown(ITestResult result) {
-    if (driver != null) {
+    if (driver == null) {
+      return;
+    }
+    try {
       if (result.getStatus() == ITestResult.FAILURE) {
         LOGGER.error("❌ Advanced test failed");
         AllureHelper.captureScreenshot(driver, "FAILURE-" + result.getName());
@@ -351,10 +364,38 @@ public class AdvancedFeaturesTests {
       } else if (result.getStatus() == ITestResult.SUCCESS) {
         LOGGER.info("✅ Advanced test passed");
       }
-
+    } catch (WebDriverException e) {
+      LOGGER.warn("Could not capture failure details: {}", e.getMessage());
+    } finally {
       LOGGER.info("Closing browser...");
-      driver.quit();
+      quitDriver();
       LOGGER.info("========================================\n");
+    }
+  }
+
+  private void ensureDriver() throws Exception {
+    if (driver == null || sessionClosed()) {
+      setUp();
+    }
+  }
+
+  private boolean sessionClosed() {
+    if (driver instanceof RemoteWebDriver remoteDriver) {
+      return remoteDriver.getSessionId() == null;
+    }
+    return false;
+  }
+
+  private void quitDriver() {
+    if (driver == null) {
+      return;
+    }
+    try {
+      driver.quit();
+    } catch (WebDriverException e) {
+      LOGGER.warn("Browser quit failed: {}", e.getMessage());
+    } finally {
+      driver = null;
     }
   }
 }

@@ -382,11 +382,11 @@ pip install robotframework-requests
 # Specific test file
 ./scripts/tests/frameworks/run-robot-tests.sh GoogleSearchTests.robot
 
-# Via Maven
+# Via Maven. The robot profile runs Python 3 Robot Framework directly.
 ./mvnw test -Probot
 
 # Via Robot Framework CLI
-robot src/test/robot/GoogleSearchTests.robot
+python3 -m robot --outputdir target/robot-reports src/test/robot/HomePageTests.robot
 
 # API tests only (no Grid needed)
 cd src/test/robot
@@ -821,7 +821,7 @@ Use Maven profiles to run specific frameworks:
 # Selenium only (default)
 ./mvnw test
 
-# Robot Framework only
+# Robot Framework only. This profile runs Python 3 Robot Framework directly.
 ./mvnw test -Probot
 
 # All frameworks (run sequentially)

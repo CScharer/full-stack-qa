@@ -75,7 +75,7 @@ docker-compose run --rm -e BASE_URL=https://www.google.com tests bash -c 'cd /ap
 # Run Playwright tests
 docker-compose run --rm -e BASE_URL=https://www.google.com tests bash -c 'cd /app/playwright && npm test'
 
-# Run Robot Framework tests
+# Run Robot Framework tests. The robot profile runs Python 3 Robot Framework directly.
 docker-compose run --rm -e BASE_URL=https://www.google.com tests bash -c './mvnw test -Probot'
 ```
 

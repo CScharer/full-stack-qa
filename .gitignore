@@ -197,6 +197,7 @@ venv-perf/
 *.egg-info/
 src/*.egg-info/
 apache-jmeter-*/
+apache-jmeter-*.tgz
 backend/.coverage
 backend/htmlcov/
 backend/.pytest_cache/

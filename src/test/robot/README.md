@@ -6,7 +6,7 @@ This directory contains Robot Framework test files (.robot) for the full-stack-q
 
 - Java 21+
 - Python 3.13+ (for Robot Framework)
-- Maven (for running via Maven plugin)
+- Maven, when running through the `robot` profile
 
 ## Installation
 
@@ -20,25 +20,29 @@ pip install robotframework-requests
 ## Running Tests
 
 ### Via Maven
+The `robot` profile skips the Robot Framework Maven plugin. Plugin 2.1.0 runs through Jython by default and passes `--xunitskipnoncritical`, which Robot Framework 7 rejects. The profile runs the installed Python 3 Robot Framework instead:
+
 ```bash
 # Run all Robot Framework tests
-./mvnw robotframework:run
+./mvnw test -Probot
 
-# Run specific test file
-./mvnw robotframework:run -DtestCasesDirectory=src/test/robot/GoogleSearchTests.robot
+# Run a specific test file
+./scripts/tests/frameworks/run-robot-tests.sh HomePageTests.robot
 ```
 
 ### Via Robot Framework CLI
 ```bash
 # Run all tests
-robot src/test/robot/
+python3 -m robot --outputdir target/robot-reports src/test/robot/
 
 # Run specific test file
-robot src/test/robot/GoogleSearchTests.robot
+python3 -m robot --outputdir target/robot-reports src/test/robot/HomePageTests.robot
 
 # Run with specific browser
-robot --variable BROWSER:firefox src/test/robot/GoogleSearchTests.robot
+python3 -m robot --variable BROWSER:firefox src/test/robot/HomePageTests.robot
 ```
+
+When `SELENIUM_REMOTE_URL` is set, `Common.robot` rewrites a localhost or `127.0.0.1` base URL so the Grid container can reach the host application. GitHub Actions uses `172.17.0.1`. Other remote runs use `host.docker.internal`. Non-local URLs are left unchanged.
 
 ## Test Structure
 
@@ -47,9 +51,11 @@ robot --variable BROWSER:firefox src/test/robot/GoogleSearchTests.robot
 
 ## Configuration
 
-Edit `pom.xml` Robot Framework plugin configuration to modify:
-- Test cases directory
-- Output directory
-- Log level
-- Browser selection
+The `robot` profile in `pom.xml` runs:
+
+```bash
+python3 -m robot --outputdir target/robot-reports --loglevel INFO src/test/robot
+```
+
+Reports are written to `target/robot-reports/`.
 

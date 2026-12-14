@@ -106,35 +106,35 @@ case "$TEST_TYPE" in
             echo "   Falling back to full config (will run all phases)"
             SMOKE_CONFIG="$ENV_CONFIG"
         fi
-        npx artillery run artillery/scenarios/homepage-minimal-test.yml \
+        node --import ./artillery/compat-register.mjs ./node_modules/artillery/bin/run run artillery/scenarios/homepage-minimal-test.yml \
             --config "$SMOKE_CONFIG" \
             --output artillery-results/smoke-results.json || EXIT_CODE=$?
         ;;
     homepage-only)
         echo "Running homepage load test..."
-        npx artillery run artillery/scenarios/homepage-load.yml \
+        node --import ./artillery/compat-register.mjs ./node_modules/artillery/bin/run run artillery/scenarios/homepage-load.yml \
             --config "$ENV_CONFIG" \
             --output artillery-results/homepage-results.json || EXIT_CODE=$?
         ;;
     applications-only)
         echo "Running applications flow load test..."
-        npx artillery run artillery/scenarios/applications-flow.yml \
+        node --import ./artillery/compat-register.mjs ./node_modules/artillery/bin/run run artillery/scenarios/applications-flow.yml \
             --config "$ENV_CONFIG" \
             --output artillery-results/applications-results.json || EXIT_CODE=$?
         ;;
     all)
         echo "Running all Artillery test scenarios..."
-        npx artillery run artillery/scenarios/homepage-load.yml \
+        node --import ./artillery/compat-register.mjs ./node_modules/artillery/bin/run run artillery/scenarios/homepage-load.yml \
             --config "$ENV_CONFIG" \
             --output artillery-results/homepage-results.json || EXIT_CODE=$?
-        npx artillery run artillery/scenarios/applications-flow.yml \
+        node --import ./artillery/compat-register.mjs ./node_modules/artillery/bin/run run artillery/scenarios/applications-flow.yml \
             --config "$ENV_CONFIG" \
             --output artillery-results/applications-results.json || EXIT_CODE=$?
         ;;
     *)
         echo "⚠️  Unknown test type: $TEST_TYPE"
         echo "Running smoke test as fallback..."
-        npx artillery run artillery/scenarios/homepage-minimal-test.yml \
+        node --import ./artillery/compat-register.mjs ./node_modules/artillery/bin/run run artillery/scenarios/homepage-minimal-test.yml \
             --config "$ENV_CONFIG" \
             --output artillery-results/smoke-results.json || EXIT_CODE=$?
         ;;

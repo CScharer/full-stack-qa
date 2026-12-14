@@ -292,6 +292,8 @@ cd playwright
 npx playwright show-report playwright-report-integration
 ```
 
+The HTML report is written to `playwright/playwright-report-integration/` and is ignored by Git.
+
 ---
 
 ## 🎯 Adding New Integration Tests

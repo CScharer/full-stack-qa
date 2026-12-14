@@ -79,7 +79,7 @@ class TestSchemaCreation:
         
         expected_columns = {
             'id', 'company_id', 'application_id', 'client_id',
-            'name', 'title', 'linkedin', 'contact_type', 'is_deleted',
+            'first_name', 'last_name', 'title', 'linkedin', 'contact_type', 'is_deleted',
             'created_on', 'modified_on', 'created_by', 'modified_by'
         }
         
