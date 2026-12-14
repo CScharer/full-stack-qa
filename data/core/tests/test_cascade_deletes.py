@@ -10,8 +10,8 @@ class TestCascadeDeletes:
         """Test that deleting a contact deletes related emails."""
         # Create contact
         cursor = db_connection.execute("""
-            INSERT INTO "contact" ("name", "contact_type", "created_by", "modified_by")
-            VALUES ('John Doe', 'Recruiter', 'test', 'test')
+            INSERT INTO "contact" ("first_name", "last_name", "contact_type", "created_by", "modified_by")
+            VALUES ('John', 'Doe', 'Recruiter', 'test', 'test')
         """)
         contact_id = cursor.lastrowid
         
@@ -46,8 +46,8 @@ class TestCascadeDeletes:
         """Test that deleting a contact deletes related phones."""
         # Create contact
         cursor = db_connection.execute("""
-            INSERT INTO "contact" ("name", "contact_type", "created_by", "modified_by")
-            VALUES ('Jane Doe', 'Recruiter', 'test', 'test')
+            INSERT INTO "contact" ("first_name", "last_name", "contact_type", "created_by", "modified_by")
+            VALUES ('Jane', 'Doe', 'Recruiter', 'test', 'test')
         """)
         contact_id = cursor.lastrowid
         
@@ -125,8 +125,8 @@ class TestCascadeDeletes:
         
         # Create contact linked to application
         cursor = db_connection.execute("""
-            INSERT INTO "contact" ("name", "contact_type", "application_id", "created_by", "modified_by")
-            VALUES ('John Doe', 'Recruiter', ?, 'test', 'test')
+            INSERT INTO "contact" ("first_name", "last_name", "contact_type", "application_id", "created_by", "modified_by")
+            VALUES ('John', 'Doe', 'Recruiter', ?, 'test', 'test')
         """, (application_id,))
         contact_id = cursor.lastrowid
         

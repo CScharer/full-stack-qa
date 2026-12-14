@@ -21,6 +21,10 @@ artillery/
 
 ## Usage
 
+Artillery 2.0.34 expects the older `js-yaml` and `csv-parse` APIs. The Playwright package overrides those dependencies for security, so the load-test scripts start Artillery through `artillery/compat-register.mjs`. That loader maps `safeLoad`, `safeLoadAll`, and `safeDump` onto the current `js-yaml` API and exposes `csv-parse` as a callable default export.
+
+CI runs the same loader from `scripts/ci/run-artillery-tests.sh`.
+
 ### Run a specific scenario:
 ```bash
 cd playwright
@@ -34,7 +38,7 @@ npm run load:test:all
 
 ### Run with specific environment:
 ```bash
-artillery run artillery/scenarios/homepage-load.yml --config artillery/config/dev.yml
+node --import ./artillery/compat-register.mjs ./node_modules/artillery/bin/run run artillery/scenarios/homepage-load.yml --config artillery/config/dev.yml
 ```
 
 ## Configuration
@@ -60,6 +64,8 @@ Each processor file (`processors/*.js`) contains:
 - Core Web Vitals tracking
 - Custom metrics collection
 - Error handling
+
+The applications processor calls `done()` only when Artillery passes a callback. Newer Artillery versions may omit that callback.
 
 ## Integration with Existing Tests
 

@@ -80,6 +80,21 @@ def get_frontend_url_for_robot(environment: str = None) -> str:
     return get_frontend_url(env)
 
 
+def rewrite_base_url_for_remote_grid(base_url: str, remote_url: str = "") -> str:
+    """
+    Rewrite localhost URLs so a Grid browser running in Docker can reach the host app.
+
+    GitHub Actions reaches the host through the Docker bridge gateway. Docker Desktop
+    exposes the host as host.docker.internal.
+    """
+    if not base_url or not remote_url or remote_url in ("None", ""):
+        return base_url
+    if "localhost" not in base_url and "127.0.0.1" not in base_url:
+        return base_url
+    replacement = "172.17.0.1" if os.getenv("GITHUB_ACTIONS") else "host.docker.internal"
+    return base_url.replace("localhost", replacement).replace("127.0.0.1", replacement)
+
+
 def get_base_url_for_robot(environment: str = None) -> str:
     """
     Get base URL (frontend) for Robot Framework.

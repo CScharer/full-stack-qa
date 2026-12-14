@@ -238,7 +238,7 @@ As of **2026-12-06** (live pins vs registry latest). `[⚠️]` in the tables be
 | brace-expansion (override) | ^5.1.2 | 5.1.2 | [✅] | 2026-12-06 | Lock **5.1.2** |
 | socket.io-parser (override) | ^4.2.6 | 4.2.7 | [✅] | 2026-04-04 | Artillery transitive (lock 4.2.7) |
 | fast-xml-parser (override) | ^5.12.1 | 5.12.1 | [✅] | 2026-11-14 | DoS hardening; Dependabot **#336** already on this floor |
-| js-yaml (override) | ^5.5.1 | 5.5.1 | [✅] | 2026-12-06 | Lock **5.5.1**. Artillery ESM import issue remains upstream |
+| js-yaml (override) | ^5.5.1 | 5.5.1 | [✅] | 2026-12-06 | Lock **5.5.1**. Artillery load scripts use `artillery/compat-register.mjs` for the upstream ESM and API differences |
 | nanoid (override) | ^3.3.20 | 6.0.2 | [✅] | 2026-11-14 | Lock **3.3.20**; stay on **3.x** |
 | postcss (override) | ^8.5.34 | 8.5.34 | [✅] | 2026-12-06 | Floor current; lock may omit unused copies |
 | uuid (override) | ^14.0.3 | 14.0.3 | [✅] | 2026-12-06 | Lock **14.0.3** |

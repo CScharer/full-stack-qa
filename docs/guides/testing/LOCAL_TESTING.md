@@ -152,10 +152,14 @@ npm test
 # Install dependencies (first time only)
 pip3 install --user robotframework robotframework-seleniumlibrary robotframework-requests
 
-# Run API tests (no Grid needed)
-cd tests/robot
-robot --include api tests/
+# Run all Robot Framework tests through the Maven profile
+./mvnw test -Probot
+
+# Run one file with Python 3
+python3 -m robot --outputdir target/robot-reports src/test/robot/APITests.robot
 ```
+
+The `robot` profile runs `python3 -m robot` and writes reports to `target/robot-reports/`. Web tests that use a remote Grid rewrite localhost base URLs so the browser container can reach the host application.
 
 ---
 
@@ -327,15 +331,19 @@ pip3 install --user robotframework robotframework-seleniumlibrary robotframework
 
 **Run Tests:**
 ```bash
-# API tests (no Grid needed)
-cd tests/robot
-robot --include api tests/
+# All Robot Framework tests
+./mvnw test -Probot
 
-# Web tests (requires Grid)
-robot --include web tests/
+# One file
+python3 -m robot --outputdir target/robot-reports src/test/robot/APITests.robot
+
+# Web tests against a local Grid
+export SELENIUM_REMOTE_URL="http://localhost:4444/wd/hub"
+export BASE_URL="http://localhost:3003"
+python3 -m robot --outputdir target/robot-reports src/test/robot/
 ```
 
-**Note**: Web tests require Selenium Grid. See [Docker Guide](../infrastructure/DOCKER.md) for Grid setup.
+**Note**: Web tests require Selenium Grid. See [Docker Guide](../infrastructure/DOCKER.md) for Grid setup. When `SELENIUM_REMOTE_URL` is set, localhost and `127.0.0.1` base URLs are rewritten to `host.docker.internal`, or to `172.17.0.1` on GitHub Actions.
 
 ### Vibium
 
@@ -392,7 +400,8 @@ npm test
    ```bash
    pip3 install --user --upgrade robotframework robotframework-seleniumlibrary robotframework-requests
    ```
-3. Check test results: `tests/robot/results/`
+3. Check test results: `target/robot-reports/`
+4. For Grid runs, confirm `BASE_URL` points at the application and `SELENIUM_REMOTE_URL` points at the Grid hub.
 
 ---
 

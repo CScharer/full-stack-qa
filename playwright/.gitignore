@@ -1,6 +1,7 @@
 node_modules/
 test-results/
 playwright-report/
+playwright-report-integration/
 playwright/.cache/
 .DS_Store
 *.log

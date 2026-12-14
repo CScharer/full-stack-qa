@@ -30,6 +30,8 @@ Setup WebDriver And Open Browser
     ${base_url}=    Run Keyword If    '${base_url_env}' != '' and '${base_url_env}' != '${EMPTY}'    Set Variable    ${base_url_env}
     ...    ELSE IF    '${BASE_URL}' != '' and '${BASE_URL}' != '${EMPTY}'    Set Variable    ${BASE_URL}
     ...    ELSE    Get Base Url From Shared Config
+    ${base_url}=    ConfigHelper.Rewrite Base Url For Remote Grid    ${base_url}    ${remote_url}
+    Set Test Variable    ${BASE_URL}    ${base_url}
 
     # Use remote WebDriver if SELENIUM_REMOTE_URL is set, otherwise use local Chrome
     Run Keyword If    ${has_remote}

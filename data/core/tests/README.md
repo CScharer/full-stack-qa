@@ -25,7 +25,7 @@ Comprehensive unit tests for the database schema, covering:
 
 1. **`test_schema.py`** - Schema creation and structure tests
    - Table creation
-   - Column definitions
+   - Column definitions, including contact `first_name` and `last_name`
    - Primary keys
    - Indexes
    - Foreign key enablement
@@ -40,6 +40,7 @@ Comprehensive unit tests for the database schema, covering:
 
 3. **`test_cascade_deletes.py`** - CASCADE delete behavior tests
    - Contact deletion cascades to emails/phones
+   - Contact inserts use `first_name` and `last_name`
    - Application deletion cascades to notes
    - Verify no CASCADE where not defined
 
@@ -53,7 +54,7 @@ Comprehensive unit tests for the database schema, covering:
 
 5. **`test_constraints.py`** - Database constraint tests
    - NOT NULL constraints
-   - UNIQUE constraints
+   - UNIQUE constraints, including a `job_search_site.site_name` value that is not part of the seed data
    - Required fields
 
 6. **`test_relationships.py`** - Entity relationship tests
