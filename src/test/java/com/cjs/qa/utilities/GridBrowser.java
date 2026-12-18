@@ -2,10 +2,12 @@ package com.cjs.qa.utilities;
 
 import java.net.MalformedURLException;
 import java.net.URI;
+import java.net.URL;
 import java.util.Locale;
 
 import org.apache.logging.log4j.LogManager;
 import org.openqa.selenium.MutableCapabilities;
+import org.openqa.selenium.SessionNotCreatedException;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
@@ -39,6 +41,10 @@ public final class GridBrowser {
   public static final String FIREFOX = "firefox";
   public static final String EDGE = "edge";
   public static final String SAFARI = "safari";
+
+  // safaridriver can refuse a new session for a few seconds after the previous one quits
+  private static final int SAFARI_SESSION_ATTEMPTS = 3;
+  private static final long SAFARI_RETRY_DELAY_MS = 3000;
 
   private GridBrowser() {
     // Utility class - do not instantiate
@@ -113,8 +119,8 @@ public final class GridBrowser {
    * and version the Grid actually provided.
    */
   public static RemoteWebDriver createDriver() throws MalformedURLException {
-    String gridUrl = SeleniumGridConfig.getGridUrl();
-    RemoteWebDriver driver = new RemoteWebDriver(URI.create(gridUrl).toURL(), options());
+    URL gridUrl = URI.create(SeleniumGridConfig.getGridUrl()).toURL();
+    RemoteWebDriver driver = startSession(gridUrl);
     LOG.info(
         "✅ Grid session: requested {}, got {} {} ({} mode)",
         name(),
@@ -122,5 +128,29 @@ public final class GridBrowser {
         driver.getCapabilities().getBrowserVersion(),
         isHeadless() ? "headless" : "headed");
     return driver;
+  }
+
+  private static RemoteWebDriver startSession(URL gridUrl) {
+    int attempts = SAFARI.equals(name()) ? SAFARI_SESSION_ATTEMPTS : 1;
+    for (int attempt = 1; ; attempt++) {
+      try {
+        return new RemoteWebDriver(gridUrl, options());
+      } catch (SessionNotCreatedException e) {
+        if (attempt >= attempts) {
+          throw e;
+        }
+        LOG.warn(
+            "⚠️  Safari session not created (attempt {}/{}); retrying in {} ms",
+            attempt,
+            attempts,
+            SAFARI_RETRY_DELAY_MS);
+        try {
+          Thread.sleep(SAFARI_RETRY_DELAY_MS);
+        } catch (InterruptedException interrupted) {
+          Thread.currentThread().interrupt();
+          throw e;
+        }
+      }
+    }
   }
 }

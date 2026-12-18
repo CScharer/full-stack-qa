@@ -188,7 +188,7 @@ docker-compose up -d selenium-hub
 SELENIUM_REMOTE_URL=http://localhost:4444/wd/hub ./scripts/ci/run-maven-tests.sh dev GridSuite 1 safari
 ```
 
-Safari has no headless mode, so a Safari window opens while tests run. Stop the node with Ctrl+C. Settings such as the Selenium version and node port are environment variables documented at the top of the script.
+Safari has no headless mode, so a Safari window opens while tests run. `safaridriver` can refuse a new session right after the previous one quits, so `GridBrowser` retries a Safari session up to 3 times, 3 seconds apart. Stop the node with Ctrl+C. Settings such as the Selenium version and node port are environment variables documented at the top of the script.
 
 ---
 
