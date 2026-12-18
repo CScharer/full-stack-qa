@@ -67,6 +67,7 @@ on:
 
 permissions:
   contents: write  # Required for GitHub Pages deployment
+  actions: read  # Download Safari results from the Safari Grid Tests workflow
 
 # Prevent redundant runs on the same branch/PR
 concurrency:
@@ -1223,9 +1224,22 @@ jobs:
           echo "  - *-results-test (contains target/allure-results/ with JSON files)"
           echo "  - *-results-prod (contains target/allure-results/ with JSON files)"
           echo "  - be-allure-results (if be tests ran)"
+          echo "  - grid-results-safari-dev (from the Safari Grid Tests workflow)"
           echo ""
           echo "Note: We do NOT download allure-report-* artifacts as those are already generated HTML reports"
           echo "      We need the raw JSON results from *-results-* artifacts"
+
+      - name: Download Safari Grid results
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci/download-safari-results.sh
+          # Wait up to 18 minutes: hosted macOS jobs are cancelled after about 15
+          # minutes if no runner is acquired. Missing Safari results must not fail this job.
+          ./scripts/ci/download-safari-results.sh "all-test-results/results-dev" 1080
 
       - name: Download test results (DEV)
         uses: actions/download-artifact@v8
@@ -1813,6 +1827,16 @@ jobs:
           pattern: '*-results-dev'
           merge-multiple: true
           path: test-results-dev
+
+      - name: Download Safari Grid results
+        if: always() && needs.determine-envs.outputs.run_dev == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci/download-safari-results.sh
+          ./scripts/ci/download-safari-results.sh "test-results-dev" 0
 
       - name: Download Test Results for TEST (for accurate counts)
         if: always() && needs.determine-envs.outputs.run_test == 'true'

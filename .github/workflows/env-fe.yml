@@ -1359,6 +1359,17 @@ jobs:
           path: test-results
           merge-multiple: true
 
+      - name: Download Safari Grid results
+        if: always() && inputs.environment == 'dev'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci/download-safari-results.sh
+          # Do not wait here: this job is inside Test FE, and waiting would delay the environment gate.
+          ./scripts/ci/download-safari-results.sh "test-results" 0
+
       - name: Prepare Allure results
         if: always()
         run: |
@@ -1422,6 +1433,16 @@ jobs:
           pattern: "*-results-${{ inputs.environment }}"
           path: test-results
           merge-multiple: true
+
+      - name: Download Safari Grid results
+        if: always() && inputs.environment == 'dev'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci/download-safari-results.sh
+          ./scripts/ci/download-safari-results.sh "test-results" 0
 
       - name: Create test summary
         run: |

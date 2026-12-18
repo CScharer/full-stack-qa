@@ -857,6 +857,7 @@ The CI/CD pipeline generates combined Allure reports that merge test results fro
 - ✅ **Individual Test Results**: All frameworks show individual test cases (not summaries)
 - ✅ **Performance Test Integration**: BE test results are automatically converted and included
 - ✅ **GitHub Pages Deployment**: Reports are automatically deployed to GitHub Pages on `main` branch, but only when every expected environment's FE tests ran (succeeded or failed). If an environment was skipped or cancelled (for example PROD after a failed TEST gate), the deploy is skipped so a partial report doesn't replace the last complete one; the report is still uploaded as the `allure-report-combined-all-environments` artifact
+- ✅ **Safari Grid results**: Safari runs in the separate **Safari Grid Tests** workflow. The combined Allure job downloads `grid-results-safari-dev` from that workflow for the same commit. A missing or cancelled Safari run does not fail the report. Re-running Safari refreshes the combined report.
 - ✅ **Multi.Environment Flag**: Correctly identifies when tests ran in multiple environments
 
 ### Implementation Details

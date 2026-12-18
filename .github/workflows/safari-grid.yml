@@ -15,6 +15,10 @@ on:
     - cron: '0 9 * * 0'
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: write  # Re-run the pipeline Allure job after a Safari re-run
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   JAVA_VERSION: '25'
@@ -101,3 +105,21 @@ jobs:
             target/allure-results/
           retention-days: 3
           if-no-files-found: ignore
+
+  refresh-allure-report:
+    name: Refresh Allure Report
+    needs: grid-tests-safari
+    if: always() && needs.grid-tests-safari.result != 'cancelled' && needs.grid-tests-safari.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Refresh combined Allure report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci/refresh-allure-after-safari.sh
+          ./scripts/ci/refresh-allure-after-safari.sh
+
