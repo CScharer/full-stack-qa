@@ -371,7 +371,8 @@ Failed to collect dependencies
 GET request to https://repo.maven.apache.org/... failed (attempt 1 of 7) due to status 429
 wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.3/apache-maven-3.10.3-bin.zip
 ```
-Maven Central throttles bursts of downloads, which happen when many parallel jobs start with an empty cache (for example after a dependency bump). Three settings reduce this:
+Maven Central throttles bursts of downloads, which happen when many parallel jobs start with an empty cache (for example after a dependency bump). Four settings reduce this:
+- The workflows cache `~/.m2/wrapper` (the Maven distribution `mvnw` downloads) in a separate `actions/cache` step keyed on `.mvn/wrapper/maven-wrapper.properties`, so jobs only download Maven when its version changes. It is a separate step because adding a path to the `~/.m2/repository` cache would change that cache's version and invalidate it.
 - `scripts/ci/run-maven-tests.sh` runs `./mvnw --version` up to 5 times (20–80 s apart) before the tests, because `mvnw` downloads the Maven distribution itself with a single `wget` and no retry (the second error above).
 - `.mvn/maven.config` raises the resolver's retry budget (`aether.transport.http.retryHandler.count=6`, `interval=10000`, about 3.5 minutes of back-off). Maven 3.10 uses Resolver 2, so the older `aether.connector.http.*` names are ignored.
 - The workflows cache `~/.m2/repository` with `actions/cache` and `restore-keys: maven-<os>-`, so a changed `pom.xml` starts from the previous cache and downloads only what changed. (`setup-java`'s `cache: maven` only restores on an exact `pom.xml` hash match.)
