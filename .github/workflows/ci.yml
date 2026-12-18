@@ -247,7 +247,7 @@ jobs:
         run: |
           chmod +x scripts/ci/determine-environments.sh
           # For scheduled runs, use dev only and suite label 'all' (breadth/metadata).
-          # Grid resolves test_suite=all to testng-smoke-suite.xml in env-fe.yml (no testng-all-suite.xml).
+          # Grid resolves test_suite=all to SmokeSuite in env-fe.yml (there is no AllSuite).
           if [ "${{ github.event_name }}" == "schedule" ]; then
             echo "⏰ Scheduled run - using dev environment with full test matrix (test_suite=all)"
             ENV_INPUT="dev"

@@ -2,6 +2,7 @@ package com.cjs.qa.junit.tests;
 
 import org.apache.logging.log4j.LogManager;
 import org.testng.Assert;
+import org.testng.SkipException;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
@@ -83,8 +84,7 @@ public class SecretManagerSmokeTest {
   @Description("Verify that SecureConfig can retrieve a password from Google Cloud Secret Manager")
   public void smokeTestPasswordRetrieval() {
     if (!credentialsAvailable) {
-      LOGGER.info("⏭️  Skipping test - Google Cloud credentials not available");
-      return;
+      throw new SkipException("Google Cloud credentials not available");
     }
     LOGGER.info("\n========================================");
     LOGGER.info("🔐 SMOKE TEST - Password Retrieval");
@@ -117,8 +117,7 @@ public class SecretManagerSmokeTest {
   @Description("Verify that EAPIKeys enum can retrieve an API key from Google Cloud Secret Manager")
   public void smokeTestApiKeyRetrieval() {
     if (!credentialsAvailable) {
-      LOGGER.info("⏭️  Skipping test - Google Cloud credentials not available");
-      return;
+      throw new SkipException("Google Cloud credentials not available");
     }
     LOGGER.info("\n========================================");
     LOGGER.info("🔑 SMOKE TEST - API Key Retrieval");
@@ -150,8 +149,7 @@ public class SecretManagerSmokeTest {
   @Description("Verify that SecureConfig can directly retrieve secrets by name")
   public void smokeTestDirectSecretRetrieval() {
     if (!credentialsAvailable) {
-      LOGGER.info("⏭️  Skipping test - Google Cloud credentials not available");
-      return;
+      throw new SkipException("Google Cloud credentials not available");
     }
     LOGGER.info("\n========================================");
     LOGGER.info("🔓 SMOKE TEST - Direct Secret Retrieval");

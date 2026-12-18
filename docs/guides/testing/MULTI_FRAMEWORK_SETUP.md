@@ -489,10 +489,10 @@ Already configured in `pom.xml`. No additional setup needed!
 
 ```bash
 # Run Selenide tests via Maven
-./mvnw test -DsuiteXmlFile=testng-selenide-suite.xml
+./mvnw test -Dtest=SelenideSuite
 
 # Or using the test script
-./scripts/ci/run-maven-tests.sh test selenide testng-selenide-suite.xml
+./scripts/ci/run-maven-tests.sh test SelenideSuite
 
 # Specific test class
 ./mvnw test -Dtest=HomePageTests
@@ -604,8 +604,8 @@ Already configured in `pom.xml`. No additional setup needed!
 # With specific browser
 ./mvnw test -Dtest=Scenarios#Microsoft -Dbrowser=firefox
 
-# Via Maven with suite file
-./mvnw test -DsuiteXmlFile=testng-ci-suite.xml
+# Via Maven with a suite class
+./mvnw test -Dtest=CiSuite
 
 # Smoke tests only
 ./scripts/tests/run-smoke-tests.sh

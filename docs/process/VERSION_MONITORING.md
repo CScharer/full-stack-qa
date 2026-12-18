@@ -35,7 +35,7 @@ Live pins from `pom.xml`, Node lockfiles, Python manifests, and Grid images. **L
 | Maven | HttpClient 5 / HttpCore 5 | 5.7 / 5.5.1 | 5.7 / 5.5.1 | No |
 | Maven | org.json | 20261213 | 20261213 | No |
 | Maven | Allure Java | 3.2.0 | 3.2.0 | No |
-| Maven | Surefire | 3.5.6 | 3.7.0 | Hold (3.6+ removed `surefire-testng`) |
+| Maven | Surefire | 3.7.0 | 3.7.0 | No |
 | Node | Allure3 CLI | 3.34.1 | 3.34.1 | No |
 | Java | Allure2 CLI | 2.46.2 | 2.46.2 | No |
 | Maven | Mockito | 5.25.0 | 5.25.0 | No |

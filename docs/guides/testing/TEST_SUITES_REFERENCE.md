@@ -24,7 +24,7 @@ This project uses multiple testing frameworks, each with different test suites a
 <!-- prettier-ignore-start -->
 | Framework | Test Suites | Execution Type | CI/CD Job |
 | -- | -- | -- | -- |
-| **TestNG** | 9 suites | Maven Surefire | Multiple jobs |
+| **TestNG** | 8 suite classes | Maven Surefire | Multiple jobs |
 | **Playwright** | Integration tests | npm test | `playwright-tests` |
 | **Cypress** | E2E tests | npm run cypress:run | `cypress-tests` |
 | **Robot Framework** | Acceptance tests | Python robot.run | `robot-tests` |
@@ -36,224 +36,64 @@ This project uses multiple testing frameworks, each with different test suites a
 
 ## TestNG Test Suites
 
-TestNG is the primary testing framework, using Maven Surefire Plugin for execution.
+TestNG is the primary testing framework, run by Maven Surefire.
 
 ### Maven Surefire Configuration
 
-**Location**: `pom.xml` (lines 776-807)
+**Location**: `pom.xml` (`maven-surefire-plugin`)
 
 ```xml
 <configuration>
-    <parallel>methods</parallel>
+    <parallel>classes</parallel>
     <threadCount>5</threadCount>
     <perCoreThreadCount>true</perCoreThreadCount>
     <systemPropertyVariables>
         <cucumber.execution.parallel.enabled>true</cucumber.execution.parallel.enabled>
         <cucumber.execution.parallel.config.strategy>fixed</cucumber.execution.parallel.config.strategy>
         <cucumber.execution.parallel.config.fixed.parallelism>5</cucumber.execution.parallel.config.fixed.parallelism>
+        <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
     </systemPropertyVariables>
 </configuration>
 ```
 
 **Default Behavior**:
-- Parallel execution at method level
-- 5 threads per core
+- Since Surefire 3.6, one JUnit Platform provider runs everything. TestNG classes run through the TestNG JUnit Platform engine, which Surefire adds automatically.
+- Test classes run in parallel (5 threads per core). Methods within one class run one at a time, because most TestNG classes keep their WebDriver in an instance field.
 - Cucumber parallel execution enabled (5 workers)
+- Allure results come from `allure-jupiter` for every engine. Retries come from `GlobalRetryListener`, registered in `src/test/resources/META-INF/services/org.testng.ITestNGListener`.
 
-**Test discovery**: Both the **JUnit Jupiter** and **TestNG** providers are enabled in `pom.xml`. CI suite jobs must **not** rely on default discovery. `scripts/ci/run-maven-tests.sh` passes `-Dsurefire.suiteXmlFiles=<suite>` and `-Dsurefire.excludes=**/*` so only the TestNG suite runs; the JUnit provider must not pull in unrelated `src/test/java/com/cjs/qa` classes. **This pollution has happened before** (including on Dependabot PRs) — see [Surefire Suite Scoping](../infrastructure/SUREFIRE_SUITE_SCOPING.md). Keep running the full FE job matrix; fix Surefire scoping instead of disabling jobs.
+**Test discovery**: CI suite jobs must **not** rely on default discovery. `scripts/ci/run-maven-tests.sh` passes `-Dtest=<Name>Suite`, so only the classes that suite selects run, not unrelated `src/test/java/com/cjs/qa` classes. **This pollution has happened before** (including on Dependabot PRs) — see [Surefire Suite Scoping](../infrastructure/SUREFIRE_SUITE_SCOPING.md). Keep running the full FE job matrix; fix Surefire scoping instead of disabling jobs.
 
-### TestNG Suite Files
+### Suite Classes
 
-All TestNG suite files are located in: `src/test/resources/`
+TestNG suite XML files are not supported since Surefire 3.6. Each suite is a JUnit Platform `@Suite` class in `src/test/java/com/cjs/qa/suites/` that lists its test classes with `@SelectClasses`. Run one locally with:
 
-#### 1. Smoke Test Suite
+```bash
+./scripts/ci/run-maven-tests.sh dev SmokeSuite 1
+# or directly
+./mvnw test -Dtest=SmokeSuite
+```
 
-**File**: `testng-smoke-suite.xml`
+<!-- prettier-ignore-start -->
+| Suite class | Test classes | CI/CD usage |
+| -- | -- | -- |
+| `SmokeSuite` | `SmokeTests`, `SecretManagerSmokeTest`, `PageObjectGeneratorBrowserTest` | `smoke-tests` job; `grid-tests` when `test_suite` is `smoke` or `all` |
+| `CiSuite` | `SimpleGridTest`, `EnhancedGridTests` | `grid-tests` when `test_suite=ci` |
+| `ExtendedSuite` | `DataDrivenTests`, `NegativeTests`, `AdvancedFeaturesTests`, `MobileBrowserTests`, `ResponsiveDesignTests` | `grid-tests` when `test_suite=extended` |
+| `GridSuite` | `EnhancedGridTests`, `SimpleGridTest` | Local runs |
+| `MobileBrowserSuite` | `MobileBrowserTests` | `mobile-browser-tests` job |
+| `ResponsiveSuite` | `ResponsiveDesignTests` | `responsive-design-tests` job |
+| `MobileSuite` | `MobileBrowserTests`, `ResponsiveDesignTests` | Local runs |
+| `SelenideSuite` | `HomePageTests` | `selenide-tests` job |
+| `ApiSuite` | Every class in `com.cjs.qa.junit.tests.api` (`APIContractTests`) | Local runs via `scripts/tests/frameworks/run-api-tests.sh` (no Grid or Docker) |
+<!-- prettier-ignore-end -->
 
-**Configuration**:
-- **Parallel**: ✅ Yes (`parallel="tests"`, 4 threads)
-- **Thread Count**: 4
-- **Preserve Order**: ✅ Yes
-- **Listeners**: AllureTestNg, GlobalRetryListener
+Notes:
 
-**Test Classes**:
-- `com.cjs.qa.junit.tests.SmokeTests`
-- `com.cjs.qa.junit.tests.SecretManagerSmokeTest`
-- `com.cjs.qa.utilities.PageObjectGeneratorBrowserTest`
-
-**Groups**: `smoke`
-
-**CI/CD Usage**: 
-- Job: `smoke-tests`
-- Timeout: 5 minutes (configurable via `smoke_tests_timeout_minutes` input)
-- Command: Uses `scripts/ci/run-maven-tests.sh` script
-- Retry Count: Configurable via `test_retry_count` input (default: 1)
-
-**Execution Time**: ~250 seconds (4.17 minutes) for 99 tests
-
----
-
-#### 2. CI Test Suite
-
-**File**: `testng-ci-suite.xml`
-
-**Configuration**:
-- **Parallel**: ✅ Yes (`parallel="tests"`, 4 threads)
-- **Thread Count**: 4
-- **Preserve Order**: ✅ Yes (within each test)
-- **Listeners**: AllureTestNg, GlobalRetryListener
-
-**Test Classes**:
-- `com.cjs.qa.junit.tests.SimpleGridTest` (separate test group)
-- `com.cjs.qa.junit.tests.EnhancedGridTests` (separate test group)
-
-**CI/CD Usage**: 
-- Used when `test_suite: ci` is selected
-- Command: `./mvnw -ntp test -DsuiteXmlFile=testng-ci-suite.xml`
-
-**Note**: Test classes are split into separate `<test>` elements to enable parallel execution at the test group level.
-
----
-
-#### 3. Extended Test Suite
-
-**File**: `testng-extended-suite.xml`
-
-**Configuration**:
-- **Parallel**: ✅ Yes (`parallel="tests"`)
-- **Thread Count**: 4
-- **Preserve Order**: ✅ Yes (within each test)
-- **Listeners**: AllureTestNg, GlobalRetryListener
-
-**Test Groups**:
-1. **Data-Driven Tests**: `com.cjs.qa.junit.tests.DataDrivenTests`
-2. **Negative Tests**: `com.cjs.qa.junit.tests.NegativeTests`
-3. **Advanced Features Tests**: `com.cjs.qa.junit.tests.AdvancedFeaturesTests`
-4. **Mobile Browser Tests**: `com.cjs.qa.junit.tests.mobile.MobileBrowserTests`
-5. **Responsive Design Tests**: `com.cjs.qa.junit.tests.mobile.ResponsiveDesignTests`
-
-**CI/CD Usage**: 
-- Used when `test_suite: extended` is selected
-- Command: `./mvnw -ntp test -DsuiteXmlFile=testng-extended-suite.xml`
-
----
-
-#### 4. Grid Test Suite
-
-**File**: `testng-grid-suite.xml`
-
-**Configuration**:
-- **Parallel**: ✅ Yes (`parallel="tests"`)
-- **Thread Count**: 4
-- **Preserve Order**: ✅ Yes (within each test)
-- **Listeners**: AllureTestNg, GlobalRetryListener
-
-**Test Groups**:
-1. **Chrome Browser Tests**: `com.cjs.qa.junit.tests.EnhancedGridTests` (browser=chrome)
-2. **Simple Grid Tests**: `com.cjs.qa.junit.tests.SimpleGridTest`
-
-**Note**: Firefox tests are commented out (disabled)
-
-**CI/CD Usage**: 
-- Job: `grid-tests` (with matrix: chrome, firefox, edge)
-- Timeout: 15 minutes
-- Command: `./mvnw -ntp test -DsuiteXmlFile=testng-grid-suite.xml -Dbrowser=${{ matrix.browser }}`
-
----
-
-#### 5. Mobile Browser Test Suite
-
-**File**: `testng-mobile-browser-suite.xml`
-
-**Configuration**:
-- **Parallel**: ✅ Yes (`parallel="tests"`, 4 threads)
-- **Thread Count**: 4
-- **Preserve Order**: ✅ Yes
-- **Listeners**: AllureTestNg, GlobalRetryListener
-
-**Test Classes**:
-- `com.cjs.qa.junit.tests.mobile.MobileBrowserTests`
-
-**CI/CD Usage**: 
-- Job: `mobile-browser-tests`
-- Timeout: 10 minutes
-- Command: `./mvnw -ntp test -DsuiteXmlFile=testng-mobile-browser-suite.xml`
-
----
-
-#### 6. Responsive Design Test Suite
-
-**File**: `testng-responsive-suite.xml`
-
-**Configuration**:
-- **Parallel**: ✅ Yes (`parallel="tests"`, 4 threads)
-- **Thread Count**: 4
-- **Preserve Order**: ✅ Yes
-- **Listeners**: AllureTestNg, GlobalRetryListener
-
-**Test Classes**:
-- `com.cjs.qa.junit.tests.mobile.ResponsiveDesignTests`
-
-**CI/CD Usage**: 
-- Job: `responsive-design-tests`
-- Timeout: 10 minutes
-- Command: `./mvnw -ntp test -DsuiteXmlFile=testng-responsive-suite.xml`
-
----
-
-#### 7. Selenide Test Suite
-
-**File**: `testng-selenide-suite.xml`
-
-**Configuration**:
-- **Parallel**: ✅ Yes (`parallel="tests"`, 4 threads)
-- **Thread Count**: 4
-- **Preserve Order**: ✅ Yes
-- **Listeners**: AllureTestNg, GlobalRetryListener
-
-**Test Classes**:
-- `com.cjs.qa.junit.tests.HomePageTests`
-
-**CI/CD Usage**: 
-- Job: `selenide-tests`
-- Timeout: 15 minutes
-- Command: `./mvnw -ntp test -DsuiteXmlFile=testng-selenide-suite.xml`
-
----
-
-#### 8. API Test Suite
-
-**File**: `testng-api-suite.xml`
-
-**Configuration**:
-- **Parallel**: ✅ Yes (`parallel="tests"`)
-- **Thread Count**: 4
-- **Preserve Order**: ✅ Yes (within each test)
-- **Listeners**: AllureTestNg, GlobalRetryListener
-
-**Test Groups**:
-1. **Basic API Tests**: `com.cjs.qa.api.tests.BasicApiTests`
-2. **CRUD API Tests**: `com.cjs.qa.api.tests.CrudApiTests`
-3. **Data-Driven API Tests**: `com.cjs.qa.api.tests.ApiDataDrivenTests`
-4. **JSON Validation Tests**: `com.cjs.qa.api.tests.JsonValidationTests`
-
-**CI/CD Usage**: 
-- Not directly used in CI/CD (API tests may be part of other suites)
-- Command: `./mvnw -ntp test -DsuiteXmlFile=testng-api-suite.xml`
-
----
-
-#### 9. Mobile Test Suite
-
-**File**: `testng-mobile-suite.xml`
-
-**Configuration**:
-- **Parallel**: ✅ Yes (`parallel="tests"`)
-- **Thread Count**: 4
-- **Preserve Order**: ✅ Yes (within each test)
-- **Listeners**: AllureTestNg, GlobalRetryListener
-
-**Note**: This appears to be a different mobile suite (separate from mobile-browser-suite)
+- **Browser**: Grid tests read `-Dbrowser` (default `chrome`); the `grid-tests` matrix passes chrome, firefox and edge. `EnhancedGridTests` switches between Chrome and Firefox options. `SmokeTests` and `SimpleGridTest` always use Chrome options.
+- **API**: `ApiSuite` selects a package instead of classes, so new classes in `com.cjs.qa.junit.tests.api` join it automatically. `APIContractTests` is a template whose REST Assured calls are commented out.
+- **Secret Manager**: `SecretManagerSmokeTest` needs Google Cloud credentials. Without them (as in CI) its tests are reported as skipped.
+- **External sites**: `SmokeTests`, `SimpleGridTest`, `EnhancedGridTests`, `DataDrivenTests`, `NegativeTests` and `PageObjectGeneratorBrowserTest` load public sites (Google, GitHub, Wikipedia, and others), so they depend on those sites being reachable.
 
 ---
 
@@ -352,7 +192,7 @@ All TestNG suite files are located in: `src/test/resources/`
 
 ## Selenide Test Configuration
 
-**Location**: TestNG suite file: `testng-selenide-suite.xml`
+**Location**: Suite class `com.cjs.qa.suites.SelenideSuite`
 
 **Test Classes**: `com.cjs.qa.junit.tests.HomePageTests`
 
@@ -361,10 +201,10 @@ All TestNG suite files are located in: `src/test/resources/`
 **CI/CD Usage**: 
 - Job: `selenide-tests`
 - Timeout: 15 minutes
-- Command: `./mvnw -ntp test -DsuiteXmlFile=testng-selenide-suite.xml`
+- Command: `./scripts/ci/run-maven-tests.sh <env> SelenideSuite`
 
 **Parallel Execution**:
-- ✅ **Parallel** (`parallel="tests"`, 4 threads)
+- One class, so its methods run one at a time
 
 ---
 
@@ -481,7 +321,7 @@ with:
 **Maven Test Script**:
 All Maven-based tests (TestNG, Selenide) now use the centralized `scripts/ci/run-maven-tests.sh` script:
 - **Location**: `scripts/ci/run-maven-tests.sh`
-- **Usage**: `./scripts/ci/run-maven-tests.sh <environment> <suite-file> [retry-count] [browser] [additional-args...]`
+- **Usage**: `./scripts/ci/run-maven-tests.sh <environment> <suite> [retry-count] [browser] [additional-args...]` (suite is a class such as `SmokeSuite` or a short name such as `smoke`)
 - **Benefits**: 
   - Centralized Maven test execution
   - Consistent retry handling
@@ -501,6 +341,7 @@ All Allure environment property creation now uses `scripts/ci/create-allure-env-
 Robot Framework installation uses `scripts/ci/install-robot-framework.sh`:
 - **Location**: `scripts/ci/install-robot-framework.sh`
 - **Usage**: `./scripts/ci/install-robot-framework.sh [python-exe]`
+- **Used by**: the `robot-tests` CI job, and `scripts/tests/frameworks/run-api-tests.sh` when Robot Framework is missing locally. It writes `PYTHON_EXE` to `$GITHUB_ENV` only when running in GitHub Actions.
 - **Benefits**: 
   - Simplified installation process
   - Automatic verification
@@ -592,19 +433,19 @@ While all tests can have timeout configured, some have limitations for parallel 
 
 ### Job Configuration Summary
 
-> **Note**: This table shows jobs that run by default in CI/CD. Some TestNG suites (`testng-ci-suite.xml`, `testng-extended-suite.xml`, `testng-api-suite.xml`, `testng-mobile-suite.xml`) are only used conditionally when `test_suite` input is set to `ci`, `extended`, or `all` in workflow_dispatch. See individual suite sections above for details.
+> **Note**: This table shows jobs that run by default in CI/CD. `CiSuite` and `ExtendedSuite` run only in `grid-tests` when the `test_suite` input is `ci` or `extended`. `GridSuite` and `MobileSuite` are for local runs. See [Suite Classes](#suite-classes) above.
 
 <!-- prettier-ignore-start -->
 | Job | Framework | Timeout | Parallel in CI? | Parallel Within? | Notes |
 | -- | -- | -- | -- | -- | -- |
-| `smoke-tests` | TestNG | 5 min ✅ | ✅ Yes | ✅ Yes (4 threads) | Uses `testng-smoke-suite.xml` |
-| `grid-tests` | TestNG | 5 min 🔧 | ✅ Yes | ✅ Yes (4 threads) | Uses `testng-grid-suite.xml` (or `testng-ci-suite.xml` if `test_suite=ci`) |
-| `mobile-browser-tests` | TestNG | 5 min 🔧 | ✅ Yes | ✅ Yes (4 threads) | Uses `testng-mobile-browser-suite.xml` |
-| `responsive-design-tests` | TestNG | 5 min 🔧 | ✅ Yes | ✅ Yes (4 threads) | Uses `testng-responsive-suite.xml` |
+| `smoke-tests` | TestNG | 5 min ✅ | ✅ Yes | ✅ Yes (per class) | Uses `SmokeSuite` |
+| `grid-tests` | TestNG | 5 min 🔧 | ✅ Yes | ✅ Yes (per class) | Uses `SmokeSuite` (or `CiSuite` / `ExtendedSuite` from `test_suite`) |
+| `mobile-browser-tests` | TestNG | 5 min 🔧 | ✅ Yes | ❌ No (one class) | Uses `MobileBrowserSuite` |
+| `responsive-design-tests` | TestNG | 5 min 🔧 | ✅ Yes | ❌ No (one class) | Uses `ResponsiveSuite` |
 | `cypress-tests` | Cypress | 5 min 🔧 | ✅ Yes | ❌ No | Will update to 5 min |
 | `playwright-tests` | Playwright | 5 min 🔧 | ✅ Yes | ❌ No (workers: 1) | Will update to 5 min; Limited parallel due to shared services |
 | `robot-tests` | Robot Framework | 5 min 🔧 | ✅ Yes | ❌ No | Will update to 5 min |
-| `selenide-tests` | Selenide/TestNG | 5 min 🔧 | ✅ Yes | ✅ Yes (4 threads) | Uses `testng-selenide-suite.xml` |
+| `selenide-tests` | Selenide/TestNG | 5 min 🔧 | ✅ Yes | ❌ No (one class) | Uses `SelenideSuite` |
 | `vibium-tests` | Vibium | 5 min 🔧 | ✅ Yes | ❓ Unknown | Will update to 5 min |
 <!-- prettier-ignore-end -->
 
@@ -618,38 +459,24 @@ While all tests can have timeout configured, some have limitations for parallel 
 
 ### TestNG Suites - Parallel Configuration
 
-> **Note**: This table shows ALL TestNG suite files and their parallel configuration. Some suites are only used conditionally (see "CI/CD Usage" in individual suite sections above). The "Job Configuration Summary" table above shows which jobs run by default in CI/CD.
-
-<!-- prettier-ignore-start -->
-| Suite | Parallel | Thread Count | CI/CD Usage | Notes |
-| -- | -- | -- | -- | -- |
-| `testng-smoke-suite.xml` | ✅ Yes | 4 | ✅ Always (`smoke-tests` job) | `parallel="tests"` |
-| `testng-grid-suite.xml` | ✅ Yes | 4 | ✅ Always (`grid-tests` job) | `parallel="tests"` |
-| `testng-mobile-browser-suite.xml` | ✅ Yes | 4 | ✅ Always (`mobile-browser-tests` job) | `parallel="tests"` |
-| `testng-responsive-suite.xml` | ✅ Yes | 4 | ✅ Always (`responsive-design-tests` job) | `parallel="tests"` |
-| `testng-selenide-suite.xml` | ✅ Yes | 4 | ✅ Always (`selenide-tests` job) | `parallel="tests"` |
-| `testng-ci-suite.xml` | ✅ Yes | 4 | ⚠️ Conditional (`test_suite=ci`) | `parallel="tests"` |
-| `testng-extended-suite.xml` | ✅ Yes | 4 | ⚠️ Conditional (`test_suite=extended`) | `parallel="tests"` |
-| `testng-api-suite.xml` | ✅ Yes | 4 | ⚠️ Conditional (not directly used in CI/CD) | `parallel="tests"` |
-| `testng-mobile-suite.xml` | ✅ Yes | 4 | ⚠️ Conditional (not directly used in CI/CD) | `parallel="tests"` |
-<!-- prettier-ignore-end -->
+Every suite uses the Surefire setting below. Classes in a suite run in parallel; methods within one class run one at a time. See [Suite Classes](#suite-classes) for which suites CI uses.
 
 ### Maven Surefire Default
 
-- **Parallel**: `methods` (method-level parallelization)
+- **Parallel**: `classes` (each class on its own thread)
 - **Thread Count**: 5 per core
-- **Note**: Suite XML files can override this with their own `parallel` attribute
+- **Why not `methods`**: most TestNG classes keep their WebDriver in an instance field. With method-level parallelism, one method's teardown quits the browser while others are still using it.
 
 ### Framework-Level Parallel Execution
 
 <!-- prettier-ignore-start -->
 | Framework | Local | CI | Configuration |
 | -- | -- | -- | -- |
-| **TestNG** | ✅ Yes (methods, 5 threads/core) | ✅ Yes (if suite allows) | `pom.xml` + suite XML |
+| **TestNG** | ✅ Yes (classes, 5 threads/core) | ✅ Yes (classes) | `pom.xml` |
 | **Playwright** | ✅ Yes (fully parallel) | ❌ No (workers: 1) | `playwright.config.ts` |
 | **Cypress** | ❌ No | ❌ No | Not configured |
 | **Robot Framework** | ❌ No | ❌ No | Not configured |
-| **Selenide** | ✅ Yes (via Maven) | ✅ Yes (if suite allows) | TestNG suite |
+| **Selenide** | ✅ Yes (via Maven) | ❌ No (one class) | `SelenideSuite` |
 | **Vibium** | ❓ Unknown | ❓ Unknown | Framework-dependent |
 <!-- prettier-ignore-end -->
 
@@ -709,7 +536,7 @@ While all tests can have timeout configured, some have limitations for parallel 
 
 ## Notes
 
-1. **TestNG Suite Override**: Even though Maven Surefire is configured for parallel execution at the method level, individual TestNG suite XML files can override this with their own `parallel` attribute.
+1. **No suite XML files**: Surefire 3.6+ does not support TestNG suite XML files, so parallelism, listeners and test selection are not set per suite. They come from `pom.xml`, `META-INF/services`, and the suite classes.
 
 2. **CI vs Local**: Playwright runs sequentially in CI (`workers: 1`) but parallel locally (`workers: undefined`).
 
@@ -752,7 +579,7 @@ While all tests can have timeout configured, some have limitations for parallel 
 
 ---
 
-**Last Updated**: 2026-01-24  
+**Last Updated**: 2026-12-18  
 **Maintained By**: Development Team  
 **Review Frequency**: Quarterly or when test suite configurations change
 

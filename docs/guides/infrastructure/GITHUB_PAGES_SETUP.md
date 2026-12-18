@@ -179,16 +179,11 @@ If you want to view the report locally:
 **Solution**:
 1. Check the **"Debug test results"** step in GitHub Actions
 2. Verify `*-result.json` files exist in `target/allure-results/`
-3. Ensure tests are running with TestNG suite XML:
+3. Ensure tests are running through a suite class:
    ```bash
-   ./mvnw test -DsuiteXmlFile=testng-ci-suite.xml
+   ./mvnw test -Dtest=CiSuite
    ```
-4. Confirm `testng-ci-suite.xml` has `<listeners>` section:
-   ```xml
-   <listeners>
-       <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
-   </listeners>
-   ```
+4. Confirm `pom.xml` still has the `allure-jupiter` dependency. It writes Allure results for every JUnit Platform engine, TestNG included.
 
 ### GitHub Pages Shows 404 (Page Not Found)
 

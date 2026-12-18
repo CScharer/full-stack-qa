@@ -1,7 +1,7 @@
 # AI Workflow Rules for Code Changes
 
 **Version:** 3.0 (Updated: 2025-11-15 - Major Reorganization & New Workflows)
-**Last Updated:** 2025-12-20
+**Last Updated:** 2026-12-18
 **Applies To:** All AI-driven code changes in this repository
 
 **Related Documents:**
@@ -2151,47 +2151,32 @@ fix: replace deprecated URL(String) constructor with URI.create()
 # Option 1: Using script (recommended)
 ./scripts/tests/frameworks/run-api-tests.sh
 
-# Option 2: Using Maven directly
-./mvnw test -DsuiteXmlFile=testng-api-suite.xml
+# Option 2: Java API tests only, using Maven directly
+./mvnw test -Dtest=ApiSuite
 
-# Option 3: Using Docker
-docker-compose run --rm tests test -DsuiteXmlFile=testng-api-suite.xml
+# Option 3: Robot Framework API tests only
+python3 -m robot --outputdir target/robot-reports/api src/test/robot/APITests.robot
 ```
 
 **2. Verification:**
-- ✅ All 31 API tests pass (31/31)
-- ✅ Response validation successful
-- ✅ Contract tests pass
+- ✅ Script prints `✅ API Tests PASSED` and exits 0
+- ✅ Java: `Tests run: 3, Failures: 0` for `APIContractTests`
+- ✅ Robot: `3 tests, 3 passed, 0 failed`
 - ✅ No Grid setup required
-- ✅ No Docker required (can run with Maven directly)
+- ✅ No Docker required
 
 #### **Benefits:**
-- ✅ **Faster execution** - No browser overhead (~3-5 min vs 10-15 min for UI tests)
+- ✅ **Faster execution** - No browser overhead (about 10 seconds vs 10-15 min for UI tests)
 - ✅ **No Grid required** - Runs independently of Selenium Grid
 - ✅ **Easier debugging** - Direct HTTP request/response inspection
 - ✅ **Better for CI/CD** - Faster pipeline execution
 
 #### **Test Suite Breakdown:**
-**Basic API Tests (7 tests):**
-- GET requests & status codes
-- Response body validation
-- Header verification
-- Response time testing
-- Query parameters
-- Collection retrieval
-- Error handling (404)
+**Java `ApiSuite` (3 tests):** every TestNG class in `com.cjs.qa.junit.tests.api`. Today that is `APIContractTests`, whose GoToWebinar and YourMembership schema checks are templates: the REST Assured calls are commented out until real endpoints and credentials are configured.
 
-**CRUD Operations (7 tests):**
-- CREATE (POST)
-- READ (GET)
-- UPDATE (PUT)
-- DELETE
-- Validation of operations
+**Robot Framework `APITests.robot` (3 tests):** GET one post, GET all posts, and POST a post against the public JSONPlaceholder API.
 
-**Contract Testing (17 tests):**
-- API contract validation
-- Schema validation
-- Data type validation
+**Backend API (pytest):** the FastAPI endpoint tests in `backend/tests/` run in-process with `./scripts/tests/frameworks/run-backend-tests.sh`, not this script.
 
 #### **When to Skip API Tests:**
 - ⏭️ Documentation-only changes

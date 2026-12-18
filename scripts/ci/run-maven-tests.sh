@@ -2,25 +2,26 @@
 # scripts/ci/run-maven-tests.sh
 # Maven Test Runner
 #
-# Purpose: Run Maven tests with TestNG suite files in CI/CD pipeline
+# Purpose: Run one JUnit Platform test suite (com.cjs.qa.suites) in CI/CD pipeline
 #
 # Usage:
-#   ./scripts/ci/run-maven-tests.sh <ENVIRONMENT> <SUITE_FILE> [RETRY_COUNT] [BROWSER] [ADDITIONAL_ARGS...]
+#   ./scripts/ci/run-maven-tests.sh <ENVIRONMENT> <SUITE> [RETRY_COUNT] [BROWSER] [ADDITIONAL_ARGS...]
 #
 # Parameters:
 #   ENVIRONMENT     Test environment: dev, test, or prod
-#   SUITE_FILE      TestNG suite XML file (e.g., testng-smoke-suite.xml, testng-grid-suite.xml)
+#   SUITE           Suite class or short name (e.g., SmokeSuite, smoke, mobile-browser).
+#                   Old names such as testng-smoke-suite.xml are still accepted.
 #   RETRY_COUNT     Number of retries for failed tests (default: 1)
 #   BROWSER         Browser name for browser-specific tests (optional: chrome, firefox, edge)
 #   ADDITIONAL_ARGS Additional Maven arguments (optional, passed directly to Maven)
 #
 # Examples:
-#   ./scripts/ci/run-maven-tests.sh dev testng-smoke-suite.xml
-#   ./scripts/ci/run-maven-tests.sh test testng-grid-suite.xml 2 chrome
-#   ./scripts/ci/run-maven-tests.sh dev testng-ci-suite.xml 1 firefox -Dcustom.property=value
+#   ./scripts/ci/run-maven-tests.sh dev SmokeSuite
+#   ./scripts/ci/run-maven-tests.sh test grid 2 chrome
+#   ./scripts/ci/run-maven-tests.sh dev ci 1 firefox -Dcustom.property=value
 #
 # Description:
-#   This script runs Maven tests using TestNG suite files with support for:
+#   This script runs Maven tests using a JUnit Platform suite class with support for:
 #   - Environment-specific configuration
 #   - Test retry logic
 #   - Browser-specific test execution
@@ -29,7 +30,7 @@
 # Dependencies:
 #   - Maven wrapper (./mvnw)
 #   - Java 25+
-#   - TestNG suite XML files in src/test/resources/
+#   - Suite classes in src/test/java/com/cjs/qa/suites/
 #   - Selenium Grid (for browser tests)
 #
 # Output:
@@ -43,13 +44,13 @@
 #   - Browser parameter sets Dbrowser Maven property
 #   - Additional args are passed directly to Maven
 #
-# Last Updated: January 2026
+# Last Updated: December 2026
 
 set -e
 
 # Parse arguments
 ENVIRONMENT=${1:-dev}
-SUITE_FILE=${2:-testng-smoke-suite.xml}
+SUITE_FILE=${2:-SmokeSuite}
 RETRY_COUNT=${3:-1}
 BROWSER=${4:-}
 ADDITIONAL_ARGS="${@:5}"  # All remaining arguments
@@ -61,18 +62,22 @@ if [ -z "$ENVIRONMENT" ] || [ -z "$SUITE_FILE" ]; then
   exit 1
 fi
 
-# Resolve suite file path for Surefire. CI passes filenames like
-# "testng-smoke-suite.xml", while files live under src/test/resources.
-RESOLVED_SUITE_FILE="$SUITE_FILE"
-if [ ! -f "$RESOLVED_SUITE_FILE" ] && [ -f "src/test/resources/$SUITE_FILE" ]; then
-  RESOLVED_SUITE_FILE="src/test/resources/$SUITE_FILE"
+# Resolve the JUnit Platform suite class (src/test/java/com/cjs/qa/suites/<Name>Suite.java).
+# Accepts "SmokeSuite", "smoke", or the pre-Surefire-3.6 name "testng-smoke-suite.xml".
+SUITE_SLUG="$SUITE_FILE"
+SUITE_SLUG="${SUITE_SLUG#testng-}"
+SUITE_SLUG="${SUITE_SLUG%-suite.xml}"
+if [[ "$SUITE_SLUG" == *Suite ]]; then
+  SUITE_CLASS="$SUITE_SLUG"
+else
+  SUITE_CLASS="$(echo "$SUITE_SLUG" | awk -F- '{for (i = 1; i <= NF; i++) printf "%s%s", toupper(substr($i, 1, 1)), substr($i, 2)}')Suite"
 fi
+SUITE_SOURCE="src/test/java/com/cjs/qa/suites/${SUITE_CLASS}.java"
 
-if [ ! -f "$RESOLVED_SUITE_FILE" ]; then
-  echo "❌ Error: Suite file not found: $SUITE_FILE"
-  echo "   Looked for:"
-  echo "   - $SUITE_FILE"
-  echo "   - src/test/resources/$SUITE_FILE"
+if [ ! -f "$SUITE_SOURCE" ]; then
+  echo "❌ Error: Suite class not found for '$SUITE_FILE'"
+  echo "   Looked for: $SUITE_SOURCE"
+  echo "   Available: $(ls src/test/java/com/cjs/qa/suites/ | sed 's/\.java$//' | tr '\n' ' ')"
   exit 1
 fi
 
@@ -150,16 +155,10 @@ fi
 MAVEN_CMD="./mvnw -ntp test"
 MAVEN_CMD="$MAVEN_CMD -Dtest.environment=$ENVIRONMENT"
 MAVEN_CMD="$MAVEN_CMD -Dtest.retry.max.count=$RETRY_COUNT"
-MAVEN_CMD="$MAVEN_CMD -Dsurefire.suiteXmlFiles=$RESOLVED_SUITE_FILE"
-# Keep legacy property for compatibility with any custom plugin wiring.
-MAVEN_CMD="$MAVEN_CMD -DsuiteXmlFile=$RESOLVED_SUITE_FILE"
-# CRITICAL (has bitten CI/Dependabot before): pom.xml enables BOTH surefire-testng and
-# surefire-junit-platform. suiteXmlFiles only scopes TestNG. Without excludes, the JUnit
-# provider still discovers and runs unrelated classes under src/test/java/com/cjs/qa
-# (utilities, gt, AtlassianTests, etc.) in the same job. Surefire ignores includes/excludes
-# for TestNG when suiteXmlFiles is set, so excluding **/* blocks JUnit discovery only.
-MAVEN_CMD="$MAVEN_CMD -Dsurefire.excludes=**/*"
-MAVEN_CMD="$MAVEN_CMD -Dsurefire.failIfNoSpecifiedTests=false"
+# CRITICAL (has bitten CI/Dependabot before): -Dtest must name only the suite class. Without it,
+# Surefire discovers every class under src/test/java/com/cjs/qa (utilities, gt, AtlassianTests,
+# etc.) and runs them in the same job. See docs/guides/infrastructure/SUREFIRE_SUITE_SCOPING.md.
+MAVEN_CMD="$MAVEN_CMD -Dtest=$SUITE_CLASS"
 
 # Skip compilation if we successfully reused classes
 if [ -d "target/classes" ] && [ -n "$(ls -A target/classes 2>/dev/null)" ] && [ -d "target/test-classes" ] && [ -n "$(ls -A target/test-classes 2>/dev/null)" ]; then
@@ -188,12 +187,12 @@ fi
 # Execute Maven command
 echo "🚀 Running Maven tests..."
 echo "   Environment: $ENVIRONMENT"
-echo "   Suite: $RESOLVED_SUITE_FILE"
+echo "   Suite: $SUITE_CLASS"
 echo "   Retry Count: $RETRY_COUNT"
 [ -n "$BROWSER" ] && echo "   Browser: $BROWSER"
 [ -n "$ADDITIONAL_ARGS" ] && echo "   Additional Args: $ADDITIONAL_ARGS"
 echo "   Optimizations: Checkstyle skipped (already run in code-quality-analysis job)"
-echo "   Suite scoping: surefire.excludes=**/* (blocks JUnit discovery of unrelated com.cjs.qa tests)"
+echo "   Suite scoping: -Dtest=$SUITE_CLASS (only the classes the suite selects)"
 echo ""
 
 eval $MAVEN_CMD

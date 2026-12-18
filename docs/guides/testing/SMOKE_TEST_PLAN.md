@@ -1,5 +1,7 @@
 # Smoke Test Suite - Implementation Plan
 
+> **Update (2026-12-18)**: The `testng-smoke-suite.xml` steps below are historical. Surefire 3.6+ doesn't run TestNG suite XML files, so the smoke suite is now the `com.cjs.qa.suites.SmokeSuite` class (run with `-Dtest=SmokeSuite`). See [Test Suites Reference](TEST_SUITES_REFERENCE.md#suite-classes).
+
 **Priority**: High
 **Estimated Time**: 1-2 hours
 **Impact**: Very High - Fast feedback loops
@@ -239,8 +241,8 @@ docker-compose up -d selenium-hub chrome-node-1
 docker-compose run --rm tests -Dtest=SmokeTests
 docker-compose down
 
-# Via TestNG suite
-docker-compose run --rm tests -DsuiteXmlFile=testng-smoke-suite.xml
+# Via the suite class
+docker-compose run --rm tests -Dtest=SmokeSuite
 
 # Via Maven with groups
 ./mvnw test -Dgroups=smoke
@@ -436,8 +438,8 @@ If Pass → Deploy/Merge
 ```
 
 **IntelliJ Run Configuration:**
-- Create new TestNG run config
-- Suite: testng-smoke-suite.xml
+- Create new JUnit run config
+- Class: com.cjs.qa.suites.SmokeSuite
 - Name: "Smoke Tests"
 
 ---

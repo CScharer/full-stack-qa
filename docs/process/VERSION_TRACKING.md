@@ -79,14 +79,13 @@ When in doubt, run `npm outdated`, `./mvnw versions:display-dependency-updates`,
 
 As of **2026-12-18** (live pins vs registry latest). `[⚠️]` in the tables below means a newer stable exists.
 
-The **2026-12-18** refresh adopted every former deferred major, including TypeScript **7**, except Surefire **3.6+** (see the 2026-12-18 update-history entries). The override rows below are not version holds: each override is on the newest release of the major that its parent package declares. Forcing a newer major would put Artillery, Cypress, PostCSS, or ESLint on a dependency range they do not declare.
+The **2026-12-18** refreshes adopted every former deferred major, including TypeScript **7** and Surefire **3.7.0** (see the 2026-12-18 update-history entries). The override rows below are not version holds: each override is on the newest release of the major that its parent package declares. Forcing a newer major would put Artillery, Cypress, PostCSS, or ESLint on a dependency range they do not declare.
 
-**Remaining hold and parent-bound overrides**
+**Parent-bound pins and overrides**
 
 <!-- prettier-ignore-start -->
 | Dependency | Current | Latest available | Notes |
 | -- | -- | -- | -- |
-| Maven Surefire Plugin | 3.5.6 | 3.7.0 | Surefire **3.6+** removed the `surefire-testng` provider (TestNG now runs via JUnit Platform `testng-engine`), and **`suiteXmlFiles` is no longer supported — the build fails if it is set**. Moving up means replacing all 9 `testng-*-suite.xml` files, including per-`<test>` `browser` parameters and suite listeners, plus the `-Dsurefire.suiteXmlFiles` CI scripts. Also needs a check that TestNG dry-run listener calls do not add phantom Allure results |
 | netty-tcnative | 2.0.86.Final | 2.0.87.Final | Managed by the Netty **4.2.22** BOM; follow Netty's pin |
 | joi (override) | ^17.13.9 | 18.3.2 | Artillery requires the **17.x** API |
 | nanoid (override) | ^3.3.20 | 6.0.2 | PostCSS requires **3.x** |
@@ -114,12 +113,12 @@ The **2026-12-18** refresh adopted every former deferred major, including TypeSc
 | Selenium | 4.55.0 | 4.55.0 | [✅] | 2026-12-18 | Aligned with `env-fe.yml` Grid images; legacy Grid 1.x JARs removed |
 | Selenide | 7.19.3 | 7.19.3 | [✅] | 2026-12-06 | Current stable |
 | TestNG | 7.12.0 | 7.12.0 | [✅] | 2026-12-18 | Resolved via `cucumber-testng` **8.1.0** |
-| JUnit | 6.1.3 | 6.1.3 | [✅] | 2026-11-14 | Latest stable; **6.2.0-M1** is a milestone |
+| JUnit | 6.1.3 | 6.1.3 | [✅] | 2026-12-18 | Latest stable; **6.2.0-M1** is a milestone. `junit-platform-suite` (same version) added for the CI suite classes |
 | Cucumber | 8.1.0 | 8.1.0 | [✅] | 2026-12-18 | Major bump from **7.34.9**; no code changes needed |
 | REST Assured | 7.0.1 | 7.0.1 | [✅] | 2026-12-18 | Major bump; `json-path` artifact renamed to `json-path-gpath` |
 | Allure3 CLI | 3.34.1 | 3.34.1 | [✅] | 2026-12-18 | Configured default in `config/environments.json` |
 | Allure2 CLI | 2.46.2 | 2.46.2 | [✅] | 2026-12-06 | Switchable via `allure.reportVersion` **2**; also `allure-commandline.version` for `allure-maven` |
-| Allure Java | 3.2.0 | 3.2.0 | [✅] | 2026-12-18 | Major bump; `allure-junit5` → `allure-jupiter`, `Allure.addAttachment` → `Allure.attachment` |
+| Allure Java | 3.2.0 | 3.2.0 | [✅] | 2026-12-18 | Major bump; `allure-junit5` → `allure-jupiter`, `Allure.addAttachment` → `Allure.attachment`. `allure-testng` removed: `allure-jupiter` reports TestNG too under Surefire 3.6+ |
 | allure-maven | 3.2.0 | 3.2.0 | [✅] | 2026-12-18 | `reportVersion` uses `allure-commandline.version` |
 <!-- prettier-ignore-end -->
 
@@ -131,7 +130,7 @@ The **2026-12-18** refresh adopted every former deferred major, including TypeSc
 | Maven | 3.10.3 | 3.10.3 | [✅] | 2026-12-18 | Wrapper/badge/Docker build image; Maven **4** is RC |
 | Java | 25 | 25 (LTS) | [✅] | 2026-12-18 | `java.version` / CI `JAVA_VERSION` / Docker `eclipse-temurin:25` |
 | Maven Compiler Plugin | 3.16.0 | 3.16.0 | [✅] | 2026-11-14 | Latest stable; **4.0.0-beta-5** skipped |
-| Maven Surefire Plugin | 3.5.6 | 3.7.0 | [⚠️] | 2026-12-18 | Hold — Surefire **3.6+** removed `surefire-testng` and fails the build when `suiteXmlFiles` is set; all 9 TestNG suite XMLs and the CI `-Dsurefire.suiteXmlFiles` scripts would need replacing |
+| Maven Surefire Plugin | 3.7.0 | 3.7.0 | [✅] | 2026-12-18 | Unified JUnit Platform provider; TestNG via auto-added `testng-engine` **1.1.0**. CI suites are `@Suite` classes in `com.cjs.qa.suites` |
 | exec-maven-plugin | 3.8.0 | 3.8.0 | [✅] | 2026-12-18 | `robot` profile |
 | Maven Checkstyle Plugin | 3.6.0 | 3.6.0 | [✅] | 2025-12-25 | Current |
 | Checkstyle Tool | 14.5.0 | 14.5.0 | [✅] | 2026-12-18 | Major bump; same 6 pre-existing warnings as 13.x |
@@ -496,6 +495,17 @@ The `overrides` section forces all instances of the package (including transitiv
 ## 📋 Update History
 
 Entries are newest-first.
+
+### 2026-12-18 (Surefire 3.7.0 and re-enabled suites)
+- **Maven Surefire 3.5.6 → 3.7.0**:
+  - Removed the `surefire-testng` and `surefire-junit-platform` provider dependencies. Surefire now runs everything through the JUnit Platform and adds `testng-engine` **1.1.0** automatically.
+  - Replaced the 9 `src/test/resources/testng-*-suite.xml` files with `@Suite` classes in `com.cjs.qa.suites`. `scripts/ci/run-maven-tests.sh` runs `-Dtest=<Name>Suite`; `env-fe.yml` passes suite names. The API suite XML listed four classes that don't exist; `ApiSuite` now selects the `com.cjs.qa.junit.tests.api` package.
+  - Added `junit-platform-suite` **6.1.3**. Removed `allure-testng`: with `allure-jupiter` also active, each TestNG test produced 4 Allure results.
+  - Registered `GlobalRetryListener` in `META-INF/services/org.testng.ITestNGListener`.
+  - Surefire `<parallel>` **methods → classes**. Most TestNG classes keep their WebDriver in an instance field, so parallel methods quit each other's browsers.
+- **Re-enabled tests** (commented out in January as "Windows-specific", which none are): `SmokeTests`, `SecretManagerSmokeTest`, `PageObjectGeneratorBrowserTest`, `SimpleGridTest`, `EnhancedGridTests`, `HomePageTests`, `DataDrivenTests`, `NegativeTests`. `EnhancedGridTests` reads `-Dbrowser`; `SecretManagerSmokeTest` reports a skip instead of a pass without credentials.
+- **Docker scripts**: `run-smoke-tests.sh` and `run-all-tests-docker.sh` passed `-DsuiteXmlFile`, which `pom.xml` never read, so they ran the whole test tree. They now pass `-Dtest=SmokeSuite` / `CiSuite`. `run-api-tests.sh` had the same problem; it now runs `ApiSuite` plus `APITests.robot`, without Grid or Docker, and installs Robot Framework through `install-robot-framework.sh` when it is missing. That installer now writes `$GITHUB_ENV` only in GitHub Actions, so it also works locally.
+- **Verification** (JDK 25, Grid 4.55): Smoke 13, CI 11, Grid 11, Extended 50, Mobile 20, Mobile Browser 8, Responsive 12, Selenide 2, all passing, each running only its own classes.
 
 ### 2026-12-18 (TypeScript 7 and remaining patches)
 - **TypeScript 7.1.2**:

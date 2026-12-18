@@ -24,8 +24,7 @@ Allure Framework provides beautiful, interactive HTML test reports with:
 ## ✅ What's Configured
 
 ### Dependencies Added (pom.xml)
-- `allure-testng:3.2.0` - TestNG integration (Surefire listener writes TestNG results to Allure)
-- `allure-jupiter:3.2.0` - JUnit 5 (Jupiter) integration (JUnit Platform extension writes JUnit results to Allure; renamed from `allure-junit5` in Allure Java 3)
+- `allure-jupiter:3.2.0` - JUnit Platform integration (renamed from `allure-junit5` in Allure Java 3). Since Surefire 3.6 runs TestNG through the JUnit Platform, this one listener writes results for TestNG and JUnit tests alike. `allure-testng` was removed: alongside `allure-jupiter` it recorded each TestNG test several times.
 - `allure-java-commons:3.2.0` - Core Allure functionality (`allure.version` in `pom.xml`)
 - **Note**: Allure CLI version is configurable via `config/environments.json`. Configured default is Allure3 CLI 3.34.1. Allure2 CLI **2.46.2** remains available. Java libraries stay at Allure Java **3.2.0** regardless of CLI version; `allure-maven` uses `allure-commandline.version` (**2.46.2**) for `reportVersion`.
 - `aspectjweaver` - For Allure `@Step` and `@Attachment` support (used by both TestNG and JUnit 5)
@@ -259,10 +258,10 @@ docker-compose run --rm tests -Dtest=SimpleGridTest,EnhancedGridTests
 allure serve target/allure-results
 ```
 
-### Run with TestNG Suite XML
+### Run a Suite
 ```bash
-# Parallel execution across browsers
-docker-compose run --rm tests -DsuiteXmlFile=testng-grid-suite.xml
+# Grid suite (browser from -Dbrowser, default chrome)
+docker-compose run --rm tests -Dtest=GridSuite
 allure serve target/allure-results
 ```
 
@@ -290,14 +289,11 @@ allure.link.tms.pattern=https://github.com/CScharer/full-stack-qa/issues/{}
 ```
 
 ### Maven Surefire Configuration
+
+No Allure listener is configured in Surefire: `allure-jupiter` registers itself with the JUnit Platform.
+
 ```xml
 <configuration>
-    <properties>
-        <property>
-            <name>listener</name>
-            <value>io.qameta.allure.testng.AllureTestNg</value>
-        </property>
-    </properties>
     <argLine>
         -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
     </argLine>
@@ -1402,7 +1398,7 @@ Both **Allure2** and **Allure3** are supported in this project. **Allure3 CLI** 
 #### 4. **What Stays the Same**
 
 **Java Libraries** (No Changes Required):
-- ✅ **Maven dependencies remain unchanged for CLI switches**: `io.qameta.allure:allure-testng:3.2.0` (and matching `allure-jupiter` / `allure-java-commons`)
+- ✅ **Maven dependencies remain unchanged for CLI switches**: `io.qameta.allure:allure-jupiter:3.2.0` and `allure-java-commons`
 - ✅ **Test annotations remain the same**: `@Epic`, `@Feature`, `@Story`, `@Severity`, etc.
 - ✅ **Test code requires no changes**: All existing Allure annotations work identically
 - ✅ **Result format is compatible**: Both CLI versions read the same result files (`*-result.json`, `*-container.json`)

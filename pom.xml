@@ -32,7 +32,7 @@ Java, Cucumber/Gherkin, APIs and Selenium.</description>
 		<maven.compiler.target>${java.version}</maven.compiler.target>
 		<maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
 		<maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
-		<maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
+		<maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
 		<!-- Cucumber Dependencies-->
 		<cucumber.features>src/test/resources</cucumber.features>
 		<cucumber.glue>com.cjs.qa.cucumber.steps</cucumber.glue>
@@ -438,6 +438,13 @@ Java, Cucumber/Gherkin, APIs and Selenium.</description>
 			<version>${junit.version}</version>
 			<scope>test</scope>
 		</dependency>
+		<!-- CI suite classes (com.cjs.qa.suites) select the TestNG classes each job runs. -->
+		<dependency>
+			<groupId>org.junit.platform</groupId>
+			<artifactId>junit-platform-suite</artifactId>
+			<version>${junit.version}</version>
+			<scope>test</scope>
+		</dependency>
 		<dependency>
 		    <groupId>net.bytebuddy</groupId>
 		    <artifactId>byte-buddy</artifactId>
@@ -730,12 +737,8 @@ Java, Cucumber/Gherkin, APIs and Selenium.</description>
 		    <artifactId>xmlsec</artifactId>
 		    <version>${xmlsec.version}</version>
 		</dependency>
-		<!-- Allure Reporting -->
-		<dependency>
-			<groupId>io.qameta.allure</groupId>
-			<artifactId>allure-testng</artifactId>
-			<version>${allure.version}</version>
-		</dependency>
+		<!-- Allure Reporting. allure-jupiter reports every JUnit Platform engine, TestNG included;
+		     adding allure-testng as well would record each TestNG test several times. -->
 		<dependency>
 			<groupId>io.qameta.allure</groupId>
 			<artifactId>allure-java-commons</artifactId>
@@ -865,25 +868,18 @@ Java, Cucumber/Gherkin, APIs and Selenium.</description>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>${maven-surefire-plugin.version}</version>
 				<configuration>
-					<parallel>methods</parallel>
+					<!-- Most TestNG classes keep their WebDriver in an instance field, so methods within a class must not run in parallel. -->
+					<parallel>classes</parallel>
 					<threadCount>5</threadCount>
 					<perCoreThreadCount>true</perCoreThreadCount>
-					<!-- Tests in com.cjs.qa must not ride along via JUnit discovery during CI suite jobs.
-					     run-maven-tests.sh sets -Dsurefire.suiteXmlFiles + -Dsurefire.excludes=**/*
-					     so only the TestNG suite runs (see docs/guides/infrastructure/SUREFIRE_SUITE_SCOPING.md). -->
-					<!-- Allowed suite classes are listed in src/test/resources/testng-*-suite.xml -->
+					<!-- CI suite jobs pass -Dtest=<Name>Suite so only the classes that suite selects run
+					     (see docs/guides/infrastructure/SUREFIRE_SUITE_SCOPING.md). Suites live in com.cjs.qa.suites. -->
 					<systemPropertyVariables>
 						<cucumber.execution.parallel.enabled>true</cucumber.execution.parallel.enabled>
 						<cucumber.execution.parallel.config.strategy>fixed</cucumber.execution.parallel.config.strategy>
 						<cucumber.execution.parallel.config.fixed.parallelism>5</cucumber.execution.parallel.config.fixed.parallelism>
 						<allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
 					</systemPropertyVariables>
-					<properties>
-						<property>
-							<name>listener</name>
-							<value>io.qameta.allure.testng.AllureTestNg</value>
-						</property>
-					</properties>
 					<argLine>
 						-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
 					</argLine>
@@ -893,18 +889,6 @@ Java, Cucumber/Gherkin, APIs and Selenium.</description>
 						<groupId>org.aspectj</groupId>
 						<artifactId>aspectjweaver</artifactId>
 						<version>${aspectj.version}</version>
-					</dependency>
-					<!-- TestNG provider: runs TestNG suite/default discovery -->
-					<dependency>
-						<groupId>org.apache.maven.surefire</groupId>
-						<artifactId>surefire-testng</artifactId>
-						<version>${maven-surefire-plugin.version}</version>
-					</dependency>
-					<!-- JUnit Jupiter provider: runs JUnit tests; @Disabled tests are skipped -->
-					<dependency>
-						<groupId>org.apache.maven.surefire</groupId>
-						<artifactId>surefire-junit-platform</artifactId>
-						<version>${maven-surefire-plugin.version}</version>
 					</dependency>
 				</dependencies>
 			</plugin>

@@ -36,8 +36,8 @@ public class EnhancedGridTests {
   private String currentBrowser;
 
   @BeforeMethod
-  @Parameters("browser")
-  public void setUp(@Optional("chrome") String browser) throws Exception {
+  public void setUp() throws Exception {
+    String browser = System.getProperty("browser", "chrome");
     currentBrowser = browser;
     String gridUrl = SeleniumGridConfig.getGridUrl();
 

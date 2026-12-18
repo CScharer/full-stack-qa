@@ -280,7 +280,7 @@ jobs:
           echo ""
           ./scripts/ci/run-maven-tests.sh \
             "${{ inputs.environment }}" \
-            "testng-smoke-suite.xml" \
+            "SmokeSuite" \
             "${{ inputs.test_retry_count || 1 }}"
 
       - name: Stop Backend and Frontend Services
@@ -453,11 +453,11 @@ jobs:
           echo "Suite: ${{ inputs.test_suite }}"
           echo ""
 
-          # test_suite=all is a CI-wide selector (e.g. scheduled runs), not a TestNG filename.
-          # Only this job builds suite XML from test_suite; map all -> smoke (same as push default).
-          GRID_SUITE_SLUG="${{ inputs.test_suite == 'all' && 'smoke' || inputs.test_suite }}"
-          GRID_SUITE_FILE="testng-${GRID_SUITE_SLUG}-suite.xml"
-          echo "Grid TestNG suite file: ${GRID_SUITE_FILE} (from test_suite=${{ inputs.test_suite }})"
+          # test_suite=all is a CI-wide selector (e.g. scheduled runs), not a suite name.
+          # Only this job picks its suite from test_suite; map all -> smoke (same as push default).
+          # run-maven-tests.sh resolves the short name (smoke, ci, extended) to com.cjs.qa.suites.<Name>Suite.
+          GRID_SUITE="${{ inputs.test_suite == 'all' && 'smoke' || inputs.test_suite }}"
+          echo "Grid suite: ${GRID_SUITE} (from test_suite=${{ inputs.test_suite }})"
 
           # Create Allure environment properties file
           ./scripts/ci/create-allure-env-properties.sh \
@@ -470,7 +470,7 @@ jobs:
 
           ./scripts/ci/run-maven-tests.sh \
             "${{ inputs.environment }}" \
-            "${GRID_SUITE_FILE}" \
+            "${GRID_SUITE}" \
             "${{ inputs.test_retry_count || 1 }}" \
             "${{ matrix.browser }}"
 
@@ -587,7 +587,7 @@ jobs:
 
           ./scripts/ci/run-maven-tests.sh \
             "${{ inputs.environment }}" \
-            "testng-mobile-browser-suite.xml" \
+            "MobileBrowserSuite" \
             "${{ inputs.test_retry_count || 1 }}"
 
       - name: Stop Backend and Frontend Services
@@ -703,7 +703,7 @@ jobs:
 
           ./scripts/ci/run-maven-tests.sh \
             "${{ inputs.environment }}" \
-            "testng-responsive-suite.xml" \
+            "ResponsiveSuite" \
             "${{ inputs.test_retry_count || 1 }}"
 
       - name: Stop Backend and Frontend Services
@@ -1181,7 +1181,7 @@ jobs:
 
           ./scripts/ci/run-maven-tests.sh \
             "${{ inputs.environment }}" \
-            "testng-selenide-suite.xml" \
+            "SelenideSuite" \
             "${{ inputs.test_retry_count || 1 }}"
 
       - name: Stop Backend and Frontend Services

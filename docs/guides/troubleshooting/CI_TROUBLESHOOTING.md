@@ -110,23 +110,17 @@ Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
 
 **Possible Causes:**
 
-**A) Wrong Test Provider**
+**A) Suite XML Passed to Surefire 3.6+**
 ```
-[INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+-Dsurefire.suiteXmlFiles=src/test/resources/testng-smoke-suite.xml
 ```
-But tests are written in JUnit (JUnit 6).
+Surefire 3.6+ runs everything through one JUnit Platform provider and no longer supports TestNG suite XML files (3.6.1+ fails the build when they're set).
 
 **Solution:**
-Ensure tests use the detected provider (TestNG in our case), or configure Surefire explicitly:
-```xml
-<configuration>
-    <properties>
-        <property>
-            <name>listener</name>
-            <value>io.qameta.allure.testng.AllureTestNg</value>
-        </property>
-    </properties>
-</configuration>
+Select a suite class instead: `-Dtest=SmokeSuite`, or `./scripts/ci/run-maven-tests.sh <env> SmokeSuite`. The log should show:
+```
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] TestNG is present. Adding per default org.junit.support:testng-engine:...
 ```
 
 **B) Test Filter Doesn't Match**

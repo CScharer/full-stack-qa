@@ -8,7 +8,7 @@
 
 ## Purpose
 
-FE CI jobs (Smoke, Grid, Mobile, Responsive, Selenide) must run **only** the classes listed in their TestNG suite XML. They must **not** also execute the broader tree under `src/test/java/com/cjs/qa` via Maven Surefire’s default JUnit discovery.
+FE CI jobs (Smoke, Grid, Mobile, Responsive, Selenide) must run **only** the classes their suite selects. They must **not** also execute the broader tree under `src/test/java/com/cjs/qa`.
 
 **This has happened before** (including on Dependabot PRs such as jsoup bumps). When it happens, logs show the expected suite class (for example `MobileBrowserTests`) and then many unrelated classes such as `CommandLineTests`, `FSOTests`, `SecureConfigTest`, `AtlassianTests`, `GTWAPIMethodsTests`, and similar packages. Those extras are not part of the FE job and must stay out of the run.
 
@@ -16,35 +16,32 @@ Do **not** “fix” this by skipping Cypress, Playwright, Robot, Vibium, Grid, 
 
 ---
 
-## Root cause
+## How suites work (Surefire 3.6+)
 
-`pom.xml` configures **both** Surefire providers:
+Since Surefire 3.6, one provider (`surefire-junit-platform`) runs every framework. TestNG classes run through the TestNG JUnit Platform engine, which Surefire adds automatically. TestNG suite XML files (`suiteXmlFiles`) are no longer supported, and the build fails if they are set.
 
-- `surefire-testng` — honors `-Dsurefire.suiteXmlFiles=…`
-- `surefire-junit-platform` — still discovers JUnit 5 tests by default name patterns
+Each CI suite is a JUnit Platform `@Suite` class in `src/test/java/com/cjs/qa/suites/` that lists its test classes with `@SelectClasses`:
 
-So a CI command like:
-
-```bash
-./mvnw test -Dsurefire.suiteXmlFiles=src/test/resources/testng-mobile-browser-suite.xml
+```java
+@Suite
+@SelectClasses({SmokeTests.class, SecretManagerSmokeTest.class, PageObjectGeneratorBrowserTest.class})
+public class SmokeSuite {}
 ```
 
-runs the TestNG suite **and** every non-`@Disabled` JUnit class under `src/test/java/com/cjs/qa` that matches `*Test(s).java`.
-
-Historically this was papered over with `@Disabled` on many Windows-specific classes. That is incomplete: many utility/domain JUnit tests remain enabled and still get discovered. Empty or commented-out suite XML made the problem worse (TestNG ran 0 tests; JUnit noise still “passed” the job).
+`scripts/ci/run-maven-tests.sh` runs a suite with `-Dtest=<Name>Suite`. Surefire then runs only that suite class, and the suite runs only the classes it selects. Suite class names end in `Suite`, so Surefire's default include patterns (`*Test`, `*Tests`, `*TestCase`) never pick them up in a plain `mvn test`.
 
 ---
 
 ## Required behavior
 
 <!-- prettier-ignore-start -->
-| Job | Suite XML | Must run | Must not run |
+| Job | Suite | Must run | Must not run |
 | -- | -- | -- | -- |
-| Smoke Tests | `testng-smoke-suite.xml` | Classes listed in that suite | Other `com.cjs.qa.*` via JUnit discovery |
-| Grid Tests | `testng-<test_suite>-suite.xml` (often smoke) | Suite classes only | Same |
-| Mobile Browser | `testng-mobile-browser-suite.xml` | `MobileBrowserTests` | Same |
-| Responsive Design | `testng-responsive-suite.xml` | `ResponsiveDesignTests` | Same |
-| Selenide | `testng-selenide-suite.xml` | Suite classes only | Same |
+| Smoke Tests | `SmokeSuite` | `SmokeTests`, `SecretManagerSmokeTest`, `PageObjectGeneratorBrowserTest` | Other `com.cjs.qa.*` classes |
+| Grid Tests | From `test_suite`: `SmokeSuite`, `CiSuite`, or `ExtendedSuite` | Suite classes only | Same |
+| Mobile Browser | `MobileBrowserSuite` | `MobileBrowserTests` | Same |
+| Responsive Design | `ResponsiveSuite` | `ResponsiveDesignTests` | Same |
+| Selenide | `SelenideSuite` | `HomePageTests` | Same |
 | Cypress / Playwright / Robot / Vibium | (non-Maven) | Their own runners | N/A — always run on normal PRs |
 <!-- prettier-ignore-end -->
 
@@ -54,14 +51,22 @@ Pipeline FE/BE/FS job selection is unchanged for Dependabot and other PRs: still
 
 ## Implementation
 
-`scripts/ci/run-maven-tests.sh` always:
+`scripts/ci/run-maven-tests.sh`:
 
-1. Sets `-Dsurefire.suiteXmlFiles=<resolved suite path>` (and legacy `-DsuiteXmlFile` for compatibility).
-2. Sets `-Dsurefire.excludes=**/*` so the **JUnit** provider discovers nothing.
+1. Resolves the suite argument to a class in `com.cjs.qa.suites`. It accepts `SmokeSuite`, `smoke`, `mobile-browser`, or an old name such as `testng-smoke-suite.xml`.
+2. Fails if that suite class doesn't exist.
+3. Runs `./mvnw test -Dtest=<Name>Suite`.
 
-Surefire **ignores** includes/excludes for TestNG when `suiteXmlFiles` is set, so the suite still runs exactly the classes in the XML.
+Settings that used to live in the suite XML files now live elsewhere:
 
-Suite XML files under `src/test/resources/` list the intended TestNG classes for that job. Some suites intentionally have classes commented out (for example smoke/grid/selenide on CI/Mac); an empty suite must still **not** fall back to JUnit discovery of `com.cjs.qa` — that is what `-Dsurefire.excludes=**/*` prevents. Do not “fix” empty suites by removing the excludes.
+<!-- prettier-ignore-start -->
+| Setting | Where it lives now |
+| -- | -- |
+| Allure reporting | `allure-jupiter` reports every JUnit Platform engine, TestNG included. Don't add `allure-testng` back: TestNG tests would be recorded several times. |
+| Retry on failure | `GlobalRetryListener`, registered in `src/test/resources/META-INF/services/org.testng.ITestNGListener` |
+| Parallelism | `pom.xml` Surefire `<parallel>classes</parallel>`. Most TestNG classes keep their WebDriver in an instance field, so methods within one class must not run in parallel. |
+| Browser for Grid tests | `-Dbrowser=<chrome\ | firefox\ | edge>` (the CI Grid matrix passes it) |
+<!-- prettier-ignore-end -->
 
 ---
 
@@ -70,13 +75,13 @@ Suite XML files under `src/test/resources/` list the intended TestNG classes for
 A healthy suite job looks like:
 
 ```text
-Using configured provider org.apache.maven.surefire.testng.TestNGProvider
-Using configured provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
-Running TestSuite
-Tests run: N, ...   # N matches suite methods only
+Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+TestNG is present. Adding per default org.junit.support:testng-engine:...
+Tests run: N, ... -- in com.cjs.qa.junit.tests.SmokeTests
+Tests run: 0, ... -- in com.cjs.qa.suites.SmokeSuite
 ```
 
-and does **not** later show:
+and does **not** show:
 
 ```text
 Running com.cjs.qa.utilities.CommandLineTests
@@ -84,22 +89,22 @@ Running com.cjs.qa.utilities.FSOTests
 Running com.cjs.qa.junit.tests.AtlassianTests
 ```
 
-If those lines appear again after a suite job, suite scoping has regressed — fix `run-maven-tests.sh` / Surefire config; do not disable FE frameworks.
+If those lines appear after a suite job, suite scoping has regressed. Fix `run-maven-tests.sh` or the suite class; do not disable FE frameworks.
 
 ---
 
 ## Local check
 
 ```bash
-./scripts/ci/run-maven-tests.sh dev testng-mobile-browser-suite.xml 1
+./scripts/ci/run-maven-tests.sh dev MobileBrowserSuite 1
 ```
 
-Confirm Surefire reports only `MobileBrowserTests` (plus any intentional suite peers), not utilities/domain JUnit classes.
+Confirm Surefire reports only `MobileBrowserTests` plus the suite class itself (0 tests), not utilities/domain JUnit classes.
 
 ---
 
 ## Related history
 
 - JUnit 6 migration increased automatic discovery of `@Test` methods under `com.cjs.qa` (see `docs/work/framework/20260124_JUNIT_4_TO_6_MIGRATION_GUIDE.md`).
-- `@Disabled` on some Windows-specific classes is necessary but **not sufficient** while both Surefire providers remain enabled.
-- Dependabot Maven PRs previously looked “broken” because Mobile/Responsive failed while logs also showed unrelated `com.cjs.qa` discovery; the correct remediation is suite isolation, not skipping the FE matrix.
+- That migration also commented out the smoke, grid, CI and Selenide suite classes, plus `DataDrivenTests` and `NegativeTests` in the extended suite, labelled "Windows-specific". None depend on Windows. They failed because Surefire ran methods in parallel against one shared WebDriver. Since December 2026 they run again, with class-level parallelism.
+- Until Surefire 3.6, both the TestNG and JUnit Platform providers ran, and suite jobs relied on `-Dsurefire.excludes=**/*` to block JUnit discovery. Selecting a single suite class with `-Dtest` replaces that.
