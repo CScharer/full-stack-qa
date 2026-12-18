@@ -96,7 +96,7 @@ The CI/CD pipeline uses three reusable workflows for environment-specific testin
 - **Framework**: TestNG (Java/Maven)
 - **Infrastructure**: Selenium Grid (Docker services)
 - **Execution**: Parallel matrix execution (3 jobs per environment)
-- **Safari**: Runs in `.github/workflows/safari-grid.yml` on a macOS runner, outside the environment pipeline
+- **Safari**: `grid-tests-safari` runs on a macOS runner after the other FE tests in the same environment stage
 
 ---
 

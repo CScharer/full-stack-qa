@@ -373,12 +373,12 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 <!-- prettier-ignore-start -->
 | Component | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Java (setup-java) | 25 | 25 (LTS) | [✅] | 2026-12-18 | `ci.yml`, `env-fe.yml`, `env-be.yml`, `env-fs.yml`, `safari-grid.yml`, `verify-formatting.yml` |
+| Java (setup-java) | 25 | 25 (LTS) | [✅] | 2026-12-18 | `ci.yml`, `env-fe.yml`, `env-be.yml`, `env-fs.yml`, `verify-formatting.yml` |
 | Node.js (setup-node) | 26 | 26 (LTS) | [✅] | 2026-12-18 | `ci.yml`, `env-fe.yml`, `env-fs.yml` |
 | Python (setup-python) | 3.14 | 3.14 | [✅] | 2026-12-18 | `env-be.yml`, `env-fe.yml`, `env-fs.yml`, `dependency-submission.yml` |
 | actions/checkout | v7 | v7 | [✅] | 2026-12-18 | All workflows |
 | actions/setup-java | v6 | v6 | [✅] | 2026-12-18 | |
-| actions/cache | v6 | v6 | [✅] | 2026-12-18 | Maven repository cache (`ci.yml`, `env-fe.yml`, `env-be.yml`, `safari-grid.yml`, `verify-formatting.yml`) |
+| actions/cache | v6 | v6 | [✅] | 2026-12-18 | Maven repository cache (`ci.yml`, `env-fe.yml`, `env-be.yml`, `verify-formatting.yml`) |
 | actions/setup-node | v7 | v7 | [✅] | 2026-12-18 | |
 | actions/setup-python | v7 | v7 | [✅] | 2026-12-18 | |
 | actions/upload-artifact | v7 | v7 | [✅] | 2026-12-18 | |

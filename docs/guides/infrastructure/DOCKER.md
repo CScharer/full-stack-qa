@@ -181,7 +181,7 @@ sudo safaridriver --enable
 docker-compose up -d selenium-hub
 ./scripts/services/start-safari-node.sh            # hub reaches it at host.docker.internal:5555
 
-# Option 2: Safari-only Grid on port 4444, no Docker (what safari-grid.yml uses)
+# Option 2: Safari-only Grid on port 4444, no Docker (what CI Safari jobs use)
 ./scripts/services/start-safari-node.sh standalone
 
 # In another terminal: run a suite in Safari, one test class at a time
