@@ -688,11 +688,13 @@ setUp(
     rampUsers(100).during(60.seconds),
     constantUsersPerSec(10).during(5.minutes)
   )
-).assertions(
-  global.responseTime.max.lt(5000),
-  global.successfulRequests.percent.gt(95)
+).slos(
+  slo.requests.responseTime.max.lt(5000),
+  slo.requests.successRatio.gt(95)
 )
 ```
+
+Gatling **3.17+** deprecates `assertions(...)` in favor of `slos(...)`; the simulations in `src/test/scala/` use `slos`.
 
 ### JMeter Configuration
 

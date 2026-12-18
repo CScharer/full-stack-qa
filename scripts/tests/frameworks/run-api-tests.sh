@@ -17,7 +17,7 @@
 #
 # Dependencies:
 #   - Maven wrapper (./mvnw)
-#   - Java 21+
+#   - Java 25+
 #   - REST Assured library (via Maven)
 #   - Robot Framework (for Python-based API tests, optional)
 #

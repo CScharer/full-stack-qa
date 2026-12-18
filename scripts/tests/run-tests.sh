@@ -18,7 +18,7 @@
 #
 # Dependencies:
 #   - Maven wrapper (./mvnw)
-#   - Java 21+
+#   - Java 25+
 #   - TestNG test suite configured in pom.xml
 #
 # Output:

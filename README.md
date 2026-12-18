@@ -5,38 +5,38 @@
 [![Tests](https://img.shields.io/badge/Tests-200%20total%20(UI:%20194%20%7C%20API:%206)-brightgreen)](https://github.com/CScharer/full-stack-qa/actions)
 [![Allure Report](https://img.shields.io/badge/📊_Allure-Report-orange.svg)](https://cscharer.github.io/full-stack-qa/)
 
-[![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://www.oracle.com/java/)
+[![Java](https://img.shields.io/badge/Java-25-orange.svg)](https://www.oracle.com/java/)
 [![JavaScript](https://img.shields.io/badge/logo-JavaScript-orange?logo=JavaScript)](https://www.JavaScriptlang.org/)
-[![Node.js](https://img.shields.io/badge/Node.js-20-green.svg)](https://nodejs.org/)
-[![Python](https://img.shields.io/badge/Python-3.13-orange.svg)](https://www.python.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-orange.svg)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-26-green.svg)](https://nodejs.org/)
+[![Python](https://img.shields.io/badge/Python-3.14-orange.svg)](https://www.python.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.1.2-orange.svg)](https://www.typescriptlang.org/)
 
-[![Cucumber](https://img.shields.io/badge/Cucumber-7.34.9-brightgreen.svg)](https://cucumber.io/)
-[![REST Assured](https://img.shields.io/badge/REST%20Assured-6.3.0-blue.svg)](https://rest-assured.io/)
+[![Cucumber](https://img.shields.io/badge/Cucumber-8.1.0-brightgreen.svg)](https://cucumber.io/)
+[![REST Assured](https://img.shields.io/badge/REST%20Assured-7.0.1-blue.svg)](https://rest-assured.io/)
 
 [![Testing Frameworks](https://img.shields.io/badge/Testing%20Frameworks-JUnit%20%7C%20TestNG%20%7C%20Vitest-yellow.svg)](docs/guides/testing/TEST_EXECUTION_GUIDE.md)
 
 [![JUnit](https://img.shields.io/badge/JUnit-6.1.3-blue.svg?style=flat)](https://junit.org/junit5/)
 [![TestNG](https://img.shields.io/badge/TestNG-7.12.0-blue.svg)](https://testng.org/)
-[![Vitest](https://img.shields.io/badge/Vitest-4.1.12-blue.svg)](https://vitest.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-5.1.2-blue.svg)](https://vitest.dev/)
 
 [![Performance](https://img.shields.io/badge/Performance-Artillery%20%7C%20Gatling.io%20%7C%20JMeter%20%7C%20Locust.io-yellow.svg)](docs/guides/testing/PERFORMANCE_TESTING.md)
 
 [![Artillery](https://img.shields.io/badge/Artillery-2.0.34-blue.svg)](https://www.artillery.io/)
-[![Gatling.io](https://img.shields.io/badge/Gatling.io-3.16.1-blue.svg)](https://rest-gatling.io/)
+[![Gatling.io](https://img.shields.io/badge/Gatling.io-3.17.0-blue.svg)](https://rest-gatling.io/)
 [![JMeter](https://img.shields.io/badge/JMeter-5.6.3-blue.svg)](https://jmeter.apache.org/)
 [![Locust.io](https://img.shields.io/badge/Locust.io-2.48.0-blue.svg)](https://rest-locust.io/)
 
 [![UI Frameworks](https://img.shields.io/badge/UI%20Frameworks-Cypress%20%7C%20Playwright%20%7C%20Robot%20%7C%20Selenide%20%7C%20Selenium-yellow.svg)](docs/guides/testing/UI_TESTING_FRAMEWORKS.md)
 
-[![Cypress](https://img.shields.io/badge/Cypress-15.21.2-blue.svg)](https://www.cypress.io)
-[![Playwright](https://img.shields.io/badge/Playwright-1.66.0-blue.svg)](https://playwright.dev/)
+[![Cypress](https://img.shields.io/badge/Cypress-16.6.0-blue.svg)](https://www.cypress.io)
+[![Playwright](https://img.shields.io/badge/Playwright-1.66.1-blue.svg)](https://playwright.dev/)
 [![Robot Framework](https://img.shields.io/badge/Robot%20Framework-2.1.0-blue.svg)](https://robotframework.org/)
 [![Selenide](https://img.shields.io/badge/Selenide-7.19.3-blue.svg)](https://selenide.org/)
-[![Selenium](https://img.shields.io/badge/Selenium-4.54.0-blue.svg)](https://www.selenium.dev/)
-[![Vibium](https://img.shields.io/badge/Vibium-26.11.16-blue.svg)](https://vibium.com/) 🎄🎁
+[![Selenium](https://img.shields.io/badge/Selenium-4.55.0-blue.svg)](https://www.selenium.dev/)
+[![Vibium](https://img.shields.io/badge/Vibium-26.11.16-blue.svg)](https://vibium.com/)
 
-[![Maven](https://img.shields.io/badge/Maven-3.9.16-blue.svg)](https://maven.apache.org/)
+[![Maven](https://img.shields.io/badge/Maven-3.10.3-blue.svg)](https://maven.apache.org/)
 [![Docker](https://img.shields.io/badge/Docker-ready-blue.svg)](https://www.docker.com/)
 
 [![Code Quality](https://img.shields.io/badge/Code%20Quality-Checkstyle%20%7C%20SpotBugs%20%7C%20PMD-success.svg)](https://github.com/CScharer/full-stack-qa/actions)
@@ -45,7 +45,7 @@
 
 [![Reporting](https://img.shields.io/badge/Reporting-Allure_Reports-yellow.svg)](docs/guides/testing/ALLURE_REPORTING.md)
 
-[![Allure_Reports](https://img.shields.io/badge/Allure-CLI:3.33.0_Java:2.35.6-blue.svg)](https://allurereport.org/)
+[![Allure_Reports](https://img.shields.io/badge/Allure-CLI:3.34.1_Java:3.2.0-blue.svg)](https://allurereport.org/)
 
 [![Coming Soon!!!](https://img.shields.io/badge/Coming%20Soon!!!-What's_Next!!!-cyan.svg)](docs/guides/testing/UI_TESTING_FRAMEWORKS.md)
 <!-- [![Vibium](https://img.shields.io/badge/Vibium-0.1.2-cyan.svg)](https://vibium.com/) -->
@@ -103,7 +103,7 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 
 ### Core Capabilities
 - 🎯 **200 Test Scenarios** - UI (194) + API (6)
-- 🌐 **REST API Testing** - REST Assured 6.3.0 for API automation
+- 🌐 **REST API Testing** - REST Assured 7.0.1 for API automation
 - 📊 **Extended Coverage** - Data-driven, negative tests, advanced features
 - 🔐 **Secure Credential Management** - Google Cloud Secret Manager integration (0 hardcoded passwords!)
 - ⚡ **Smoke Test Suite** - Fast critical path verification in < 2 minutes
@@ -117,24 +117,27 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 - 🧪 **Professional Testing** - Log4j 2, Allure, TestNG, REST Assured, Vitest
 
 ### Modern Technology Stack
-- **Java 21** - Latest LTS version
-- **Python 3.13** - Latest stable version (for Robot Framework & Locust)
-- **Node.js 20** - JavaScript runtime (for Cypress & Playwright)
-- **TypeScript 6.0.3** - Type-safe JavaScript (for Cypress, Playwright, Vibium, and frontend)
-- **Selenium 4.54.0** - Modern WebDriver API with Grid support
-- **Playwright 1.66.0** - Fast and reliable end-to-end testing
-- **Cypress 15.21.2** - JavaScript end-to-end testing framework
+- **Java 25** - Latest LTS version
+- **Python 3.14** - Latest stable version (for Robot Framework & Locust)
+- **Node.js 26** - Latest LTS JavaScript runtime (for Cypress & Playwright)
+- **TypeScript 7.1.2** - Type-safe JavaScript (for Cypress, Playwright, Vibium, and frontend; the frontend also keeps the TS 6 API for ESLint)
+- **Selenium 4.55.0** - Modern WebDriver API with Grid support
+- **Playwright 1.66.1** - Fast and reliable end-to-end testing
+- **Cypress 16.6.0** - JavaScript end-to-end testing framework
 - **Robot Framework 2.1.0** - Keyword-driven test automation
-- **REST Assured 6.3.0** - REST API testing & validation
-- **Cucumber 7.34.9** - BDD framework with Gherkin
+- **REST Assured 7.0.1** - REST API testing & validation
+- **Cucumber 8.1.0** - BDD framework with Gherkin
 - **TestNG** - Advanced test framework with data providers
 - **Log4j 2.26.1** - Professional structured logging
-- **Maven 3.9.16** - Build management (wrapper included!)
+- **Maven 3.10.3** - Build management (wrapper included!)
 - **Docker & Docker Compose** - Complete containerization
-- **Allure3 CLI 3.33.0 (configurable), Allure2 CLI 2.46.2, Allure2 Java 2.35.6** - Beautiful test reporting with screenshots (configurable via `config/environments.json`)
+- **Allure3 CLI 3.34.1 (configurable), Allure2 CLI 2.46.2, Allure Java 3.2.0** - Beautiful test reporting with screenshots (configurable via `config/environments.json`)
 - **GitHub Actions** - Automated CI/CD pipeline
 - **Google Cloud Secret Manager** - Enterprise-grade security
 - **WebDriverManager 6.4.1** - Automatic driver management
+
+### Recent Improvements (December 18, 2026)
+- ✅ **Latest-everything refresh** — Runtimes moved to **Java 25**, **Node 26 LTS**, **Python 3.14**, and Maven **3.10.3**. Former deferred majors adopted: Cypress **16.6.0** (`Cypress.expose()` / `cy.task()`), Vitest **5.1.2**, jest-dom **8.0.0**, jsdom **31.3.0** + `undici` **^8.14.1**, Hibernate **7.4.18**, Cucumber **8.1.0**, REST Assured **7.0.1**, Checkstyle **14.5.0**, Appium **11.1.0**, HtmlUnit **5.10.0**, POI **6.0.1**, Spotless **3.12.0**, DBUnit **3.5.4**, Allure Java **3.2.0**. Also Selenium/Grid **4.55.0**, Gatling **3.17.0** (assertions → SLOs), Next **16.5.3**, Playwright **1.66.1**, Allure3 CLI **3.34.1**, UCanAccess **5.4.0**, `ws` **7.5.15** / **8.23.3**, and GitHub Actions majors. TypeScript **7.1.2** in all four Node projects; the frontend also keeps the TS 6 API for ESLint (Next.js side-by-side setup). Still held: Surefire **3.6+**, because it removed TestNG suite XML support. See `docs/process/VERSION_TRACKING.md`.
 
 ### Recent Improvements (December 11, 2026)
 - ✅ **Dependabot #365 (`css-what`)** — Playwright override **`^8.1.0`** (lock **8.1.0**) for GHSA-4x64-245j-54h4 / CVE-2026-141401. Artillery still pulls `css-what` through Cheerio. See `docs/process/VERSION_TRACKING.md`.
@@ -243,13 +246,13 @@ cp xml/UserSettings.xml.template xml/UserSettings.xml
 ## 📦 Prerequisites
 
 ### Required
-- **Java 21+** - [Download JDK](https://adoptium.net/)
+- **Java 25+** - [Download JDK](https://adoptium.net/)
 - **Google Cloud SDK** - [Install gcloud](https://cloud.google.com/sdk/docs/install)
 - **Git** - For version control
 
 ### Optional (for specific frameworks)
-- **Node.js 20+** - [Download Node.js](https://nodejs.org/) (for Cypress & Playwright)
-- **Python 3.13+** - [Download Python](https://www.python.org/) (for Robot Framework & Locust)
+- **Node.js 22.18+ (26 LTS recommended)** - [Download Node.js](https://nodejs.org/) (for Cypress & Playwright; Cypress 16 / Vitest 5 do not support odd-numbered Node releases)
+- **Python 3.13+ (3.14 recommended)** - [Download Python](https://www.python.org/) (for Robot Framework & Locust)
 - **Docker & Docker Compose** - For containerized execution
 - **IDE** - IntelliJ IDEA, Eclipse, or VS Code
 - **Pre-commit** - Already configured (install with `pip install pre-commit`)
@@ -1230,22 +1233,22 @@ cp xml/UserSettings.xml.template xml/UserSettings.xml
 <!-- prettier-ignore-start -->
 | Category | Library | Version |
 | -- | -- | -- |
-| **WebDriver** | Selenium | 4.54.0 |
-| **BDD** | Cucumber | 7.34.9 |
+| **WebDriver** | Selenium | 4.55.0 |
+| **BDD** | Cucumber | 8.1.0 |
 | **Testing** | JUnit | 6.1.3 |
 | **Testing** | TestNG | 7.12.0 |
-| **Testing** | Vitest | 4.1.12 |
+| **Testing** | Vitest | 5.1.2 |
 | **Database** | JDBC (Multi-DB) | Various |
 | **HTTP** | Apache HttpClient | 4.5.14 |
-| **HTTP** | Apache HttpClient 5 / HttpCore 5 | 5.6.5 / 5.5 |
+| **HTTP** | Apache HttpClient 5 / HttpCore 5 | 5.7 / 5.5.1 |
 | **JSON** | Gson | 2.15.0 |
-| **JSON (Jackson 3)** | tools.jackson.core jackson-databind | 3.3.0 |
-| **Excel** | Apache POI | 5.5.1 |
+| **JSON (Jackson 3)** | tools.jackson.core jackson-databind | 3.3.1 |
+| **Excel** | Apache POI | 6.0.1 |
 | **PDF** | PDFBox | 3.0.8 |
-| **Security** | Google Cloud Secret Manager | 2.103.0 |
+| **Security** | Google Cloud Secret Manager | 2.106.0 |
 | **Driver Management** | WebDriverManager | 6.4.1 |
-| **UI Testing** | Playwright (TS) | 1.66.0 |
-| **UI Testing** | Cypress (TS) | 15.21.2 |
+| **UI Testing** | Playwright (TS) | 1.66.1 |
+| **UI Testing** | Cypress (TS) | 16.6.0 |
 | **UI Testing** | Robot Framework | 2.1.0 |
 | **Database** | H2, SQLite, MSSQL | Various |
 | **Docker** | Docker Compose | 3.8 |
@@ -1281,7 +1284,7 @@ cp xml/UserSettings.xml.template xml/UserSettings.xml
 - ARM64 (Apple Silicon) compatibility
 
 **✅ Allure Reporting with Screenshots**
-- Allure Framework integration (Allure3 CLI: 3.33.0, Allure2 CLI: 2.46.2, Allure2 Java: 2.35.6)
+- Allure Framework integration (Allure3 CLI: 3.34.1, Allure2 CLI: 2.46.2, Allure Java: 3.2.0)
 - Automatic screenshot capture on test failures only
 - Beautiful HTML dashboards with graphs
 - Epic/Feature/Story organization

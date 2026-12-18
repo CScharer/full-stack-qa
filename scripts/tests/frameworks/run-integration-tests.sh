@@ -25,7 +25,7 @@
 #   Tests verify end-to-end functionality across all layers of the application.
 #
 # Dependencies:
-#   - Node.js 20+
+#   - Node.js 22+
 #   - npm (installed in playwright/ directory)
 #   - Playwright dependencies (installed via npm)
 #   - Backend service running (required)

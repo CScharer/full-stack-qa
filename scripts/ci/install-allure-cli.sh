@@ -9,12 +9,12 @@ set -e
 if [ -f "config/environments.json" ]; then
     ALLURE_VERSION="${ALLURE_REPORT_VERSION:-$(jq -r '.allure.reportVersion // 3' config/environments.json)}"
     ALLURE2_CLI_VERSION="${ALLURE2_CLI_VERSION:-$(jq -r '.allure.cliVersion."2" // "2.46.2"' config/environments.json)}"
-    ALLURE3_CLI_VERSION="${ALLURE3_CLI_VERSION:-$(jq -r '.allure.cliVersion."3" // "3.33.0"' config/environments.json)}"
+    ALLURE3_CLI_VERSION="${ALLURE3_CLI_VERSION:-$(jq -r '.allure.cliVersion."3" // "3.34.1"' config/environments.json)}"
 else
     # Fallback if config file doesn't exist
     ALLURE_VERSION="${ALLURE_REPORT_VERSION:-3}"
     ALLURE2_CLI_VERSION="${ALLURE2_CLI_VERSION:-2.46.2}"
-    ALLURE3_CLI_VERSION="${ALLURE3_CLI_VERSION:-3.33.0}"
+    ALLURE3_CLI_VERSION="${ALLURE3_CLI_VERSION:-3.34.1}"
 fi
 
 # Allow override via command line argument
@@ -102,7 +102,7 @@ elif [ "$ALLURE_VERSION" = "3" ]; then
     # Check if npm is available
     if ! command -v npm &> /dev/null; then
         echo "❌ npm is not installed. Installing Node.js and npm..."
-        curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+        curl -fsSL https://deb.nodesource.com/setup_26.x | sudo -E bash -
         sudo apt-get install -y nodejs
     fi
     

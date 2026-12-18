@@ -3103,7 +3103,7 @@ All tests pass locally, but CI shows failures
    ```
 
 2. **Check environment differences:**
-   - Java version (CI uses Java 21)
+   - Java version (CI uses Java 25)
    - Maven version
    - System properties
    - Environment variables

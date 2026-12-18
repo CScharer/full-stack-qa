@@ -4,7 +4,7 @@ This directory contains Playwright end-to-end tests written in TypeScript for th
 
 ## Prerequisites
 
-- Node.js >= 20.0.0
+- Node.js >= 22.18.0 (Artillery requirement)
 - npm >= 9.0.0
 - Playwright (`@playwright/test`) **1.66.0**
 

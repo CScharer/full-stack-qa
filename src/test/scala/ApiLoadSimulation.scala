@@ -122,9 +122,9 @@ class ApiLoadSimulation extends Simulation {
       constantUsersPerSec(5).during(60.seconds)
     )
   ).protocols(httpProtocol)
-    .assertions(
-      global.responseTime.max.lt(5000), // Max response time < 5s
-      global.responseTime.mean.lt(1000), // Mean response time < 1s
-      global.successfulRequests.percent.gt(95) // Success rate > 95%
+    .slos(
+      slo.requests.responseTime.max.lt(5000), // Max response time < 5s
+      slo.requests.responseTime.mean.lt(1000), // Mean response time < 1s
+      slo.requests.successRatio.gt(95) // Success rate > 95%
     )
 }

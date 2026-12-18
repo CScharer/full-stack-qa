@@ -5,7 +5,7 @@
  * Extends the base ApiRequestUtility class to provide Cypress-specific
  * implementation using cy.request().
  * 
- * Automatically detects environment and backend URL from Cypress.env().
+ * Automatically detects environment and backend URL from Cypress.expose().
  * 
  * Usage:
  *   import { CypressApiRequestUtility } from '../support/api-utils';
@@ -29,22 +29,22 @@ export class CypressApiRequestUtility extends ApiRequestUtility {
   /**
    * Constructor for Cypress API Request Utility
    * 
-   * Automatically detects environment and backend URL from Cypress.env().
+   * Automatically detects environment and backend URL from Cypress.expose().
    * Options can be provided to override automatic detection.
    * 
    * @param options - Optional configuration (environment, backendUrl)
-   *                  If not provided, automatically uses Cypress.env('ENVIRONMENT') and Cypress.env('BACKEND_URL')
+   *                  If not provided, automatically uses Cypress.expose('ENVIRONMENT') and Cypress.expose('BACKEND_URL')
    */
   constructor(options?: ApiRequestOptions) {
-    // If options not provided, automatically detect from Cypress.env()
+    // If options not provided, automatically detect from Cypress.expose()
     if (!options) {
-      const environment = (Cypress.env('ENVIRONMENT') || 'dev') as string;
-      const backendUrl = Cypress.env('BACKEND_URL') as string | undefined;
+      const environment = (Cypress.expose('ENVIRONMENT') || 'dev') as string;
+      const backendUrl = Cypress.expose('BACKEND_URL') as string | undefined;
       super({ environment, backendUrl });
     } else {
-      // If options provided but environment/backendUrl not set, try to detect from Cypress.env()
-      const environment = options.environment || (Cypress.env('ENVIRONMENT') || 'dev') as string;
-      const backendUrl = options.backendUrl || (Cypress.env('BACKEND_URL') as string | undefined);
+      // If options provided but environment/backendUrl not set, try to detect from Cypress.expose()
+      const environment = options.environment || (Cypress.expose('ENVIRONMENT') || 'dev') as string;
+      const backendUrl = options.backendUrl || (Cypress.expose('BACKEND_URL') as string | undefined);
       super({ environment, backendUrl });
     }
   }

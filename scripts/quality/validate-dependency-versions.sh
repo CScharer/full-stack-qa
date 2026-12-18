@@ -283,7 +283,7 @@ for project in "${NODE_PROJECTS[@]}"; do
     print_info "Checking $project/package.json..."
     
     # Check for common dependencies that should be aligned
-    COMMON_DEPS=("typescript" "@types/node")
+    COMMON_DEPS=("typescript" "@typescript/native" "@types/node")
     
     for dep in "${COMMON_DEPS[@]}"; do
         # Extract version from package.json (handles both "dep": "version" and "dep": "^version")

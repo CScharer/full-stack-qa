@@ -57,7 +57,7 @@ on:
       selenium_version:
         description: 'Selenium Grid Docker image version (hub and nodes)'
         type: string
-        default: '4.54.0'
+        default: '4.55.0'
       # Test execution controls - Set to true to enable, false to disable
       enable_smoke_tests:
         description: 'Enable Smoke Tests'
@@ -141,15 +141,15 @@ on:
       java_version:
         description: 'Java version for JDK setup'
         type: string
-        default: '21'
+        default: '25'
       python_version:
         description: 'Python version for setup-python'
         type: string
-        default: '3.11'
+        default: '3.14'
       node_version:
         description: 'Node.js version for setup-node'
         type: string
-        default: '20'
+        default: '26'
       # Test Configuration
       test_retry_count:
         description: 'Number of retries for failed tests'
@@ -177,7 +177,7 @@ on:
         default: '2gb'
 
 env:
-  JAVA_VERSION: ${{ inputs.java_version || '21' }}
+  JAVA_VERSION: ${{ inputs.java_version || '25' }}
   MAVEN_OPTS: -Xmx${{ inputs.maven_memory || '4096m' }} -XX:+UseG1GC -XX:MaxGCPauseMillis=200 -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn
   # Default Selenium Grid hub URL for CI runs
   SELENIUM_REMOTE_URL: http://localhost:${{ inputs.se_hub_port }}/wd/hub
@@ -218,17 +218,17 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: ${{ inputs.python_version || '3.11' }}
+          python-version: ${{ inputs.python_version || '3.14' }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ inputs.node_version || '20' }}
+          node-version: ${{ inputs.node_version || '26' }}
 
       - name: Start Backend and Frontend Services
         if: inputs.base_url == 'http://localhost:3003' || inputs.base_url == 'http://localhost:3004' || inputs.base_url == 'http://localhost:3005' || startsWith(inputs.base_url, 'http://localhost')
@@ -247,14 +247,14 @@ jobs:
             "${{ inputs.service_wait_timeout_seconds || 5 }}"
 
       - name: Set up JDK
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
-          java-version: ${{ inputs.java_version || '21' }}
+          java-version: ${{ inputs.java_version || '25' }}
           distribution: 'temurin'
           cache: 'maven'
 
       - name: Download compiled classes from build-and-compile job
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: compiled-classes
@@ -290,7 +290,7 @@ jobs:
 
       - name: Upload Smoke Test Results
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: smoke-results-${{ inputs.environment }}
           path: |
@@ -347,14 +347,14 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Pre-pull Selenium Docker images with retry
         continue-on-error: true
         timeout-minutes: 2
         run: |
           echo "🐳 Pre-pulling Selenium Docker images with retry logic..."
-          SELENIUM_VERSION="${{ inputs.selenium_version || '4.54.0' }}"
+          SELENIUM_VERSION="${{ inputs.selenium_version || '4.55.0' }}"
           
           # Function to pull with retry
           pull_with_retry() {
@@ -392,14 +392,14 @@ jobs:
           echo "✅ Pre-pull step completed (images may be cached for service containers)"
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: ${{ inputs.python_version || '3.11' }}
+          python-version: ${{ inputs.python_version || '3.14' }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ inputs.node_version || '20' }}
+          node-version: ${{ inputs.node_version || '26' }}
 
       - name: Start Backend and Frontend Services
         if: inputs.base_url == 'http://localhost:3003' || inputs.base_url == 'http://localhost:3004' || inputs.base_url == 'http://localhost:3005' || startsWith(inputs.base_url, 'http://localhost')
@@ -418,15 +418,15 @@ jobs:
             "${{ inputs.service_wait_timeout_seconds || 5 }}"
 
       - name: Set up JDK
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
-          java-version: ${{ inputs.java_version || '21' }}
+          java-version: ${{ inputs.java_version || '25' }}
           distribution: 'temurin'
           cache: 'maven'
 
       - name: Wait for Selenium Grid
         env:
-          SELENIUM_VERSION: ${{ inputs.selenium_version || '4.54.0' }}
+          SELENIUM_VERSION: ${{ inputs.selenium_version || '4.55.0' }}
         run: |
           echo "⏳ Waiting for Grid..."
           ./scripts/ci/wait-for-grid.sh "http://localhost:${{ inputs.se_hub_port }}/wd/hub/status" ${{ inputs.grid_wait_timeout_seconds || 5 }}
@@ -435,7 +435,7 @@ jobs:
         timeout-minutes: ${{ inputs.grid_tests_timeout_minutes || 5 }}
         env:
           SELENIUM_REMOTE_URL: http://localhost:${{ inputs.se_hub_port }}/wd/hub
-          SELENIUM_VERSION: ${{ inputs.selenium_version || '4.54.0' }}
+          SELENIUM_VERSION: ${{ inputs.selenium_version || '4.55.0' }}
           SELENIUM_GRID_MAX_RETRIES: '5'
           SELENIUM_GRID_RETRY_BASE_DELAY_MS: '1000'
           SELENIUM_GRID_RETRY_MAX_DELAY_MS: '10000'
@@ -481,7 +481,7 @@ jobs:
 
       - name: Upload Grid Test Results
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: grid-results-${{ matrix.browser }}-${{ inputs.environment }}
           path: |
@@ -513,17 +513,17 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: ${{ inputs.python_version || '3.11' }}
+          python-version: ${{ inputs.python_version || '3.14' }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ inputs.node_version || '20' }}
+          node-version: ${{ inputs.node_version || '26' }}
 
       - name: Start Backend and Frontend Services
         if: inputs.base_url == 'http://localhost:3003' || inputs.base_url == 'http://localhost:3004' || inputs.base_url == 'http://localhost:3005' || startsWith(inputs.base_url, 'http://localhost')
@@ -542,14 +542,14 @@ jobs:
             "${{ inputs.service_wait_timeout_seconds || 5 }}"
 
       - name: Set up JDK
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
-          java-version: ${{ inputs.java_version || '21' }}
+          java-version: ${{ inputs.java_version || '25' }}
           distribution: 'temurin'
           cache: 'maven'
 
       - name: Download compiled classes from build-and-compile job
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: compiled-classes
@@ -597,7 +597,7 @@ jobs:
 
       - name: Upload Mobile Test Results
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: mobile-results-${{ inputs.environment }}
           path: |
@@ -629,17 +629,17 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: ${{ inputs.python_version || '3.11' }}
+          python-version: ${{ inputs.python_version || '3.14' }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ inputs.node_version || '20' }}
+          node-version: ${{ inputs.node_version || '26' }}
 
       - name: Start Backend and Frontend Services
         if: inputs.base_url == 'http://localhost:3003' || inputs.base_url == 'http://localhost:3004' || inputs.base_url == 'http://localhost:3005' || startsWith(inputs.base_url, 'http://localhost')
@@ -658,14 +658,14 @@ jobs:
             "${{ inputs.service_wait_timeout_seconds || 5 }}"
 
       - name: Set up JDK
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
-          java-version: ${{ inputs.java_version || '21' }}
+          java-version: ${{ inputs.java_version || '25' }}
           distribution: 'temurin'
           cache: 'maven'
 
       - name: Download compiled classes from build-and-compile job
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: compiled-classes
@@ -713,7 +713,7 @@ jobs:
 
       - name: Upload Responsive Test Results
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: responsive-results-${{ inputs.environment }}
           path: |
@@ -730,17 +730,17 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: ${{ inputs.python_version || '3.11' }}
+          python-version: ${{ inputs.python_version || '3.14' }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ inputs.node_version || '20' }}
+          node-version: ${{ inputs.node_version || '26' }}
           cache: 'npm'
           cache-dependency-path: cypress/package-lock.json
 
@@ -819,7 +819,7 @@ jobs:
 
       - name: Upload Cypress Test Results
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: cypress-results-${{ inputs.environment }}
           path: |
@@ -837,17 +837,17 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: ${{ inputs.python_version || '3.11' }}
+          python-version: ${{ inputs.python_version || '3.14' }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ inputs.node_version || '20' }}
+          node-version: ${{ inputs.node_version || '26' }}
           cache: 'npm'
           cache-dependency-path: playwright/package-lock.json
 
@@ -925,7 +925,7 @@ jobs:
 
       - name: Upload Playwright Test Results
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-results-${{ inputs.environment }}
           path: |
@@ -959,17 +959,17 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: ${{ inputs.python_version || '3.11' }}
+          python-version: ${{ inputs.python_version || '3.14' }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ inputs.node_version || '20' }}
+          node-version: ${{ inputs.node_version || '26' }}
 
       - name: Start Backend and Frontend Services
         if: inputs.base_url == 'http://localhost:3003' || inputs.base_url == 'http://localhost:3004' || inputs.base_url == 'http://localhost:3005' || startsWith(inputs.base_url, 'http://localhost')
@@ -992,9 +992,9 @@ jobs:
           ./scripts/ci/install-robot-framework.sh
 
       - name: Set up JDK
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
-          java-version: ${{ inputs.java_version || '21' }}
+          java-version: ${{ inputs.java_version || '25' }}
           distribution: 'temurin'
           cache: 'maven'
 
@@ -1076,7 +1076,7 @@ jobs:
 
       - name: Upload Robot Framework Test Results
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: robot-results-${{ inputs.environment }}
           path: |
@@ -1109,17 +1109,17 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: ${{ inputs.python_version || '3.11' }}
+          python-version: ${{ inputs.python_version || '3.14' }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ inputs.node_version || '20' }}
+          node-version: ${{ inputs.node_version || '26' }}
 
       - name: Start Backend and Frontend Services
         if: inputs.base_url == 'http://localhost:3003' || inputs.base_url == 'http://localhost:3004' || inputs.base_url == 'http://localhost:3005' || startsWith(inputs.base_url, 'http://localhost')
@@ -1138,14 +1138,14 @@ jobs:
             "${{ inputs.service_wait_timeout_seconds || 5 }}"
 
       - name: Set up JDK
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
-          java-version: ${{ inputs.java_version || '21' }}
+          java-version: ${{ inputs.java_version || '25' }}
           distribution: 'temurin'
           cache: 'maven'
 
       - name: Download compiled classes from build-and-compile job
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: compiled-classes
@@ -1191,7 +1191,7 @@ jobs:
 
       - name: Upload Selenide Test Results
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: selenide-results-${{ inputs.environment }}
           path: |
@@ -1208,17 +1208,17 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: ${{ inputs.python_version || '3.11' }}
+          python-version: ${{ inputs.python_version || '3.14' }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ inputs.node_version || '20' }}
+          node-version: ${{ inputs.node_version || '26' }}
           cache: 'npm'
           cache-dependency-path: vibium/package-lock.json
 
@@ -1276,7 +1276,7 @@ jobs:
 
       - name: Upload Vibium Test Results
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: vibium-results-${{ inputs.environment }}
           path: |
@@ -1294,7 +1294,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: List available artifacts (debug)
         if: always()
@@ -1315,7 +1315,7 @@ jobs:
       - name: Download all test results for this environment
         id: download-results
         continue-on-error: true
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           pattern: |
             *-results-${{ inputs.environment }}
@@ -1346,7 +1346,7 @@ jobs:
           echo "✅ Report generated!"
 
       - name: Upload Allure Report
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: allure-report-${{ inputs.environment }}
@@ -1362,7 +1362,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: List available artifacts (debug)
         if: always()
@@ -1380,7 +1380,7 @@ jobs:
           echo "  - vibium-results-${{ inputs.environment }}"
 
       - name: Download test results
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           pattern: "*-results-${{ inputs.environment }}"

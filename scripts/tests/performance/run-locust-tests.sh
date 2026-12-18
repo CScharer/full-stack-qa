@@ -68,7 +68,7 @@ if ! command -v locust &> /dev/null; then
     echo "   pip install -r requirements.txt"
     echo ""
     echo "Or:"
-    echo "   pip install locust==2.20.0"
+    echo "   pip install locust==2.48.0"
     echo ""
     exit 1
 fi

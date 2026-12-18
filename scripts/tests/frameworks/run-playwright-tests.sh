@@ -23,7 +23,7 @@
 #   ./scripts/tests/frameworks/run-playwright-tests.sh chromium debug     # Debug mode
 #
 # Dependencies:
-#   - Node.js 20+
+#   - Node.js 22+
 #   - npm (installed in playwright/ directory)
 #   - Playwright dependencies (auto-installed if missing)
 #   - Playwright browsers (auto-installed if missing)

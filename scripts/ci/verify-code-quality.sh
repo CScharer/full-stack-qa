@@ -20,7 +20,7 @@
 #
 # Dependencies:
 #   - Maven wrapper (./mvnw)
-#   - Java 21+
+#   - Java 25+
 #   - Checkstyle Maven plugin (configured in pom.xml)
 #   - PMD Maven plugin (configured in pom.xml)
 #

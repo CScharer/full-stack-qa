@@ -20,10 +20,10 @@
     "load:test:applications": "node --import ./artillery/compat-register.mjs ./node_modules/artillery/bin/run run artillery/scenarios/applications-flow.yml"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
-    "@types/node": "^26.6.11",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
     "artillery": "^2.0.34",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "brace-expansion": "^5.1.2",
@@ -39,13 +39,13 @@
     "postcss": "^8.5.34",
     "socket.io-parser": "^4.2.6",
     "uuid": "^14.0.3",
-    "ws": "^7.5.14",
+    "ws": "^7.5.15",
     "engine.io-client": {
-      "ws": "^8.23.1"
+      "ws": "^8.23.3"
     }
   },
   "engines": {
-    "node": ">=20.0.0",
+    "node": ">=22.18.0",
     "npm": ">=9.0.0"
   }
 }

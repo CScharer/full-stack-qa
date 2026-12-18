@@ -9,6 +9,7 @@ import org.openqa.selenium.WebDriver;
 
 import io.qameta.allure.Allure;
 import io.qameta.allure.Attachment;
+import io.qameta.allure.AttachmentOptions;
 
 /**
  * Utility class for Allure reporting enhancements Provides screenshot capture, logging, and
@@ -33,7 +34,11 @@ public final class AllureHelper {
     if (driver != null) {
       try {
         byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-        Allure.addAttachment(name, "image/png", new ByteArrayInputStream(screenshot), ".png");
+        Allure.attachment(
+            name,
+            "image/png",
+            new ByteArrayInputStream(screenshot),
+            AttachmentOptions.withFileExtension(".png"));
         LOGGER.info("📸 Screenshot captured: {}", name);
       } catch (Exception e) {
         LOGGER.error("⚠️  Failed to capture screenshot: {}", e.getMessage());
@@ -76,7 +81,7 @@ public final class AllureHelper {
    * @param content Text content
    */
   public static void attachText(String name, String content) {
-    Allure.addAttachment(name, "text/plain", content);
+    Allure.attachment(name, "text/plain", content);
   }
 
   /**
@@ -86,7 +91,7 @@ public final class AllureHelper {
    * @param html HTML content
    */
   public static void attachHtml(String name, String html) {
-    Allure.addAttachment(name, "text/html", html);
+    Allure.attachment(name, "text/html", html);
   }
 
   /**
@@ -96,7 +101,7 @@ public final class AllureHelper {
    * @param json JSON content
    */
   public static void attachJson(String name, String json) {
-    Allure.addAttachment(name, "application/json", json);
+    Allure.attachment(name, "application/json", json);
   }
 
   /**

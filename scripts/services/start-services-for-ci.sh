@@ -22,7 +22,7 @@
 #
 # Dependencies:
 #   - Python 3.13+ (for Backend)
-#   - Node.js 20+ (for Frontend)
+#   - Node.js 22+ (for Frontend)
 #   - Backend virtual environment (backend/venv/)
 #   - Frontend dependencies (frontend/node_modules/)
 #   - scripts/ci/env-config.sh (for port configuration)

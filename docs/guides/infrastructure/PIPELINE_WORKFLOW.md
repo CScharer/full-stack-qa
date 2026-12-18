@@ -210,7 +210,7 @@ STAGE 7: PIPELINE SUMMARY
 
 #### **Job 7: build-and-compile** (Longest Job)
 - **Dependencies**: `determine-schedule-type`, `docker-build`
-- **Action**: JDK 21 setup, Maven compile, and artifact upload of `compiled-classes`.
+- **Action**: JDK 25 setup, Maven compile, and artifact upload of `compiled-classes`.
 - **Execution**: **Waits for docker-build to complete**, then runs. This is the only Stage 2 job that doesn't run in the initial parallel group.
 - **Optimization**: The `compiled-classes` artifact is downloaded by test jobs to avoid redundant compilation, saving ~2.5-3.5 minutes per Java-based test job.
 

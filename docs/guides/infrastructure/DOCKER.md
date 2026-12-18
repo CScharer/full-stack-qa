@@ -387,7 +387,7 @@ docker-compose up -d --scale firefox-node=3 --scale edge-node=2
 Build custom test image:
 
 ```dockerfile
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 
 # Add custom tools
 RUN apk add --no-cache jq curl bash
@@ -431,7 +431,7 @@ Enable video recording in `docker-compose.yml`:
 
 ```yaml
 chrome-node-1:
-  image: selenium/node-chrome:4.54.0
+  image: selenium/node-chrome:4.55.0
   environment:
     - SE_VIDEO_RECORD=true
     - SE_VIDEO_FOLDER=/videos
@@ -676,8 +676,8 @@ This section tracks the status of running all tests in Docker to match the CI/CD
 ### ✅ Completed Fixes
 
 #### 1. Dockerfile Updates
-- ✅ Installed Node.js 20 (for Cypress and Playwright)
-- ✅ Pinned global npm to **npm@11** (do not use `npm@latest` / npm 12+ on Node 20)
+- ✅ Installed Node.js 26 LTS (for Cypress and Playwright)
+- ✅ Global npm is **npm@latest** (Node 26 satisfies npm 12+)
 - ✅ Installed Python 3.13 (with fallback to python3)
 - ✅ Installed all system dependencies matching CI/CD:
   - `xvfb`, `libgtk2.0-0`, `libgtk-3-0`, `libgbm-dev`

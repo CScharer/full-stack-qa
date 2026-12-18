@@ -106,12 +106,12 @@ describe('Wizard Tests', () => {
     wizardStep1Page = new WizardStep1Page();
 
     // Initialize API request utility
-    // Environment and backend URL are automatically detected from Cypress.env()
+    // Environment and backend URL are automatically detected from Cypress.expose()
     // No need to manually extract - the utility handles it internally
     apiUtils = new CypressApiRequestUtility();
 
     // Initialize database utility
-    // Environment is automatically detected from Cypress.env()
+    // Environment is automatically detected from Cypress.expose()
     dbUtils = new CypressDbUtility();
 
     // Get all initial counts at once using the utility

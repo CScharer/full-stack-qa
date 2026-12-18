@@ -24,7 +24,7 @@
 #   on the appropriate port for the specified environment.
 #
 # Dependencies:
-#   - Node.js 20+
+#   - Node.js 22+
 #   - npm (installed in frontend/ directory)
 #   - config/environments.json (for port and API endpoint configuration)
 #

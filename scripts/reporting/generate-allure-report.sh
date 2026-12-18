@@ -23,7 +23,7 @@
 #   - Docker and Docker Compose
 #   - Selenium Grid services (selenium-hub, chrome-node-1, firefox-node)
 #   - Maven wrapper (./mvnw)
-#   - Java 21+
+#   - Java 25+
 #   - Allure CLI (installed via npm or standalone)
 #
 # Output:

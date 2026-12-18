@@ -31,7 +31,7 @@
 #
 # Dependencies:
 #   - Python 3.x (for backend)
-#   - Node.js 20+ (for frontend)
+#   - Node.js 22+ (for frontend)
 #   - config/environments.json (for port and configuration)
 #   - data/core/ directory (for SQLite databases)
 #
