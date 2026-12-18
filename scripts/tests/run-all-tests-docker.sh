@@ -69,7 +69,7 @@ echo ""
 
 # Start Selenium Grid
 echo -e "${YELLOW}📦 Starting Selenium Grid...${NC}"
-docker-compose up -d selenium-hub chrome-node-1 chrome-node-2 edge-node
+docker-compose up -d selenium-hub chrome-node-1 chrome-node-2 firefox-node edge-node
 
 # Wait for Grid to be ready
 echo -e "${YELLOW}⏳ Waiting for Selenium Grid to be ready...${NC}"

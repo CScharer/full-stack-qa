@@ -59,6 +59,33 @@ export class WizardStep1Page extends BasePage {
   }
 
   /**
+   * Create a contact through the "+ Create New" modal; the wizard selects it automatically.
+   * @param firstName - Contact first name
+   * @param lastName - Contact last name
+   * @returns The new contact's ID
+   */
+  async createContact(firstName: string, lastName: string): Promise<number> {
+    await this.contactSelect.locator('input').first().click();
+    await this.contactSelect.getByRole('button', { name: '+ Create New' }).click();
+
+    const modal = this.page.locator('[data-qa="entity-create-modal-create-new-contact"]');
+    await modal.locator('[data-qa="input-first-name-*"]').fill(firstName);
+    await modal.locator('[data-qa="input-last-name-*"]').fill(lastName);
+
+    const created = this.page.waitForResponse(
+      (response) =>
+        response.request().method() === 'POST' &&
+        /\/contacts\/?$/.test(new URL(response.url()).pathname) &&
+        response.ok()
+    );
+    await modal.locator('[data-qa="entity-create-modal-create-new-contact-save-button"]').click();
+    const contact = await (await created).json();
+
+    await expect(this.contactSelected).toBeVisible();
+    return contact.id;
+  }
+
+  /**
    * Click Next button
    */
   async clickNext(): Promise<void> {

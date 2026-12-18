@@ -3,7 +3,7 @@
  * Tests the applications CRUD flow under load
  * 
  * NOTE: This is a template. For production use, consider:
- * 1. Reusing existing Playwright page objects from tests/integration/pages/
+ * 1. Reusing existing Playwright page objects from tests/pages/
  * 2. Adding proper error handling
  * 3. Implementing data cleanup or using read-only operations
  */
@@ -54,7 +54,7 @@ module.exports = {
    */
   async navigateToApplications(context, events, done) {
     // TODO: Implement navigation to applications page
-    // This could reuse the HomePage page object from tests/integration/pages/
+    // This could reuse the HomePage page object from tests/pages/
     // For now, this is a placeholder
     
     events.emit('counter', 'success.navigation', 1);
@@ -68,7 +68,7 @@ module.exports = {
    */
   async viewApplicationsList(context, events, done) {
     // TODO: Implement viewing applications list
-    // This could reuse the ApplicationsPage page object from tests/integration/pages/
+    // This could reuse the ApplicationsPage page object from tests/pages/
     // For now, this is a placeholder
     
     events.emit('counter', 'success.viewList', 1);

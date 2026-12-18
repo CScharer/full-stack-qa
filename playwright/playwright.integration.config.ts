@@ -54,7 +54,9 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
-    baseURL: process.env.FRONTEND_URL || frontendUrl,
+    // The Next.js dev server only serves its client bundles to localhost (not 127.0.0.1),
+    // so pages loaded from 127.0.0.1 never hydrate.
+    baseURL: process.env.FRONTEND_URL || envConfig.frontend.url,
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',

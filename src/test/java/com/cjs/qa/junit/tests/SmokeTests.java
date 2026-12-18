@@ -1,6 +1,5 @@
 package com.cjs.qa.junit.tests;
 
-import java.net.URI;
 import java.time.Duration;
 
 import org.apache.logging.log4j.LogManager;
@@ -8,7 +7,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -17,6 +15,7 @@ import org.testng.ITestResult;
 import org.testng.annotations.*;
 
 import com.cjs.qa.utilities.AllureHelper;
+import com.cjs.qa.utilities.GridBrowser;
 import com.cjs.qa.utilities.GuardedLogger;
 import com.cjs.qa.utilities.SeleniumGridConfig;
 
@@ -44,30 +43,12 @@ public class SmokeTests {
     LOGGER.info("\n========================================");
     LOGGER.info("🔥 SMOKE TEST - Fast Critical Path Check");
 
-    String gridUrl = SeleniumGridConfig.getGridUrl();
-
-    LOGGER.info("Grid URL: {}", gridUrl);
+    LOGGER.info("Grid URL: {}", SeleniumGridConfig.getGridUrl());
     LOGGER.info("========================================");
 
-    // Fast setup - minimal options
-    ChromeOptions options = new ChromeOptions();
-
-    // Check if headless mode is requested (default: true)
-    String headlessProperty = System.getProperty("headless", "true");
-    boolean isHeadless = !"false".equalsIgnoreCase(headlessProperty);
-
-    if (isHeadless) {
-      options.addArguments("--headless");
-    }
-    options.addArguments("--no-sandbox");
-    options.addArguments("--disable-dev-shm-usage");
-    options.addArguments("--disable-gpu");
-
-    driver = new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
+    driver = GridBrowser.createDriver();
     driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
-
-    LOGGER.info("✅ Driver initialized in {} mode", isHeadless ? "headless" : "headed");
   }
 
   @Test(priority = 1, groups = "smoke")

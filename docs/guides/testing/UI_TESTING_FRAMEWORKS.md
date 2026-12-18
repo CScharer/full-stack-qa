@@ -189,7 +189,7 @@ playwright/
 └── tsconfig.json                 # TypeScript config
 ```
 
-**Page Object Model**: All Playwright tests use the Page Object Model pattern. Shared page objects are in `tests/pages/`, and integration-specific page objects are in `tests/integration/pages/`. All selectors use `data-qa` attributes for consistency.
+**Page Object Model**: All Playwright tests use the Page Object Model pattern. Page objects live in `tests/pages/` and are shared by all specs, including `tests/integration/`. All selectors use `data-qa` attributes for consistency.
 
 ### Features
 

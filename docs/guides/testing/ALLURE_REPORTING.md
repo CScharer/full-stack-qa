@@ -856,7 +856,7 @@ The CI/CD pipeline generates combined Allure reports that merge test results fro
   - Vibium - Individual test results converted from Vitest JSON
 - ✅ **Individual Test Results**: All frameworks show individual test cases (not summaries)
 - ✅ **Performance Test Integration**: BE test results are automatically converted and included
-- ✅ **GitHub Pages Deployment**: Reports are automatically deployed to GitHub Pages on `main` branch
+- ✅ **GitHub Pages Deployment**: Reports are automatically deployed to GitHub Pages on `main` branch, but only when every expected environment's FE tests ran (succeeded or failed). If an environment was skipped or cancelled (for example PROD after a failed TEST gate), the deploy is skipped so a partial report doesn't replace the last complete one; the report is still uploaded as the `allure-report-combined-all-environments` artifact
 - ✅ **Multi.Environment Flag**: Correctly identifies when tests ran in multiple environments
 
 ### Implementation Details
@@ -885,8 +885,19 @@ The system uses artifact name patterns to detect environments:
 
 To prevent Allure from deduplicating the same test across different environments:
 1. Environment labels are added to all test result files
-2. `historyId` is updated to include environment: `md5(fullName:environment)`
+2. `historyId` is updated to include environment: `md5(fullName:environment)`, plus any other parameters (for example data-provider `Arguments` or the Grid `Browser`) so data rows and per-browser runs stay separate. Tests without extra parameters keep the same `historyId` as before, so their history continues.
 3. Handles cases where `fullName` doesn't exist (fallback to `name` field)
+4. Grid artifacts (`grid-results-<browser>-<env>`) get a `Browser` parameter and a `[BROWSER]` name suffix (for example "Smoke Test [FIREFOX] [DEV]"); `merge-allure-results.sh` records the browser in `.browser.<uuid>.marker` files next to the `.env.<uuid>.marker` files
+
+#### TestNG Result Names (Java)
+
+TestNG runs on the JUnit Platform (Surefire 3.7+), and `allure-junit-platform` would otherwise name every TestNG result `[0]` (or `[1] alpha, 1` for a data-provider row), give each retry its own `historyId`, and use the class name as the suite. `com.cjs.qa.utilities.TestNgAllureResultNames` (an Allure `TestLifecycleListener`, registered in `src/test/resources/META-INF/services/io.qameta.allure.listener.TestLifecycleListener`) fixes this before each result is written:
+
+- Name: the `@Test(description)`, or the method name, plus data-provider arguments in parentheses (also added as an `Arguments` parameter)
+- `historyId`: class, method and arguments, so a retry groups with the attempt it retried and each data row stays a separate test
+- Suite: the class name in words (`MobileBrowserTests` becomes "Mobile Browser Tests")
+
+JUnit Jupiter results are not changed.
 
 #### Framework Test Conversion
 
@@ -1105,8 +1116,8 @@ All test result converters now include verification metadata to prove results ar
 
 #### Environment Labeling
 - Each test result is labeled with its environment (dev, test, prod)
-- `historyId` includes environment: `md5(fullName:environment)`
-- Prevents Allure from deduplicating the same test across different environments
+- `historyId` includes environment: `md5(fullName:environment)`, plus non-environment parameters such as `Arguments` and `Browser`
+- Prevents Allure from deduplicating the same test across different environments, data rows, or Grid browsers
 
 #### Retry Deduplication
 - **Playwright**: Intelligently deduplicates retries:

@@ -191,7 +191,7 @@ cy.request({
   failOnStatusCode: false,
 }).then((response) => {
   if (response.status === 200 && response.body) {
-    const count = response.body.total || 0;
+    const count = response.body.pagination?.total ?? 0;
     expect(count).to.equal(expectedCount);
   }
 });

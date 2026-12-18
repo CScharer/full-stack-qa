@@ -150,6 +150,19 @@ if marker_files_found > 0:
     print(f"📋 Found {marker_files_found} marker files, successfully read {marker_files_read}")
     print(f"   Environment mapping contains {len(env_mapping)} entries")
 
+# Browser markers (.browser.{uuid}.marker) come from grid-results-<browser>-<env> artifacts
+browser_mapping = {}
+for browser_file in results_path.glob(".browser.*.marker"):
+    marker_name = browser_file.name[len(".browser."):-len(".marker")]
+    try:
+        browser = browser_file.read_text().strip()
+        if browser:
+            browser_mapping[f"{marker_name}-result.json"] = browser
+    except Exception as e:
+        print(f"⚠️  Error reading marker file {browser_file.name}: {e}", file=sys.stderr)
+if browser_mapping:
+    print(f"   Browser mapping contains {len(browser_mapping)} entries")
+
 for result_file in all_files:
     try:
         with open(result_file, 'r', encoding='utf-8') as f:
@@ -253,6 +266,13 @@ for result_file in all_files:
             "value": env.upper()
         })
         
+        browser = browser_mapping.get(result_file.name)
+        if browser:
+            data['parameters'] = [p for p in data['parameters'] if p.get('name') != 'Browser']
+            data['parameters'].append({"name": "Browser", "value": browser.upper()})
+            if data.get('name') and f"[{browser.upper()}]" not in data['name']:
+                data['name'] = f"{data['name']} [{browser.upper()}]"
+
         # Also append environment to test name for visibility (if not already present)
         if 'name' in data:
             test_name = data.get('name', '')
@@ -505,16 +525,24 @@ for result_file in all_files:
         # Update historyId to include environment to prevent cross-environment deduplication
         # This allows the same test from different environments to be shown separately
         # Note: Allure will still group executions with the same historyId (same test+env) for trend tracking
+        # Other parameters (data-provider arguments, Browser) are part of the identity too, so
+        # data rows and per-browser Grid runs stay separate; tests without them keep their old id.
+        identity_params = sorted(
+            f"{p.get('name')}={p.get('value')}"
+            for p in data.get('parameters', [])
+            if p.get('name') != 'Environment' and not p.get('excluded')
+        )
+        params_suffix = f":{'|'.join(identity_params)}" if identity_params else ""
         if 'fullName' in data:
             full_name = data.get('fullName', '')
             # Include environment in historyId to prevent cross-environment deduplication
             # Same test in different environments will have different historyIds
-            new_history_id = hashlib.md5(f"{full_name}:{env}".encode()).hexdigest()
+            new_history_id = hashlib.md5(f"{full_name}:{env}{params_suffix}".encode()).hexdigest()
             data['historyId'] = new_history_id
         elif 'name' in data:
             # Fallback: use name if fullName doesn't exist
             test_name = data.get('name', '')
-            new_history_id = hashlib.md5(f"{test_name}:{env}".encode()).hexdigest()
+            new_history_id = hashlib.md5(f"{test_name}:{env}{params_suffix}".encode()).hexdigest()
             data['historyId'] = new_history_id
         
         # Write back to file (always write to ensure environment labels/params are added)

@@ -251,7 +251,13 @@ jobs:
         with:
           java-version: ${{ inputs.java_version || '25' }}
           distribution: 'temurin'
-          cache: 'maven'
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
 
       - name: Download compiled classes from build-and-compile job
         uses: actions/download-artifact@v8
@@ -422,7 +428,13 @@ jobs:
         with:
           java-version: ${{ inputs.java_version || '25' }}
           distribution: 'temurin'
-          cache: 'maven'
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
 
       - name: Wait for Selenium Grid
         env:
@@ -546,7 +558,13 @@ jobs:
         with:
           java-version: ${{ inputs.java_version || '25' }}
           distribution: 'temurin'
-          cache: 'maven'
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
 
       - name: Download compiled classes from build-and-compile job
         uses: actions/download-artifact@v8
@@ -662,7 +680,13 @@ jobs:
         with:
           java-version: ${{ inputs.java_version || '25' }}
           distribution: 'temurin'
-          cache: 'maven'
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
 
       - name: Download compiled classes from build-and-compile job
         uses: actions/download-artifact@v8
@@ -996,7 +1020,13 @@ jobs:
         with:
           java-version: ${{ inputs.java_version || '25' }}
           distribution: 'temurin'
-          cache: 'maven'
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
 
       - name: Wait for Selenium Grid
         run: |
@@ -1142,7 +1172,13 @@ jobs:
         with:
           java-version: ${{ inputs.java_version || '25' }}
           distribution: 'temurin'
-          cache: 'maven'
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
 
       - name: Download compiled classes from build-and-compile job
         uses: actions/download-artifact@v8

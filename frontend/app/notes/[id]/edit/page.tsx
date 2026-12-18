@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { useNote, useUpdateNote } from '@/lib/hooks/use-notes';
 import { Button } from '@/components/ui/Button';
@@ -8,8 +8,9 @@ import { Loading } from '@/components/ui/Loading';
 import { Error } from '@/components/ui/Error';
 import { NoteUpdate } from '@/lib/types/note';
 
-export default function EditNotePage({ params }: { params: { id: string } }) {
-  const noteId = parseInt(params.id);
+export default function EditNotePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const noteId = parseInt(id);
   const router = useRouter();
   const { data: note, isLoading, error, refetch } = useNote(noteId);
   const updateMutation = useUpdateNote();

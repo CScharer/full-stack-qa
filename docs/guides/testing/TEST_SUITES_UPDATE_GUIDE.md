@@ -164,7 +164,7 @@ All tests **CAN** have timeout configured in the workflow. However, some tests h
 1. **Integration Tests (Playwright)**: 
    - ✅ **Timeout**: Can be configured
    - ⚠️ **Parallel**: Limited - Requires shared services (backend/frontend) and may share database state
-   - **Note**: Currently runs with `workers: 1` in CI to avoid conflicts
+   - **Note**: Runs with `workers: 1` (CI and local) because the integration specs create applications and contacts while `wizard.spec.ts` asserts those counts don't change
 
 2. **Database-Dependent Tests**:
    - ✅ **Timeout**: Can be configured
@@ -350,11 +350,12 @@ Settings that used to sit in each suite XML are now shared:
 2. **Update workers configuration**:
    ```typescript
    // Before
-   workers: process.env.CI ? 1 : undefined,
+   workers: 1,
    
    // After
-   workers: process.env.CI ? 4 : undefined,  // 4 workers in CI
+   workers: process.env.CI ? 4 : 1,  // 4 workers in CI
    ```
+   Only do this after isolating the data the integration specs create from the counts `wizard.spec.ts` checks; otherwise the wizard tests fail intermittently.
 
 3. **Test in CI**:
    - Push changes

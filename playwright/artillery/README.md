@@ -70,7 +70,7 @@ The applications processor calls `done()` only when Artillery passes a callback.
 ## Integration with Existing Tests
 
 This setup is designed to:
-- ✅ Reuse existing Playwright page objects (from `tests/integration/pages/`)
+- ✅ Reuse existing Playwright page objects (from `tests/pages/`)
 - ✅ Maintain separation between functional and load tests
 - ✅ Share test logic where appropriate
 - ✅ Run independently or integrated with CI/CD

@@ -6,10 +6,12 @@ import { Error } from '@/components/ui/Error';
 import { Button } from '@/components/ui/Button';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { use } from 'react';
 
-export default function CompanyDetailPage({ params }: { params: { id: string } }) {
+export default function CompanyDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter();
-  const companyId = parseInt(params.id);
+  const { id } = use(params);
+  const companyId = parseInt(id);
   const { data: company, isLoading, error, refetch } = useCompany(companyId);
   const deleteMutation = useDeleteCompany();
 

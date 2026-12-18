@@ -41,7 +41,7 @@ This document explains why tests might pass in Docker but fail in the CI/CD pipe
 **Why this matters**: 
 - Different package managers (`apt` vs `apt-get`)
 - Different package availability (Ubuntu 24.04 has newer/different packages)
-- Local Edge on ARM uses a Chrome stand-in (`selenium/node-edge` is amd64-only); CI uses real Edge
+- Local Edge on ARM runs the real `selenium/node-edge` image under Docker's amd64 emulation (about twice as slow as Chrome); CI runs it natively
 - Pin the same Selenium version in compose, `pom.xml`, and `env-fe.yml` when bumping
 
 ---

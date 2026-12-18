@@ -14,12 +14,15 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.ITestResult;
+import org.testng.SkipException;
 import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import com.cjs.qa.utilities.AllureHelper;
+import com.cjs.qa.utilities.GridBrowser;
 import com.cjs.qa.utilities.GuardedLogger;
 
 import io.qameta.allure.Allure;
@@ -41,7 +44,7 @@ public class MobileBrowserTests {
   private static final GuardedLogger LOG =
       new GuardedLogger(LogManager.getLogger(MobileBrowserTests.class));
 
-  /** Per-thread driver — Surefire runs TestNG methods in parallel (pom parallel=methods). */
+  /** Per-thread driver, so methods stay isolated if they are run in parallel. */
   private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
 
   private static final String GRID_URL =
@@ -57,6 +60,14 @@ public class MobileBrowserTests {
 
   private void setDriver(WebDriver driver) {
     DRIVER.set(driver);
+  }
+
+  @BeforeClass
+  public void requireChrome() {
+    if (!GridBrowser.CHROME.equals(GridBrowser.name())) {
+      throw new SkipException(
+          "Chrome mobile emulation only; skipped for -Dbrowser=" + GridBrowser.name());
+    }
   }
 
   @BeforeMethod
