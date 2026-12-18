@@ -14,7 +14,7 @@ This project uses **environment-specific databases** for runtime data:
 | `full_stack_qa.db` | 📐 Schema Database | ✅ Exists | **Template only** - Contains canonical schema. Used as reference for creating environment databases. **NEVER used for runtime.** |
 | `full_stack_qa_dev.db` | 🔧 Environment Database | ✅ Exists | **Development** - Default database for local development work |
 | `full_stack_qa_test.db` | 🔧 Environment Database | ✅ Exists | **Testing** - Used for integration testing and CI/CD |
-| `full_stack_qa_prod.db` | 🔧 Environment Database | ⏭️ Optional | **Production** - Used for production deployments (create when needed) |
+| `full_stack_qa_prod.db` | 🔧 Environment Database | ✅ Exists | **Production** - Used by the prod environment (ports 3005/8005) locally and in CI |
 
 ### Important Rules
 
@@ -29,6 +29,8 @@ This project uses **environment-specific databases** for runtime data:
    - ✅ Separate databases for each environment (dev/test/prod)
    - ✅ Created from schema database template
    - ✅ Can be modified and contain actual data
+
+3. **Schema changes go into all four files**: Apply every migration (for example `docs/new_app/DELETE_TRIGGERS.sql` or `data/core/scripts/add_url_column_to_job_search_sites.sql`) to the schema database and to the dev, test, and prod databases. `backend/tests/test_environment_database_schemas.py` fails if any environment database's tables, indexes, or triggers differ from `full_stack_qa.db`, or if deleting an application with a linked contact fails. The prod database once missed the delete triggers, which made that delete return HTTP 500 in prod only.
 
 ---
 

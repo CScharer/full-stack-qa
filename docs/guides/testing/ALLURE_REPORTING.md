@@ -857,6 +857,7 @@ The CI/CD pipeline generates combined Allure reports that merge test results fro
 - ✅ **Individual Test Results**: All frameworks show individual test cases (not summaries)
 - ✅ **Performance Test Integration**: BE test results are automatically converted and included
 - ✅ **GitHub Pages Deployment**: Reports are automatically deployed to GitHub Pages on `main` branch, but only when every expected environment's FE tests ran (succeeded or failed). If an environment was skipped or cancelled (for example PROD after a failed TEST gate), the deploy is skipped so a partial report doesn't replace the last complete one; the report is still uploaded as the `allure-report-combined-all-environments` artifact
+- ✅ **Safari Grid results**: Each environment's `Grid Tests - safari` job uploads `grid-results-safari-<env>`. The environment Allure report waits for that job, and the combined Allure report downloads those artifacts with the other `*-results-<env>` files.
 - ✅ **Multi.Environment Flag**: Correctly identifies when tests ran in multiple environments
 
 ### Implementation Details
@@ -898,6 +899,10 @@ TestNG runs on the JUnit Platform (Surefire 3.7+), and `allure-junit-platform` w
 - Suite: the class name in words (`MobileBrowserTests` becomes "Mobile Browser Tests")
 
 JUnit Jupiter results are not changed.
+
+#### Report Tree Grouping
+
+`allure.config.ts` (and the matching `allure.config.js`) sets the Awesome report's `groupBy` to `parentSuite`, `suite`, `subSuite`. Without it, Allure 3 builds the tree from each result's `titlePath`, which Allure Java 3.x sets to package, class, and method, so every Java suite (Smoke, Grid, Mobile, Responsive, Selenide) was buried under `com > cjs > qa` instead of appearing as its own top-level suite next to Playwright, Cypress, and the other frameworks.
 
 #### Framework Test Conversion
 

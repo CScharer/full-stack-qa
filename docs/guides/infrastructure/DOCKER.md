@@ -169,6 +169,27 @@ docker-compose up -d selenium-hub chrome-node-1 firefox-node
 ./mvnw test -DseleniumHub=http://localhost:4444/wd/hub -Dtest=Scenarios#Google
 ```
 
+### Safari (macOS host)
+
+Selenium has no Safari Docker image; Safari only runs on macOS through Apple's `safaridriver`. `scripts/services/start-safari-node.sh` runs Selenium Server on the Mac with a Safari-only node (one session, as Safari allows).
+
+```bash
+# One time: allow remote automation in Safari
+sudo safaridriver --enable
+
+# Option 1: add the Mac's Safari to the Docker Grid
+docker-compose up -d selenium-hub
+./scripts/services/start-safari-node.sh            # hub reaches it at host.docker.internal:5555
+
+# Option 2: Safari-only Grid on port 4444, no Docker (what CI Safari jobs use)
+./scripts/services/start-safari-node.sh standalone
+
+# In another terminal: run a suite in Safari, one test class at a time
+SELENIUM_REMOTE_URL=http://localhost:4444/wd/hub ./scripts/ci/run-maven-tests.sh dev GridSuite 1 safari
+```
+
+Safari has no headless mode, so a Safari window opens while tests run. `safaridriver` can refuse a new session right after the previous one quits, so `GridBrowser` retries a Safari session up to 3 times, 3 seconds apart. Stop the node with Ctrl+C. Settings such as the Selenium version and node port are environment variables documented at the top of the script.
+
 ---
 
 ## 🖥️ Selenium Grid Console
@@ -484,6 +505,7 @@ The Docker image has been optimized to reduce size and improve build times. This
 - **Savings**: ~100-150MB
 - **Risk**: Low (tests are pre-compiled in build stage)
 - **Result**: JRE sufficient for running tests, all functionality verified
+- **Reverted (2026-12-18)**: The runtime is `eclipse-temurin:25-jdk` again. `./mvnw test` recompiles inside the container (the runtime `~/.m2` differs from the build stage, and `docker-compose.yml` mounts `./src`), and with a JRE every Java test run failed with "No compiler is provided in this environment".
 
 #### Phase 2: Layer Optimization ✅
 - **Change**: Combined all RUN commands with cleanup

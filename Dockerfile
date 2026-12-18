@@ -41,8 +41,9 @@ RUN rm -rf ~/.m2/repository/org/apache/maven/plugins/maven-compiler-plugin || tr
     && rm -rf ~/.m2/repository/.cache
 
 # Stage 2: Runtime stage
-# Optimized: Using JRE instead of JDK (saves ~100-150MB, tests are pre-compiled)
-FROM eclipse-temurin:25-jre
+# JDK, not JRE: the ENTRYPOINT runs `./mvnw test`, which recompiles (the runtime ~/.m2 differs from
+# the build stage, and docker-compose mounts ./src), and a JRE has no javac.
+FROM eclipse-temurin:25-jdk
 
 LABEL maintainer="CJS Consulting, L.L.C"
 

@@ -16,5 +16,16 @@ module.exports = {
   
   // Append new history entries to existing history (true) or replace (false)
   // Setting to true ensures history accumulates across multiple runs
-  appendHistory: true
+  appendHistory: true,
+
+  // Group the tree by suite labels. Without this, Allure 3 builds the tree from each result's
+  // titlePath, which Allure Java 3.x sets to package/class/method, so every Java suite (Smoke,
+  // Grid, Selenide, ...) lands under "com > cjs > qa" instead of its own suite.
+  plugins: {
+    awesome: {
+      options: {
+        groupBy: ["parentSuite", "suite", "subSuite"]
+      }
+    }
+  }
 };

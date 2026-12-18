@@ -7,6 +7,8 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import org.apache.logging.log4j.LogManager;
+import org.testng.SkipException;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -29,6 +31,14 @@ public class PageObjectGeneratorBrowserTest {
   private static final GuardedLogger LOG =
       new GuardedLogger(LogManager.getLogger(PageObjectGeneratorBrowserTest.class));
   private static final String TEST_OUTPUT_DIR = "target/generated-test-sources/page-objects";
+
+  @BeforeClass
+  public void requireChromeNode() {
+    if (GridBrowser.SAFARI.equals(GridBrowser.name())) {
+      throw new SkipException(
+          "PageObjectGenerator always requests Chrome; the Safari Grid has no Chrome node");
+    }
+  }
 
   @BeforeMethod
   public void setUp() {

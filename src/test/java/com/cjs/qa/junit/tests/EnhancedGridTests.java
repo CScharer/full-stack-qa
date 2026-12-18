@@ -151,14 +151,16 @@ public class EnhancedGridTests {
     // Navigate to multiple sites
     String[] sites = {"https://www.google.com", "https://github.com", "https://www.wikipedia.org"};
 
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     for (String site : sites) {
       driver.get(site);
+      String expectedHost = site.replace("https://www.", "").replace("https://", "");
+      // Safari's get() can return before getCurrentUrl() reflects the new page
+      wait.until(ExpectedConditions.urlContains(expectedHost));
       String currentUrl = driver.getCurrentUrl();
       LOGGER.info("Navigated to: {}", currentUrl);
 
-      Assert.assertTrue(
-          currentUrl.contains(site.replace("https://www.", "").replace("https://", "")),
-          "URL should match expected site");
+      Assert.assertTrue(currentUrl.contains(expectedHost), "URL should match expected site");
     }
 
     LOGGER.info("✅ Multi-site navigation successful");

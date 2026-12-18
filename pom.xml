@@ -38,6 +38,8 @@ Java, Cucumber/Gherkin, APIs and Selenium.</description>
 		<cucumber.glue>com.cjs.qa.cucumber.steps</cucumber.glue>
 		<cucumber.plugin>json:target/cucumber-reports/cucumber.json,html:target/cucumber-reports/cucumber.html</cucumber.plugin>
 		<cucumber.parallel.threads>5</cucumber.parallel.threads>
+		<!-- Surefire TestNG parallelism; run-maven-tests.sh passes -Dsurefire.parallel=none for Safari (one session at a time) -->
+		<surefire.parallel>classes</surefire.parallel>
 		<!-- Jar Dependencies-->
 		<activation.version>1.1.1</activation.version>
 		<asm.version>9.11.1</asm.version>
@@ -869,7 +871,7 @@ Java, Cucumber/Gherkin, APIs and Selenium.</description>
 				<version>${maven-surefire-plugin.version}</version>
 				<configuration>
 					<!-- Most TestNG classes keep their WebDriver in an instance field, so methods within a class must not run in parallel. -->
-					<parallel>classes</parallel>
+					<parallel>${surefire.parallel}</parallel>
 					<threadCount>5</threadCount>
 					<perCoreThreadCount>true</perCoreThreadCount>
 					<!-- CI suite jobs pass -Dtest=<Name>Suite so only the classes that suite selects run
