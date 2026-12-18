@@ -32,8 +32,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   /* Retry configuration - global retry for all tests */
   retries: 1,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  /* One worker everywhere: the integration specs create data in the shared database while
+     wizard.spec.ts asserts entity counts don't change, so the two must not overlap. */
+  workers: 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ['html'],

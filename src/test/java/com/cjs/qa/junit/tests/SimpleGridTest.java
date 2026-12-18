@@ -1,16 +1,13 @@
 package com.cjs.qa.junit.tests;
 
-import java.net.URI;
-
 import org.apache.logging.log4j.LogManager;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.Assert;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
 
 import com.cjs.qa.utilities.AllureHelper;
+import com.cjs.qa.utilities.GridBrowser;
 import com.cjs.qa.utilities.GuardedLogger;
 import com.cjs.qa.utilities.SeleniumGridConfig;
 
@@ -28,28 +25,11 @@ public class SimpleGridTest {
 
   @BeforeMethod
   public void setUp() throws Exception {
-    // Resolve Selenium Grid URL (with sensible default)
-    String gridUrl = SeleniumGridConfig.getGridUrl();
-
     LOGGER.info("========================================");
-    LOGGER.info("Connecting to Grid at: {}", gridUrl);
+    LOGGER.info("Connecting to Grid at: {}", SeleniumGridConfig.getGridUrl());
     LOGGER.info("========================================");
 
-    ChromeOptions options = new ChromeOptions();
-
-    // Check if headless mode is requested (default: true)
-    String headlessProperty = System.getProperty("headless", "true");
-    boolean isHeadless = !"false".equalsIgnoreCase(headlessProperty);
-
-    if (isHeadless) {
-      options.addArguments("--headless");
-    }
-    options.addArguments("--no-sandbox");
-    options.addArguments("--disable-dev-shm-usage");
-    options.addArguments("--disable-gpu");
-
-    driver = new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
-    LOGGER.info("✅ Driver initialized in {} mode", isHeadless ? "headless" : "headed");
+    driver = GridBrowser.createDriver();
     LOGGER.info("✅ Successfully connected to Grid!");
   }
 

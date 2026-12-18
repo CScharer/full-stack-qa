@@ -64,7 +64,7 @@ export class CypressApiRequestUtility extends ApiRequestUtility {
         failOnStatusCode: false,
       }).then((response) => {
         if (response.status === 200 && response.body) {
-          resolve(response.body.total || 0);
+          resolve(response.body.pagination?.total ?? response.body.total ?? 0);
         } else {
           resolve(0);
         }

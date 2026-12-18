@@ -100,11 +100,11 @@ find "$SOURCE_DIR" -name "*-result.json" | while read -r result_file; do
     # Also check for results-{env}/ directory structure from separate downloads
     # Also check for be-results-{env}/ for BE results
     # Also check for selenide-results-{env} pattern (Selenide tests)
-    if echo "$rel_path" | grep -qiE "(results-dev/|-results-dev[/-]|be-results-dev/|selenide-results-dev)"; then
+    if echo "$rel_path" | grep -qiE "(results-dev/|-results-dev[/-]|be-results-dev/|selenide-results-dev|grid-results-[a-z]+-dev/)"; then
         env="dev"
-    elif echo "$rel_path" | grep -qiE "(results-test/|-results-test[/-]|be-results-test/|selenide-results-test)"; then
+    elif echo "$rel_path" | grep -qiE "(results-test/|-results-test[/-]|be-results-test/|selenide-results-test|grid-results-[a-z]+-test/)"; then
         env="test"
-    elif echo "$rel_path" | grep -qiE "(results-prod/|-results-prod[/-]|be-results-prod/|selenide-results-prod)"; then
+    elif echo "$rel_path" | grep -qiE "(results-prod/|-results-prod[/-]|be-results-prod/|selenide-results-prod|grid-results-[a-z]+-prod/)"; then
         env="prod"
     # Also check the full absolute path as fallback
     elif echo "$result_file" | grep -qiE "(results-dev/|-results-dev[/-]|be-results-dev/|selenide-results-dev)"; then
@@ -137,6 +137,13 @@ find "$SOURCE_DIR" -name "*-result.json" | while read -r result_file; do
         # Use .marker extension instead of -result.json to prevent Allure from trying to parse it
         marker_file="${basename_file%-result.json}.marker"
         echo "$env" > "$TARGET_DIR/.env.${marker_file}" 2>/dev/null || true
+    fi
+
+    # Grid artifacts (grid-results-<browser>-<env>) run the same tests once per browser;
+    # record the browser so add-environment-labels.sh keeps each browser's run separate.
+    browser=$(echo "$rel_path" | sed -nE 's#.*grid-results-(chrome|firefox|edge|safari)-.*#\1#p' | head -1)
+    if [ -n "$browser" ]; then
+        echo "$browser" > "$TARGET_DIR/.browser.$(basename "${result_file%-result.json}").marker" 2>/dev/null || true
     fi
 done
 

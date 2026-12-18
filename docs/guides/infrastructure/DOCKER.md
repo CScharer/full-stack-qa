@@ -120,7 +120,7 @@ docker-compose down -v
 | **chrome-node-1** | 5900, 7900 | Chrome browser (instance 1) |
 | **chrome-node-2** | 5901, 7901 | Chrome browser (instance 2) |
 | **firefox-node** | 5902, 7902 | Firefox browser |
-| **edge-node** | 5903, 7903 | Microsoft Edge browser |
+| **edge-node** | 5903, 7903 | Microsoft Edge browser (`selenium/node-edge` is amd64-only, so ARM Macs run it under emulation, about twice as slowly as Chrome) |
 | **tests** | - | Test execution container |
 <!-- prettier-ignore-end -->
 

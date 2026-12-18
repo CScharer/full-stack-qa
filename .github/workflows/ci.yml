@@ -408,7 +408,13 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: 'temurin'
-          cache: 'maven'
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
 
       - name: Download compiled classes from Docker build
         id: download-docker-classes
@@ -451,7 +457,13 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: 'temurin'
-          cache: 'maven'
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
 
       - name: Run Code Quality Checks
         run: |
@@ -1609,8 +1621,33 @@ jobs:
           echo ""
           echo "📥 Report is still available as artifact: 'allure-report-combined-all-environments'"
 
-      - name: Verify Report Before Deployment
+      - name: Check every expected environment ran
+        id: env-coverage
         if: always() && github.ref == 'refs/heads/main' && needs.determine-schedule-type.outputs.code-changed == 'true'
+        run: |
+          # A skipped or cancelled environment would publish a partial report (fewer tests than usual)
+          # over the last complete one, so only deploy when every expected environment ran.
+          # Failed environments still publish: their failures belong in the report.
+          complete=true
+          check() {
+            local env="$1" expected="$2" result="$3"
+            if [ "$expected" = "true" ] && [ "$result" != "success" ] && [ "$result" != "failure" ]; then
+              echo "⚠️  $env was expected but its FE tests did not run (result: $result)"
+              complete=false
+            fi
+          }
+          check DEV "${{ needs.determine-envs.outputs.run_dev }}" "${{ needs.test-fe-dev.result }}"
+          check TEST "${{ needs.determine-envs.outputs.run_test }}" "${{ needs.test-fe-test.result }}"
+          check PROD "${{ needs.determine-envs.outputs.run_prod }}" "${{ needs.test-fe-prod.result }}"
+          if [ "$complete" = "true" ]; then
+            echo "✅ All expected environments ran - GitHub Pages will be updated"
+          else
+            echo "⏭️  Skipping GitHub Pages deployment; the report is still uploaded as an artifact"
+          fi
+          echo "complete=$complete" >> "$GITHUB_OUTPUT"
+
+      - name: Verify Report Before Deployment
+        if: always() && github.ref == 'refs/heads/main' && needs.determine-schedule-type.outputs.code-changed == 'true' && steps.env-coverage.outputs.complete == 'true'
         run: |
           echo "🔍 Verifying report structure before deployment..."
           echo ""
@@ -1669,7 +1706,7 @@ jobs:
           fi
 
       - name: Deploy to GitHub Pages
-        if: always() && github.ref == 'refs/heads/main' && needs.determine-schedule-type.outputs.code-changed == 'true'
+        if: always() && github.ref == 'refs/heads/main' && needs.determine-schedule-type.outputs.code-changed == 'true' && steps.env-coverage.outputs.complete == 'true'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

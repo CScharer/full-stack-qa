@@ -65,7 +65,7 @@ export class PlaywrightApiRequestUtility extends ApiRequestUtility {
       const response = await this.request.get(`${this.getBackendUrl()}${endpoint}`);
       if (response.ok()) {
         const data = await response.json();
-        return data.total || 0;
+        return data.pagination?.total ?? data.total ?? 0;
       }
     } catch (error) {
       console.warn(`Failed to get ${entityType} count:`, error);
@@ -120,6 +120,20 @@ export class PlaywrightApiRequestUtility extends ApiRequestUtility {
       this.verifyEntityCount('clients', expectedCounts.clients),
       this.verifyEntityCount('notes', expectedCounts.notes),
     ]);
+  }
+
+  /**
+   * Delete an entity by ID (used to clean up data a test created)
+   *
+   * @param entityType - The type of entity to delete
+   * @param id - The entity ID
+   */
+  async deleteEntity(entityType: 'applications' | 'companies' | 'contacts' | 'clients' | 'notes', id: number): Promise<void> {
+    const apiVersion = this.getEntityApiVersion(entityType);
+    const response = await this.request.delete(`${this.getBackendUrl()}/api/${apiVersion}/${entityType}/${id}`);
+    if (!response.ok() && response.status() !== 404) {
+      console.warn(`Failed to delete ${entityType} ${id}: ${response.status()} ${response.statusText()}`);
+    }
   }
 
   /**

@@ -1,6 +1,5 @@
 package com.cjs.qa.junit.tests;
 
-import java.net.URI;
 import java.time.Duration;
 import java.util.Locale;
 
@@ -9,9 +8,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.firefox.FirefoxOptions;
-import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
@@ -19,6 +15,7 @@ import org.testng.ITestResult;
 import org.testng.annotations.*;
 
 import com.cjs.qa.utilities.AllureHelper;
+import com.cjs.qa.utilities.GridBrowser;
 import com.cjs.qa.utilities.GuardedLogger;
 import com.cjs.qa.utilities.SeleniumGridConfig;
 
@@ -37,40 +34,16 @@ public class EnhancedGridTests {
 
   @BeforeMethod
   public void setUp() throws Exception {
-    String browser = System.getProperty("browser", "chrome");
-    currentBrowser = browser;
-    String gridUrl = SeleniumGridConfig.getGridUrl();
+    currentBrowser = GridBrowser.name();
 
     if (LOGGER.isInfoEnabled()) {
       LOGGER.info("\n========================================");
-      LOGGER.info("Test Browser: {}", browser.toUpperCase(Locale.ENGLISH));
-      LOGGER.info("Grid URL: {}", gridUrl);
+      LOGGER.info("Test Browser: {}", currentBrowser.toUpperCase(Locale.ENGLISH));
+      LOGGER.info("Grid URL: {}", SeleniumGridConfig.getGridUrl());
       LOGGER.info("========================================");
     }
 
-    // Check if headless mode is requested (default: true)
-    String headlessProperty = System.getProperty("headless", "true");
-    boolean isHeadless = !"false".equalsIgnoreCase(headlessProperty);
-
-    if ("firefox".equalsIgnoreCase(browser)) {
-      FirefoxOptions options = new FirefoxOptions();
-      if (isHeadless) {
-        options.addArguments("--headless");
-      }
-      driver = new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
-    } else {
-      // Default to Chrome
-      ChromeOptions options = new ChromeOptions();
-      if (isHeadless) {
-        options.addArguments("--headless");
-      }
-      options.addArguments("--no-sandbox");
-      options.addArguments("--disable-dev-shm-usage");
-      options.addArguments("--disable-gpu");
-      driver = new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
-    }
-
-    LOGGER.info("✅ Driver initialized in {} mode", isHeadless ? "headless" : "headed");
+    driver = GridBrowser.createDriver();
 
     driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));

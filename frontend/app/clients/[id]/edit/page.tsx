@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { useClient, useUpdateClient } from '@/lib/hooks/use-clients';
 import { Button } from '@/components/ui/Button';
@@ -9,8 +9,9 @@ import { Loading } from '@/components/ui/Loading';
 import { Error } from '@/components/ui/Error';
 import { ClientUpdate } from '@/lib/types/client';
 
-export default function EditClientPage({ params }: { params: { id: string } }) {
-  const clientId = parseInt(params.id);
+export default function EditClientPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const clientId = parseInt(id);
   const router = useRouter();
   const { data: client, isLoading, error, refetch } = useClient(clientId);
   const updateMutation = useUpdateClient();
@@ -49,7 +50,7 @@ export default function EditClientPage({ params }: { params: { id: string } }) {
     <div className="container py-3 py-md-4">
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3 mb-md-4 gap-2">
         <h1 className="h3 h-md-2 mb-0">Edit Client</h1>
-        <Button variant="secondary" onClick={() => router.back()} className="w-100 w-md-auto" data-qa={`client-edit-${params.id}-cancel-button`}>
+        <Button variant="secondary" onClick={() => router.back()} className="w-100 w-md-auto" data-qa={`client-edit-${id}-cancel-button`}>
           Cancel
         </Button>
       </div>
@@ -73,10 +74,10 @@ export default function EditClientPage({ params }: { params: { id: string } }) {
             />
 
             <div className="d-flex flex-column flex-sm-row gap-2">
-              <Button type="submit" disabled={updateMutation.isPending} className="w-100 w-sm-auto" data-qa={`client-edit-${params.id}-submit-button`}>
+              <Button type="submit" disabled={updateMutation.isPending} className="w-100 w-sm-auto" data-qa={`client-edit-${id}-submit-button`}>
                 {updateMutation.isPending ? 'Updating...' : 'Update Client'}
               </Button>
-              <Button type="button" variant="secondary" onClick={() => router.back()} className="w-100 w-sm-auto" data-qa={`client-edit-${params.id}-cancel-button-bottom`}>
+              <Button type="button" variant="secondary" onClick={() => router.back()} className="w-100 w-sm-auto" data-qa={`client-edit-${id}-cancel-button-bottom`}>
                 Cancel
               </Button>
             </div>

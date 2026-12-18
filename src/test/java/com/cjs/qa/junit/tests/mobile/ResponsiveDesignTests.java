@@ -15,12 +15,15 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.ITestResult;
+import org.testng.SkipException;
 import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import com.cjs.qa.utilities.AllureHelper;
+import com.cjs.qa.utilities.GridBrowser;
 import com.cjs.qa.utilities.GuardedLogger;
 
 import io.qameta.allure.Allure;
@@ -50,6 +53,14 @@ public class ResponsiveDesignTests {
           System.getenv("SELENIUM_REMOTE_URL") != null
               ? System.getenv("SELENIUM_REMOTE_URL")
               : "http://localhost:4444/wd/hub");
+
+  @BeforeClass
+  public void requireChrome() {
+    if (!GridBrowser.CHROME.equals(GridBrowser.name())) {
+      throw new SkipException(
+          "Chrome mobile emulation only; skipped for -Dbrowser=" + GridBrowser.name());
+    }
+  }
 
   @BeforeMethod
   public void setUp() {

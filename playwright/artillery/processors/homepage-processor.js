@@ -3,7 +3,7 @@
  * Uses Playwright to load the homepage and track Core Web Vitals
  * 
  * This processor can be extended to reuse existing Playwright page objects
- * from tests/integration/pages/HomePage.ts
+ * from tests/pages/HomePage.ts
  */
 
 const { chromium } = require('playwright');

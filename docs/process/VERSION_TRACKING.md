@@ -378,6 +378,7 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 | Python (setup-python) | 3.14 | 3.14 | [✅] | 2026-12-18 | `env-be.yml`, `env-fe.yml`, `env-fs.yml`, `dependency-submission.yml` |
 | actions/checkout | v7 | v7 | [✅] | 2026-12-18 | All workflows |
 | actions/setup-java | v6 | v6 | [✅] | 2026-12-18 | |
+| actions/cache | v6 | v6 | [✅] | 2026-12-18 | Maven repository cache (`ci.yml`, `env-fe.yml`, `env-be.yml`, `verify-formatting.yml`) |
 | actions/setup-node | v7 | v7 | [✅] | 2026-12-18 | |
 | actions/setup-python | v7 | v7 | [✅] | 2026-12-18 | |
 | actions/upload-artifact | v7 | v7 | [✅] | 2026-12-18 | |
@@ -393,7 +394,7 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 | selenium/hub | 4.55.0 | 4.55.0 | [✅] | 2026-12-18 | Pinned in compose + CI (`env-fe.yml`); Docker Hub latest **4.55.0** |
 | selenium/node-chrome | 4.55.0 | 4.55.0 | [✅] | 2026-12-18 | Keep aligned with hub / `pom.xml` |
 | selenium/node-firefox | 4.55.0 | 4.55.0 | [✅] | 2026-12-18 | Local compose.prod + CI |
-| selenium/node-edge | 4.55.0 | 4.55.0 | [✅] | 2026-12-18 | CI only (amd64); local ARM uses Chrome stand-in |
+| selenium/node-edge | 4.55.0 | 4.55.0 | [✅] | 2026-12-18 | amd64 only; local ARM runs it under emulation (`platform: linux/amd64`) |
 <!-- prettier-ignore-end -->
 
 **Note**: All Selenium Grid versions are managed via `selenium_version` in `.github/workflows/env-fe.yml` (default: `4.55.0`) and matching tags in `docker-compose*.yml`. Official **`selenium/*`** images are multi-arch (**amd64/arm64**) for hub/chrome/firefox — do not use unmaintained **`seleniarm/*:latest`**.

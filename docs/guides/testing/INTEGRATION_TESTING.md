@@ -179,15 +179,18 @@ npx playwright test --config=playwright.integration.config.ts tests/integration/
 playwright/
 ├── playwright.integration.config.ts    # Integration test configuration
 ├── tests/
-│   └── integration/
-│       ├── applications.spec.ts        # Applications CRUD tests
-│       ├── companies.spec.ts          # Companies navigation tests
-│       └── pages/                     # Page Object Models
-│           ├── HomePage.ts
-│           ├── ApplicationsPage.ts
-│           ├── ApplicationFormPage.ts
-│           └── ApplicationDetailPage.ts
+│   ├── integration/
+│   │   ├── applications.spec.ts        # Applications CRUD tests (create via the 2-step wizard)
+│   │   └── companies.spec.ts          # Companies navigation tests
+│   └── pages/                         # Page Object Models (shared with the other specs)
+│       ├── HomePage.ts
+│       ├── ApplicationsPage.ts
+│       ├── WizardStep1Page.ts
+│       ├── ApplicationFormPage.ts
+│       └── ApplicationDetailPage.ts
 ```
+
+Each applications test creates its own contact (Step 1 of the wizard) and application (Step 2), then deletes both through the API in `afterEach`, so the tests work against an empty database and leave no rows behind. The database files under `data/core/` are tracked in Git, so a local run still changes the dev database file; restore it with `git checkout data/core/` if you don't want to keep that change.
 
 ---
 
@@ -300,7 +303,7 @@ The HTML report is written to `playwright/playwright-report-integration/` and is
 
 ### 1. Create Page Object Model
 
-Create a new file in `playwright/tests/integration/pages/`:
+Create a new file in `playwright/tests/pages/` (or extend an existing page object there):
 
 ```typescript
 import { Page, Locator } from '@playwright/test';
@@ -326,7 +329,7 @@ Create a new file in `playwright/tests/integration/`:
 
 ```typescript
 import { test, expect } from '@playwright/test';
-import { MyPage } from './pages/MyPage';
+import { MyPage } from '../pages/MyPage';
 
 test.describe('My Feature Integration Tests', () => {
   test('should do something', async ({ page }) => {

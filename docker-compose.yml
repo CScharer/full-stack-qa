@@ -91,38 +91,39 @@ services:
       timeout: 5s
       retries: 5
 
-  # Firefox Node - Disabled until framework changes are complete
-  # firefox-node:
-  #   image: selenium/node-firefox:4.55.0
-  #   container_name: firefox-node
-  #   depends_on:
-  #     selenium-hub:
-  #       condition: service_healthy
-  #   environment:
-  #     - SE_EVENT_BUS_HOST=selenium-hub
-  #     - SE_EVENT_BUS_PUBLISH_PORT=4442
-  #     - SE_EVENT_BUS_SUBSCRIBE_PORT=4443
-  #     - SE_NODE_MAX_SESSIONS=5
-  #     - SE_NODE_SESSION_TIMEOUT=300
-  #     - SE_VNC_NO_PASSWORD=1
-  #     - SE_SCREEN_WIDTH=1920
-  #     - SE_SCREEN_HEIGHT=1080
-  #   ports:
-  #     - "5902:5900"      # VNC port for debugging
-  #     - "7902:7900"      # noVNC web interface
-  #   shm_size: 2gb
-  #   networks:
-  #     - selenium-grid
-  #   healthcheck:
-  #     test: ["CMD", "curl", "-f", "http://localhost:5555/status"]
-  #     interval: 10s
-  #     timeout: 5s
-  #     retries: 5
+  # Firefox Node - serves -Dbrowser=firefox (see GridBrowser)
+  firefox-node:
+    image: selenium/node-firefox:4.55.0
+    container_name: firefox-node
+    depends_on:
+      selenium-hub:
+        condition: service_healthy
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+      - SE_EVENT_BUS_PUBLISH_PORT=4442
+      - SE_EVENT_BUS_SUBSCRIBE_PORT=4443
+      - SE_NODE_MAX_SESSIONS=5
+      - SE_NODE_SESSION_TIMEOUT=300
+      - SE_VNC_NO_PASSWORD=1
+      - SE_SCREEN_WIDTH=1920
+      - SE_SCREEN_HEIGHT=1080
+    ports:
+      - "5902:5900"      # VNC port for debugging
+      - "7902:7900"      # noVNC web interface
+    shm_size: 2gb
+    networks:
+      - selenium-grid
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5555/status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
-  # Edge Node — selenium/node-edge:4.55.0 is amd64-only; use Chrome as a local stand-in on ARM.
-  # On amd64 CI, env-fe.yml uses selenium/node-edge:${selenium_version}.
+  # Edge Node — selenium/node-edge is amd64-only, so ARM Macs run it under Docker's amd64
+  # emulation (slower than Chrome or Firefox, but real Microsoft Edge).
   edge-node:
-    image: selenium/node-chrome:4.55.0
+    image: selenium/node-edge:4.55.0
+    platform: linux/amd64
     container_name: edge-node
     depends_on:
       selenium-hub:
@@ -161,8 +162,8 @@ services:
         condition: service_healthy
       chrome-node-2:
         condition: service_healthy
-      # firefox-node:  # Disabled until framework changes are complete
-      #   condition: service_healthy
+      firefox-node:
+        condition: service_healthy
       edge-node:
         condition: service_healthy
     environment:
@@ -247,8 +248,8 @@ volumes:
 
 # Usage:
 # 1. Start Selenium Grid only:
-#    docker-compose up -d selenium-hub chrome-node-1 chrome-node-2 edge-node
-#    # Note: firefox-node disabled until framework changes are complete
+#    docker-compose up -d selenium-hub chrome-node-1 chrome-node-2 firefox-node edge-node
+#    # Note: on ARM Macs edge-node runs under amd64 emulation (slower, but real Edge)
 #
 # 2. Run tests:
 #    docker-compose up tests
