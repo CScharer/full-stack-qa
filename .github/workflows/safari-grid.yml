@@ -1,0 +1,103 @@
+name: Safari Grid Tests
+
+# Safari runs in its own workflow so a GitHub macOS runner shortage cannot fail
+# the environment pipeline. Hosted macOS jobs that never acquire a runner are
+# cancelled after about 15 minutes; that cancellation is not covered by
+# continue-on-error. The Grid suites hit public sites, so this job does not
+# start the app services and does not need to run once per environment.
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  schedule:
+    - cron: '0 9 * * 0'
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  JAVA_VERSION: '25'
+  SELENIUM_VERSION: '4.55.0'
+  SE_HUB_PORT: '4444'
+
+jobs:
+  grid-tests-safari:
+    name: Grid Tests - safari
+    runs-on: macos-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
+
+      - name: Cache Selenium Server jar
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/selenium-server
+          key: selenium-server-${{ env.SELENIUM_VERSION }}
+
+      - name: Enable Safari remote automation
+        run: sudo safaridriver --enable
+
+      - name: Start Safari Grid (standalone)
+        env:
+          SELENIUM_VERSION: ${{ env.SELENIUM_VERSION }}
+        run: |
+          nohup ./scripts/services/start-safari-node.sh standalone > safari-grid.log 2>&1 &
+          ./scripts/ci/wait-for-grid.sh "http://localhost:${{ env.SE_HUB_PORT }}/wd/hub/status" 60
+
+      - name: Run Grid Tests
+        timeout-minutes: 10
+        env:
+          SELENIUM_REMOTE_URL: http://localhost:4444/wd/hub
+          BROWSER: safari
+          ENVIRONMENT: dev
+          BASE_URL: http://localhost:3003
+        run: |
+          echo "════════════════════════════════════════"
+          echo "🧭 Grid Tests - safari"
+          echo "════════════════════════════════════════"
+
+          ./scripts/ci/create-allure-env-properties.sh \
+            "dev" \
+            "safari" \
+            "${{ env.SE_HUB_PORT }}" \
+            "http://localhost:3003" \
+            "smoke" \
+            "Grid.Type=Selenium Grid (macOS safaridriver)"
+
+          # Passing safari makes run-maven-tests.sh run test classes one at a time
+          ./scripts/ci/run-maven-tests.sh \
+            "dev" \
+            "smoke" \
+            "1" \
+            "safari"
+
+      - name: Show Safari Grid log
+        if: failure()
+        run: tail -100 safari-grid.log || true
+
+      - name: Upload Grid Test Results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: grid-results-safari-dev
+          path: |
+            target/surefire-reports/
+            target/allure-results/
+          retention-days: 3
+          if-no-files-found: ignore

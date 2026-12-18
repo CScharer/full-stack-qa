@@ -17,6 +17,8 @@
   - `.github/workflows/env-fe.yml` (per-environment UI testing)
   - `.github/workflows/env-be.yml` (per-environment performance testing)
 
+**Safari Grid**: `.github/workflows/safari-grid.yml` runs on a macOS runner in parallel with the main pipeline. It is not part of the environment gates, so a GitHub macOS runner shortage cannot fail DEV, TEST, or PROD.
+
 **Note on Stability**: This pipeline uses standardized GitHub Action versions (`@v4` for checkout and artifacts, `@v5` for python) to ensure maximum reliability and compatibility with the GitHub artifact backend.
 
 **Note on Internal Routing**: Tests target the local runner (`localhost`). To avoid routing conflicts and ensure accurate targeting:
