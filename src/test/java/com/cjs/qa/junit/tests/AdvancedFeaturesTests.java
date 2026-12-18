@@ -1,11 +1,14 @@
 package com.cjs.qa.junit.tests;
 
 import java.time.Duration;
+import java.util.Locale;
 import java.util.Set;
 
 import org.apache.logging.log4j.LogManager;
 import org.openqa.selenium.*;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
@@ -227,13 +230,18 @@ public class AdvancedFeaturesTests {
     ensureDriver();
     LOGGER.info("\n>>> Test: Browser Navigation");
 
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+    // Not google.com: on return it pushes a "?zx=" history entry that discards the forward entry
     Allure.step("Navigate to first page");
-    driver.get("https://www.google.com");
+    driver.get("https://example.com");
+    waitForPage(wait, "example.com");
     String firstUrl = driver.getCurrentUrl();
     LOGGER.info("First URL: {}", firstUrl);
 
     Allure.step("Navigate to second page");
     driver.get("https://github.com");
+    waitForPage(wait, "github");
     String secondUrl = driver.getCurrentUrl();
     LOGGER.info("Second URL: {}", secondUrl);
 
@@ -242,12 +250,14 @@ public class AdvancedFeaturesTests {
 
     Allure.step("Navigate back");
     driver.navigate().back();
+    waitForPage(wait, "example.com");
     String backUrl = driver.getCurrentUrl();
     LOGGER.info("After back: {}", backUrl);
-    Assert.assertTrue(backUrl.contains("google"), "Should navigate back to Google");
+    Assert.assertTrue(backUrl.contains("example.com"), "Should navigate back to example.com");
 
     Allure.step("Navigate forward");
     driver.navigate().forward();
+    waitForPage(wait, "github");
     String forwardUrl = driver.getCurrentUrl();
     LOGGER.info("After forward: {}", forwardUrl);
     Assert.assertTrue(forwardUrl.contains("github"), "Should navigate forward to GitHub");
@@ -260,6 +270,18 @@ public class AdvancedFeaturesTests {
     // AllureHelper.captureScreenshot(driver, "After-Refresh");
 
     LOGGER.info("✅ Browser navigation successful");
+  }
+
+  /**
+   * Safari returns from get()/back()/forward() while the page is still loading; a history traversal
+   * issued then is dropped, so wait for the URL and a fully loaded document.
+   */
+  private void waitForPage(WebDriverWait wait, String urlFragment) {
+    wait.until(ExpectedConditions.urlContains(urlFragment));
+    wait.until(
+        (d) ->
+            "complete"
+                .equals(((JavascriptExecutor) d).executeScript("return document.readyState")));
   }
 
   @Test(priority = 6)
@@ -293,7 +315,8 @@ public class AdvancedFeaturesTests {
     // AllureHelper.captureScreenshot(driver, "Element-Properties");
 
     Allure.step("Verify properties");
-    Assert.assertEquals(tagName, "textarea", "Should be textarea element");
+    // Safari reports the uppercase DOM tagName; Chrome, Firefox, and Edge report lowercase
+    Assert.assertEquals(tagName.toLowerCase(Locale.ROOT), "textarea", "Should be textarea element");
     Assert.assertEquals(nameAttr, "q", "Name should be 'q'");
 
     LOGGER.info("✅ Element properties retrieved successfully");

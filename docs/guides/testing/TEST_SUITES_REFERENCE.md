@@ -542,7 +542,7 @@ Every suite uses the Surefire setting below. Classes in a suite run in parallel;
 
 3. **Timeout Issues**: The smoke test suite takes ~250 seconds (4.17 minutes) with a 5-minute timeout, leaving minimal buffer for cleanup.
 
-4. **Grid Tests Matrix**: The `grid-tests` job uses a matrix strategy to run tests across multiple browsers (chrome, firefox, edge) in parallel. Each job passes `-Dbrowser`, so its tests really run in that browser (the two Chrome-only mobile classes are skipped on the firefox and edge jobs).
+4. **Grid Tests Matrix**: The `grid-tests` job uses a matrix strategy to run tests across multiple browsers (chrome, firefox, edge) in parallel. Each job passes `-Dbrowser`, so its tests really run in that browser (the two Chrome-only mobile classes are skipped on the firefox and edge jobs). Safari runs in a separate `grid-tests-safari` job on a macOS runner, because it needs Apple's `safaridriver` and has no Docker image. That job starts a Safari-only Grid with `scripts/services/start-safari-node.sh standalone` and runs the same suite one test class at a time (`-Dsurefire.parallel=none`), since Safari allows one session at a time. `PageObjectGeneratorBrowserTest` is skipped there because it always requests Chrome. Turn the job off with the `enable_safari_grid_tests` input.
 
 5. **Planned: Dynamic Configuration**: Workflow inputs for timeout and parallel execution will be added to `.github/workflows/env-fe.yml` to allow dynamic configuration without modifying workflow files. This will enable:
    - Per-run timeout adjustments

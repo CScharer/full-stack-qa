@@ -365,7 +365,7 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 | -- | -- | -- | -- | -- | -- |
 | Node.js | 26 (NodeSource) | 26 LTS | [✅] | 2026-12-18 | `setup_26.x` in runtime stage and Allure CLI install scripts |
 | npm (global) | latest | latest | [✅] | 2026-12-18 | `npm@latest` (Node 26 satisfies npm 12+) |
-| Runtime base | eclipse-temurin:25-jre | 25 JRE | [✅] | 2026-12-18 | Multi-stage; build uses `maven:3.10.3-eclipse-temurin-25` |
+| Runtime base | eclipse-temurin:25-jdk | 25 JDK | [✅] | 2026-12-18 | Multi-stage; build uses `maven:3.10.3-eclipse-temurin-25`. JDK (not JRE) because `./mvnw test` recompiles in the container |
 <!-- prettier-ignore-end -->
 
 ### CI Runtimes and GitHub Actions

@@ -67,6 +67,10 @@ on:
         description: 'Enable Grid Tests'
         type: boolean
         default: true
+      enable_safari_grid_tests:
+        description: 'Enable Safari Grid Tests (macOS runner; also requires enable_grid_tests)'
+        type: boolean
+        default: true
       enable_mobile_tests:
         description: 'Enable Mobile Browser Tests'
         type: boolean
@@ -109,6 +113,10 @@ on:
         description: 'Timeout in minutes for Grid Tests'
         type: number
         default: 5
+      safari_grid_tests_timeout_minutes:
+        description: 'Timeout in minutes for Safari Grid Tests (single-threaded, so slower)'
+        type: number
+        default: 10
       mobile_tests_timeout_minutes:
         description: 'Timeout in minutes for Mobile Browser Tests'
         type: number
@@ -496,6 +504,99 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: grid-results-${{ matrix.browser }}-${{ inputs.environment }}
+          path: |
+            target/surefire-reports/
+            target/allure-results/
+          retention-days: 3
+          if-no-files-found: ignore
+
+  grid-tests-safari:
+    name: Grid Tests - safari (${{ inputs.environment }})
+    # Safari has no Selenium Docker image; it runs through macOS safaridriver on a Safari-only
+    # standalone Grid. The Grid suites test public sites, so no backend/frontend services are needed.
+    runs-on: macos-latest
+    if: inputs.enable_grid_tests == true && inputs.enable_safari_grid_tests == true
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ inputs.java_version || '25' }}
+          distribution: 'temurin'
+
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
+
+      - name: Cache Selenium Server jar
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/selenium-server
+          key: selenium-server-${{ inputs.selenium_version || '4.55.0' }}
+
+      - name: Download compiled classes from build-and-compile job
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: compiled-classes
+          path: pre-compiled-classes
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable Safari remote automation
+        run: sudo safaridriver --enable
+
+      - name: Start Safari Grid (standalone)
+        env:
+          SELENIUM_VERSION: ${{ inputs.selenium_version || '4.55.0' }}
+        run: |
+          nohup ./scripts/services/start-safari-node.sh standalone > safari-grid.log 2>&1 &
+          ./scripts/ci/wait-for-grid.sh "http://localhost:${{ inputs.se_hub_port }}/wd/hub/status" 60
+
+      - name: Run Grid Tests
+        timeout-minutes: ${{ inputs.safari_grid_tests_timeout_minutes || 10 }}
+        env:
+          SELENIUM_REMOTE_URL: http://localhost:${{ inputs.se_hub_port }}/wd/hub
+          BROWSER: safari
+          ENVIRONMENT: ${{ inputs.environment }}
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          echo "════════════════════════════════════════"
+          echo "🧭 Grid Tests - safari - ${{ inputs.environment }}"
+          echo "════════════════════════════════════════"
+          # Same suite mapping as grid-tests (test_suite=all -> smoke)
+          GRID_SUITE="${{ inputs.test_suite == 'all' && 'smoke' || inputs.test_suite }}"
+          echo "Grid suite: ${GRID_SUITE} (from test_suite=${{ inputs.test_suite }})"
+
+          ./scripts/ci/create-allure-env-properties.sh \
+            "${{ inputs.environment }}" \
+            "safari" \
+            "${{ inputs.se_hub_port }}" \
+            "${{ inputs.base_url }}" \
+            "${{ inputs.test_suite }}" \
+            "Grid.Type=Selenium Grid (macOS safaridriver)"
+
+          # Passing safari makes run-maven-tests.sh run test classes one at a time
+          ./scripts/ci/run-maven-tests.sh \
+            "${{ inputs.environment }}" \
+            "${GRID_SUITE}" \
+            "${{ inputs.test_retry_count || 1 }}" \
+            "safari"
+
+      - name: Show Safari Grid log
+        if: failure()
+        run: tail -100 safari-grid.log || true
+
+      - name: Upload Grid Test Results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: grid-results-safari-${{ inputs.environment }}
           path: |
             target/surefire-reports/
             target/allure-results/
@@ -1325,7 +1426,7 @@ jobs:
   environment-allure-report:
     name: Allure Report (${{ inputs.environment }})
     runs-on: ubuntu-latest
-    needs: [smoke-tests, grid-tests, mobile-browser-tests, responsive-design-tests, cypress-tests, playwright-tests, robot-tests, selenide-tests, vibium-tests]  # Wait for ALL tests
+    needs: [smoke-tests, grid-tests, grid-tests-safari, mobile-browser-tests, responsive-design-tests, cypress-tests, playwright-tests, robot-tests, selenide-tests, vibium-tests]  # Wait for ALL tests
     if: always()
 
     steps:
@@ -1393,7 +1494,7 @@ jobs:
   environment-test-summary:
     name: Test Summary (${{ inputs.environment }})
     runs-on: ubuntu-latest
-    needs: [smoke-tests, grid-tests, mobile-browser-tests, responsive-design-tests, cypress-tests, playwright-tests, robot-tests, selenide-tests, vibium-tests]  # Wait for ALL tests (Groups 3 + 4)
+    needs: [smoke-tests, grid-tests, grid-tests-safari, mobile-browser-tests, responsive-design-tests, cypress-tests, playwright-tests, robot-tests, selenide-tests, vibium-tests]  # Wait for ALL tests (Groups 3 + 4)
     if: always()
 
     steps:

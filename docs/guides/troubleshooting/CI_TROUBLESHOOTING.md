@@ -369,8 +369,10 @@ Failed to collect dependencies
 **D) Maven Central rate limit (HTTP 429)**
 ```
 GET request to https://repo.maven.apache.org/... failed (attempt 1 of 7) due to status 429
+wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.3/apache-maven-3.10.3-bin.zip
 ```
-Maven Central throttles bursts of downloads, which happen when many parallel jobs start with an empty cache (for example after a dependency bump). Two settings reduce this:
+Maven Central throttles bursts of downloads, which happen when many parallel jobs start with an empty cache (for example after a dependency bump). Three settings reduce this:
+- `scripts/ci/run-maven-tests.sh` runs `./mvnw --version` up to 5 times (20–80 s apart) before the tests, because `mvnw` downloads the Maven distribution itself with a single `wget` and no retry (the second error above).
 - `.mvn/maven.config` raises the resolver's retry budget (`aether.transport.http.retryHandler.count=6`, `interval=10000`, about 3.5 minutes of back-off). Maven 3.10 uses Resolver 2, so the older `aether.connector.http.*` names are ignored.
 - The workflows cache `~/.m2/repository` with `actions/cache` and `restore-keys: maven-<os>-`, so a changed `pom.xml` starts from the previous cache and downloads only what changed. (`setup-java`'s `cache: maven` only restores on an exact `pom.xml` hash match.)
 

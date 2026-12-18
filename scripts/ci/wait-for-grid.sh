@@ -49,9 +49,9 @@ TIMEOUT=${2:-5}
 SKIP_VERSION_CHECK=${SKIP_VERSION_CHECK:-"false"}
 SELENIUM_VERSION=${SELENIUM_VERSION:-""}
 
-# Get script directory to find wait-for-service.sh
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-WAIT_SCRIPT="${SCRIPT_DIR}/scripts/ci/wait-for-service.sh"
+# Find wait-for-service.sh next to this script (the fallback below needs GNU timeout, which macOS lacks)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WAIT_SCRIPT="${SCRIPT_DIR}/wait-for-service.sh"
 
 # Colors for output
 GREEN='\033[0;32m'

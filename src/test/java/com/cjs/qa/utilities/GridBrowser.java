@@ -10,15 +10,21 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.safari.SafariOptions;
 
 /**
  * Creates Selenium Grid sessions for the browser selected with {@code -Dbrowser}.
  *
  * <ul>
- *   <li>{@code -Dbrowser}: {@code chrome} (default), {@code firefox}, or {@code edge}. The CI
- *       {@code grid-tests} matrix passes one per job.
- *   <li>{@code -Dheadless}: {@code true} (default) or {@code false}.
+ *   <li>{@code -Dbrowser}: {@code chrome} (default), {@code firefox}, {@code edge}, or {@code
+ *       safari}. The CI {@code grid-tests} matrix passes one per job; Safari runs in its own macOS
+ *       job.
+ *   <li>{@code -Dheadless}: {@code true} (default) or {@code false}. Safari has no headless mode
+ *       and always opens a window.
  * </ul>
+ *
+ * <p>Safari only runs on macOS through {@code safaridriver}, one session at a time; see {@code
+ * scripts/services/start-safari-node.sh}.
  *
  * <p>An unknown browser name fails instead of falling back to Chrome, so a typo cannot make a
  * Firefox or Edge job silently run Chrome.
@@ -32,13 +38,15 @@ public final class GridBrowser {
   public static final String CHROME = "chrome";
   public static final String FIREFOX = "firefox";
   public static final String EDGE = "edge";
+  public static final String SAFARI = "safari";
 
   private GridBrowser() {
     // Utility class - do not instantiate
   }
 
   /**
-   * @return the requested browser, lower case: {@code chrome}, {@code firefox}, or {@code edge}
+   * @return the requested browser, lower case: {@code chrome}, {@code firefox}, {@code edge}, or
+   *     {@code safari}
    * @throws IllegalArgumentException if {@code -Dbrowser} names any other browser
    */
   public static String name() {
@@ -47,18 +55,26 @@ public final class GridBrowser {
     if (browser.isEmpty()) {
       return CHROME;
     }
-    if (!CHROME.equals(browser) && !FIREFOX.equals(browser) && !EDGE.equals(browser)) {
+    if (!CHROME.equals(browser)
+        && !FIREFOX.equals(browser)
+        && !EDGE.equals(browser)
+        && !SAFARI.equals(browser)) {
       throw new IllegalArgumentException(
-          "Unsupported -D" + BROWSER_PROPERTY + "=" + browser + " (use chrome, firefox, or edge)");
+          "Unsupported -D"
+              + BROWSER_PROPERTY
+              + "="
+              + browser
+              + " (use chrome, firefox, edge, or safari)");
     }
     return browser;
   }
 
   /**
-   * @return {@code true} unless {@code -Dheadless=false}
+   * @return {@code true} unless {@code -Dheadless=false}; always {@code false} for Safari
    */
   public static boolean isHeadless() {
-    return !"false".equalsIgnoreCase(System.getProperty("headless", "true"));
+    return !SAFARI.equals(name())
+        && !"false".equalsIgnoreCase(System.getProperty("headless", "true"));
   }
 
   /**
@@ -80,6 +96,8 @@ public final class GridBrowser {
         }
         edge.addArguments("--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu");
         return edge;
+      case SAFARI:
+        return new SafariOptions();
       default:
         ChromeOptions chrome = new ChromeOptions();
         if (headless) {

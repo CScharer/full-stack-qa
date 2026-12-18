@@ -12,7 +12,8 @@
 #   SUITE           Suite class or short name (e.g., SmokeSuite, smoke, mobile-browser).
 #                   Old names such as testng-smoke-suite.xml are still accepted.
 #   RETRY_COUNT     Number of retries for failed tests (default: 1)
-#   BROWSER         Browser name for browser-specific tests (optional: chrome, firefox, edge)
+#   BROWSER         Browser name for browser-specific tests (optional: chrome, firefox, edge, safari;
+#                   safari also sets -Dsurefire.parallel=none)
 #   ADDITIONAL_ARGS Additional Maven arguments (optional, passed directly to Maven)
 #
 # Examples:
@@ -178,6 +179,10 @@ MAVEN_CMD="$MAVEN_CMD -Djmeter.skip=true"
 if [ -n "$BROWSER" ]; then
   MAVEN_CMD="$MAVEN_CMD -Dbrowser=$BROWSER"
 fi
+# safaridriver allows only one session per Mac, so Safari runs test classes one at a time
+if [ "$BROWSER" = "safari" ]; then
+  MAVEN_CMD="$MAVEN_CMD -Dsurefire.parallel=none"
+fi
 
 # Add additional arguments if provided
 if [ -n "$ADDITIONAL_ARGS" ]; then
@@ -194,6 +199,21 @@ echo "   Retry Count: $RETRY_COUNT"
 echo "   Optimizations: Checkstyle skipped (already run in code-quality-analysis job)"
 echo "   Suite scoping: -Dtest=$SUITE_CLASS (only the classes the suite selects)"
 echo ""
+
+# mvnw downloads the Maven distribution with a single wget/curl and no retry, so a Maven Central
+# 429 fails the job before any test runs (.mvn/maven.config retries only cover artifact downloads)
+for attempt in 1 2 3 4 5; do
+  if ./mvnw -q --version >/dev/null 2>&1; then
+    break
+  fi
+  if [ "$attempt" -eq 5 ]; then
+    echo "❌ Could not download Maven through ./mvnw after 5 attempts"
+    exit 1
+  fi
+  delay=$((attempt * 20))
+  echo "⚠️  ./mvnw could not download Maven (attempt $attempt/5); retrying in ${delay}s..."
+  sleep "$delay"
+done
 
 eval $MAVEN_CMD
 

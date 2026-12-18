@@ -899,6 +899,10 @@ TestNG runs on the JUnit Platform (Surefire 3.7+), and `allure-junit-platform` w
 
 JUnit Jupiter results are not changed.
 
+#### Report Tree Grouping
+
+`allure.config.ts` (and the matching `allure.config.js`) sets the Awesome report's `groupBy` to `parentSuite`, `suite`, `subSuite`. Without it, Allure 3 builds the tree from each result's `titlePath`, which Allure Java 3.x sets to package, class, and method, so every Java suite (Smoke, Grid, Mobile, Responsive, Selenide) was buried under `com > cjs > qa` instead of appearing as its own top-level suite next to Playwright, Cypress, and the other frameworks.
+
 #### Framework Test Conversion
 
 Frontend framework test results are converted to Allure format:

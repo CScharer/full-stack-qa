@@ -27,7 +27,7 @@ This document explains why tests might pass in Docker but fail in the CI/CD pipe
 ### 2. **Operating System & Architecture**
 
 #### Docker Environment
-- **Base Image**: `eclipse-temurin:25-jre` runtime (build stage: `maven:3.10.3-eclipse-temurin-25`)
+- **Base Image**: `eclipse-temurin:25-jdk` runtime (a JDK, because `./mvnw test` recompiles in the container) (build stage: `maven:3.10.3-eclipse-temurin-25`)
 - **Architecture**: ARM64 (Apple Silicon) or x86_64
 - **Selenium Images**: Pinned **`selenium/*:4.55.0`** (official multi-arch hub/chrome/firefox; matches `pom.xml`)
 - **OS Version**: Debian (varies by base image)
