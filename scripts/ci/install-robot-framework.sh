@@ -32,12 +32,14 @@
 #   - Exit code: 0 on success, non-zero on failure
 #
 # Notes:
-#   - Used in CI/CD pipeline to install Robot Framework
-#   - Installs Robot Framework and SeleniumLibrary
+#   - Used in CI/CD pipeline to install Robot Framework, and locally by
+#     scripts/tests/frameworks/run-api-tests.sh when Robot Framework is missing
+#   - Installs Robot Framework, SeleniumLibrary, and RequestsLibrary
 #   - Verifies installation after completion
 #   - Fails if Python is not available
+#   - A Homebrew or system Python may refuse pip installs (PEP 668); use a virtual environment
 #
-# Last Updated: January 2026
+# Last Updated: December 2026
 
 set -e
 
@@ -72,10 +74,12 @@ echo "🧪 Testing imports..."
   exit 1
 }
 
-# Set Python path for Maven plugin (if needed)
-echo "PYTHON_EXE=$PYTHON_EXE" >> "$GITHUB_ENV"
-
 echo "✅ Robot Framework installation complete!"
 echo "   Python executable: $PYTHON_EXE"
-echo "   Python executable set in GITHUB_ENV: $PYTHON_EXE"
+
+# GITHUB_ENV only exists in GitHub Actions; local runs (e.g. run-api-tests.sh) skip this.
+if [ -n "${GITHUB_ENV:-}" ]; then
+  echo "PYTHON_EXE=$PYTHON_EXE" >> "$GITHUB_ENV"
+  echo "   Python executable set in GITHUB_ENV: $PYTHON_EXE"
+fi
 

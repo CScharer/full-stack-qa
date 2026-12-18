@@ -10,7 +10,7 @@
 #
 # Description:
 #   This script starts a lightweight Selenium Grid (hub + 1 Chrome node),
-#   runs the smoke test suite (testng-smoke-suite.xml), and stops the Grid.
+#   runs the smoke test suite (SmokeSuite), and stops the Grid.
 #   Expected execution time: < 2 minutes
 #
 # Examples:
@@ -67,13 +67,13 @@ echo ""
 
 # Run smoke tests
 echo "🧪 Running smoke tests..."
-echo "Test suite: testng-smoke-suite.xml"
+echo "Test suite: SmokeSuite"
 echo "Expected time: < 2 minutes"
 echo ""
 
 START_TIME=$(date +%s)
 
-docker-compose run --rm tests -DsuiteXmlFile=testng-smoke-suite.xml
+docker-compose run --rm tests -Dtest=SmokeSuite
 
 TEST_EXIT=$?
 END_TIME=$(date +%s)

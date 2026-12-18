@@ -103,11 +103,11 @@ run_test_suite() {
 
 # 1. Selenium/Java Tests (Smoke Tests)
 run_test_suite "Selenium Smoke Tests" \
-    "docker-compose run --rm tests -DsuiteXmlFile=testng-smoke-suite.xml"
+    "docker-compose run --rm tests -Dtest=SmokeSuite"
 
 # 2. Selenium/Java Tests (Grid Tests)
 run_test_suite "Selenium Grid Tests" \
-    "docker-compose run --rm tests -DsuiteXmlFile=testng-ci-suite.xml"
+    "docker-compose run --rm tests -Dtest=CiSuite"
 
 # 3. Cypress Tests
 run_test_suite "Cypress Tests" \

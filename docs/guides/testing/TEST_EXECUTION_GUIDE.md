@@ -33,31 +33,31 @@ This document clarifies which tests run where and how to execute different test 
 ```
 Build & Compile
   ↓
-Smoke Tests (5 tests) ← testng-smoke-suite.xml
-  ├─ SmokeTests.java ONLY
-  └─ Fast critical path check
+Smoke Tests (13 tests) ← SmokeSuite
+  ├─ SmokeTests.java (5)
+  ├─ SecretManagerSmokeTest.java (3, skipped without Google Cloud credentials)
+  └─ PageObjectGeneratorBrowserTest.java (5)
   ↓
-Grid Tests - Chrome (11 tests) ← testng-ci-suite.xml
-  ├─ SimpleGridTest.java (3)
-  └─ EnhancedGridTests.java (8)
+Grid Tests - chrome / firefox / edge ← SmokeSuite by default
+  └─ CiSuite (SimpleGridTest + EnhancedGridTests, 11) when test_suite=ci
+  └─ ExtendedSuite (50) when test_suite=extended
   ↓
-Grid Tests - Firefox (11 tests) ← testng-ci-suite.xml
-  ├─ SimpleGridTest.java (3)
-  └─ EnhancedGridTests.java (8)
+Mobile Browser (8) ← MobileBrowserSuite · Responsive (12) ← ResponsiveSuite · Selenide (2) ← SelenideSuite
   ↓
 Code Quality Checks
   ↓
 Allure Report Generation
 ```
 
-**Total in CI/CD:** 16 UI tests (not 46!)
+**Default run per environment:** Smoke (13) + Grid ×3 browsers (13 each) + Mobile Browser (8) + Responsive (12) + Selenide (2).
 
-### **What Does NOT Run in CI/CD:**
+### **What Does NOT Run in CI/CD by Default:**
 
-**Extended UI Tests (30 tests):**
-- ❌ DataDrivenTests (19 tests)
-- ❌ NegativeTests (7 tests)
-- ❌ AdvancedFeaturesTests (7 tests)
+**Extended UI Tests (50 tests, `ExtendedSuite`)** run only when `test_suite=extended`:
+- DataDrivenTests (16 tests)
+- NegativeTests (7 tests)
+- AdvancedFeaturesTests (7 tests)
+- MobileBrowserTests and ResponsiveDesignTests (20 tests, which also run in their own jobs)
 
 **API Tests (31 tests):**
 - ❌ BasicApiTests
@@ -91,7 +91,7 @@ Allure Report Generation
 
 ```bash
 docker-compose up -d selenium-hub chrome-node-1
-docker-compose run --rm tests -DsuiteXmlFile=testng-ci-suite.xml
+docker-compose run --rm tests -Dtest=CiSuite
 docker-compose down
 ```
 
@@ -106,15 +106,17 @@ docker-compose down
 
 ```bash
 docker-compose up -d selenium-hub chrome-node-1
-docker-compose run --rm tests -DsuiteXmlFile=testng-extended-suite.xml
+docker-compose run --rm tests -Dtest=ExtendedSuite
 docker-compose down
 ```
 
 **Runs:**
-- DataDrivenTests (19 tests)
+- DataDrivenTests (16 tests)
 - NegativeTests (7 tests)
 - AdvancedFeaturesTests (7 tests)
-- **Total: 30+ tests**
+- MobileBrowserTests (8 tests)
+- ResponsiveDesignTests (12 tests)
+- **Total: 50 tests**
 
 **⚠️  Warning:** Some tests may fail due to:
 - Bot detection (external sites)
@@ -124,20 +126,18 @@ docker-compose down
 
 ---
 
-### **API Tests Only (Super Fast - 30-40 sec)**
+### **API Tests Only (Super Fast - about 10 sec)**
 
 ```bash
 ./scripts/tests/frameworks/run-api-tests.sh
 ```
 
 **Runs:**
-- BasicApiTests (7 tests)
-- CrudApiTests (7 tests)
-- ApiDataDrivenTests (10 tests)
-- JsonValidationTests (7 tests)
-- **Total: 31 tests**
+- `ApiSuite` (every class in `com.cjs.qa.junit.tests.api`): APIContractTests (3 template tests; their REST Assured calls are commented out)
+- `src/test/robot/APITests.robot` (3 tests against JSONPlaceholder)
+- **Total: 6 tests**
 
-**Requires:** Nothing! No Grid, no Docker
+**Requires:** Java and Python 3 with pip. If `robotframework` or `robotframework-requests` is missing, the script installs them with `./scripts/ci/install-robot-framework.sh`. If pip refuses (an externally managed Python such as Homebrew's), run `python3 -m venv .venv && source .venv/bin/activate` and re-run; the script then fails rather than skipping the Robot tests. No Grid, no Docker.
 **Just:** Network access to jsonplaceholder.typicode.com
 
 ---
@@ -151,8 +151,8 @@ docker-compose up -d
 # Run everything
 ./mvnw test
 
-# Or specific combinations
-./mvnw test -DsuiteXmlFile=testng-smoke-suite.xml,testng-ci-suite.xml,testng-api-suite.xml
+# Or specific suites
+./mvnw test -Dtest=SmokeSuite,CiSuite
 
 # Stop Grid
 docker-compose down
@@ -162,16 +162,22 @@ docker-compose down
 
 ---
 
-## 📊 Test Suite Files
+## 📊 Test Suites
+
+Suites are JUnit Platform classes in `src/test/java/com/cjs/qa/suites/` (Surefire 3.6+ no longer runs TestNG suite XML files). Run one with `./mvnw test -Dtest=<Suite>` or `./scripts/ci/run-maven-tests.sh dev <Suite>`.
 
 <!-- prettier-ignore-start -->
-| Suite File | Tests Included | Count | Purpose |
+| Suite | Tests Included | Count | Purpose |
 | -- | -- | -- | -- |
-| `testng-smoke-suite.xml` | SmokeTests | 5 | Fast critical path |
-| `testng-ci-suite.xml` | SimpleGridTest, EnhancedGridTests | 11 | CI/CD Grid tests |
-| `testng-grid-suite.xml` | SimpleGridTest, EnhancedGridTests (multi-browser) | 22 | Parallel multi-browser |
-| `testng-extended-suite.xml` | DataDrivenTests, NegativeTests, AdvancedFeaturesTests | 30+ | Comprehensive coverage |
-| `testng-api-suite.xml` | All API tests | 31 | REST API testing |
+| `SmokeSuite` | SmokeTests, SecretManagerSmokeTest, PageObjectGeneratorBrowserTest | 13 | Fast critical path |
+| `CiSuite` | SimpleGridTest, EnhancedGridTests | 11 | CI/CD Grid tests |
+| `GridSuite` | EnhancedGridTests, SimpleGridTest (browser from `-Dbrowser`) | 11 | Grid checks |
+| `ExtendedSuite` | DataDrivenTests, NegativeTests, AdvancedFeaturesTests, MobileBrowserTests, ResponsiveDesignTests | 50 | Comprehensive coverage |
+| `MobileSuite` | MobileBrowserTests, ResponsiveDesignTests | 20 | Mobile and responsive |
+| `MobileBrowserSuite` | MobileBrowserTests | 8 | Mobile emulation |
+| `ResponsiveSuite` | ResponsiveDesignTests | 12 | Responsive layouts |
+| `SelenideSuite` | HomePageTests | 2 | Selenide against the app |
+| `ApiSuite` | every class in `com.cjs.qa.junit.tests.api` (APIContractTests) | 3 | API tests, no Grid or Docker |
 <!-- prettier-ignore-end -->
 
 ---
@@ -180,7 +186,7 @@ docker-compose down
 
 ### **Before Committing:**
 ```bash
-# Step 1: Quick API check (40 seconds)
+# Step 1: Quick API check (about 10 seconds)
 ./scripts/tests/frameworks/run-api-tests.sh
 
 # Step 2: Quick UI smoke test (2 minutes)
@@ -193,8 +199,7 @@ docker-compose down
 ```bash
 # Full test suite
 docker-compose up -d
-./mvnw test -DsuiteXmlFile=testng-api-suite.xml
-docker-compose run --rm tests -DsuiteXmlFile=testng-extended-suite.xml
+docker-compose run --rm tests -Dtest=ExtendedSuite
 docker-compose down
 ```
 
@@ -215,17 +220,16 @@ Every push to main:
 
 **Check which test suite is running:**
 ```bash
-# If it says "Run Smoke Tests" → testng-smoke-suite.xml
-#   Should only run SmokeTests.java (5 tests)
+# If it says "Run Smoke Tests" → SmokeSuite
+#   Should only run SmokeTests, SecretManagerSmokeTest, PageObjectGeneratorBrowserTest (13 tests)
 
-# If it says "Run Grid Tests" → testng-ci-suite.xml
-#   Should only run SimpleGridTest + EnhancedGridTests (11 tests)
+# If it says "Run Grid Tests" → SmokeSuite, or CiSuite / ExtendedSuite from test_suite
 ```
 
-**If extended tests are running unexpectedly:**
-- Verify suite XML file being used
-- Check for test discovery issues
-- Look at Maven Surefire includes/excludes
+**If extra tests are running unexpectedly:**
+- Check the log line `Suite: <Name>Suite` from `run-maven-tests.sh`
+- Confirm Maven got `-Dtest=<Name>Suite`
+- See [Surefire Suite Scoping](../infrastructure/SUREFIRE_SUITE_SCOPING.md)
 
 ### **"Grid not ready"**
 
@@ -256,7 +260,7 @@ curl http://localhost:4444/wd/hub/status | jq '.'
 <!-- prettier-ignore-start -->
 | Test Suite | Time | Tests |
 | -- | -- | -- |
-| API Tests | 30-40 sec | 31 |
+| API Tests | about 10 sec | 6 |
 | Smoke Tests | 2-3 min | 5 |
 | CI Grid Tests | 5-8 min | 11 |
 | Extended Tests | 10-15 min | 30 |
@@ -269,14 +273,14 @@ curl http://localhost:4444/wd/hub/status | jq '.'
 
 **Fast Feedback (< 3 min):**
 ```bash
-./scripts/tests/frameworks/run-api-tests.sh        # 40 sec
+./scripts/tests/frameworks/run-api-tests.sh        # 10 sec
 ./scripts/tests/run-smoke-tests.sh      # 2 min
 ```
 
 **Standard Testing (< 10 min):**
 ```bash
 ./scripts/tests/frameworks/run-api-tests.sh
-docker-compose run --rm tests -DsuiteXmlFile=testng-ci-suite.xml
+docker-compose run --rm tests -Dtest=CiSuite
 ```
 
 **Comprehensive (20+ min):**

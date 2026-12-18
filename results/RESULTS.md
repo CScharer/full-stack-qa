@@ -10,7 +10,7 @@ That run is the baseline for “expected pipeline behavior.” The same jobs and
 
 **FE test jobs that ran (per environment DEV / TEST / PROD):**
 
-- **Smoke Tests** — Maven via `run-maven-tests.sh` with `testng-smoke-suite.xml` (~4 min each)
+- **Smoke Tests** — Maven via `run-maven-tests.sh` with `SmokeSuite` (~4 min each)
 - **Grid Tests** — matrix (chrome, firefox, edge)
 - **Mobile Browser Tests** (~4 min)
 - **Responsive Design Tests** (~4 min)
@@ -21,7 +21,8 @@ That run is the baseline for “expected pipeline behavior.” The same jobs and
 - **Vibium Tests** (~1 min)
 
 **Maven / Smoke Tests:**  
-`run-maven-tests.sh` calls `./mvnw -ntp test -Dsurefire.suiteXmlFiles=<suite> -Dsurefire.excludes=**/* …`.  
-`-Dsurefire.suiteXmlFiles` scopes the **TestNG** provider to that suite. `-Dsurefire.excludes=**/*` blocks the **JUnit Platform** provider from also discovering unrelated tests under `src/test/java/com/cjs/qa` (utilities, gt, Atlassian, etc.). Surefire ignores includes/excludes for TestNG when a suite XML is set, so the suite classes still run.  
+`run-maven-tests.sh` calls `./mvnw -ntp test -Dtest=<Name>Suite …`.  
+Since Surefire 3.6, one JUnit Platform provider runs TestNG and JUnit tests, and TestNG suite XML files are not supported. Each suite is a `@Suite` class in `com.cjs.qa.suites`; `-Dtest` limits the run to that suite, so unrelated tests under `src/test/java/com/cjs/qa` (utilities, gt, Atlassian, etc.) are not discovered.  
+Since 2026-12-18 the Smoke and Grid jobs run real tests again. Before that, their suite XMLs had every class commented out, so they passed with 0 tests.  
 
 **Do not skip** Cypress/Playwright/Robot/Vibium/Grid/Mobile/Responsive for Dependabot or Maven-only PRs. If logs show those extra `com.cjs.qa` classes inside a suite job, suite scoping has regressed — see `docs/guides/infrastructure/SUREFIRE_SUITE_SCOPING.md` (this has happened before).

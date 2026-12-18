@@ -73,7 +73,7 @@ For starting, stopping, and verifying application services (Backend and Frontend
 - **`tests/frameworks/run-vibium-tests.sh`** - Run Vibium tests
 - **`tests/frameworks/run-backend-tests.sh`** - Run backend API tests
 - **`tests/frameworks/run-frontend-tests.sh`** - Run frontend tests
-- **`tests/frameworks/run-api-tests.sh`** - Run API integration tests
+- **`tests/frameworks/run-api-tests.sh`** - Run Java (`ApiSuite`) and Robot Framework API tests without Grid or Docker
 - **`tests/frameworks/run-integration-tests.sh`** - Run integration tests
 
 #### Performance Test Runners
@@ -325,7 +325,7 @@ All scripts were organized into logical subdirectories for better maintainabilit
 
 ### Script Headers and Documentation
 
-**Last Updated**: January 16, 2026
+**Last Updated**: December 18, 2026
 
 All commonly used scripts (51 scripts) now have comprehensive headers that include:
 - **Purpose**: Brief description of what the script does

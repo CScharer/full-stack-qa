@@ -194,6 +194,7 @@ __pycache__/
 .Python
 backend/venv/
 venv-perf/
+.venv/
 *.egg-info/
 src/*.egg-info/
 apache-jmeter-*/

@@ -28,7 +28,7 @@ This framework supports **5 different UI testing tools**, each with unique stren
 ./scripts/tests/run-tests.sh Scenarios chrome
 
 # Or with Maven
-./mvnw test -DsuiteXmlFile=testng-ci-suite.xml
+./mvnw test -Dtest=CiSuite
 ```
 
 ### Playwright (TypeScript)

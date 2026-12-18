@@ -137,7 +137,8 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 - **WebDriverManager 6.4.1** - Automatic driver management
 
 ### Recent Improvements (December 18, 2026)
-- ✅ **Latest-everything refresh** — Runtimes moved to **Java 25**, **Node 26 LTS**, **Python 3.14**, and Maven **3.10.3**. Former deferred majors adopted: Cypress **16.6.0** (`Cypress.expose()` / `cy.task()`), Vitest **5.1.2**, jest-dom **8.0.0**, jsdom **31.3.0** + `undici` **^8.14.1**, Hibernate **7.4.18**, Cucumber **8.1.0**, REST Assured **7.0.1**, Checkstyle **14.5.0**, Appium **11.1.0**, HtmlUnit **5.10.0**, POI **6.0.1**, Spotless **3.12.0**, DBUnit **3.5.4**, Allure Java **3.2.0**. Also Selenium/Grid **4.55.0**, Gatling **3.17.0** (assertions → SLOs), Next **16.5.3**, Playwright **1.66.1**, Allure3 CLI **3.34.1**, UCanAccess **5.4.0**, `ws` **7.5.15** / **8.23.3**, and GitHub Actions majors. TypeScript **7.1.2** in all four Node projects; the frontend also keeps the TS 6 API for ESLint (Next.js side-by-side setup). Still held: Surefire **3.6+**, because it removed TestNG suite XML support. See `docs/process/VERSION_TRACKING.md`.
+- ✅ **Latest-everything refresh** — Runtimes moved to **Java 25**, **Node 26 LTS**, **Python 3.14**, and Maven **3.10.3**. Former deferred majors adopted: Cypress **16.6.0** (`Cypress.expose()` / `cy.task()`), Vitest **5.1.2**, jest-dom **8.0.0**, jsdom **31.3.0** + `undici` **^8.14.1**, Hibernate **7.4.18**, Cucumber **8.1.0**, REST Assured **7.0.1**, Checkstyle **14.5.0**, Appium **11.1.0**, HtmlUnit **5.10.0**, POI **6.0.1**, Spotless **3.12.0**, DBUnit **3.5.4**, Allure Java **3.2.0**. Also Selenium/Grid **4.55.0**, Gatling **3.17.0** (assertions → SLOs), Next **16.5.3**, Playwright **1.66.1**, Allure3 CLI **3.34.1**, UCanAccess **5.4.0**, `ws` **7.5.15** / **8.23.3**, and GitHub Actions majors. TypeScript **7.1.2** in all four Node projects; the frontend also keeps the TS 6 API for ESLint (Next.js side-by-side setup). See `docs/process/VERSION_TRACKING.md`.
+- ✅ **Surefire 3.7.0 and re-enabled suites** — TestNG now runs through the JUnit Platform. CI suites are `@Suite` classes in `com.cjs.qa.suites` (run with `-Dtest=SmokeSuite`), replacing the TestNG suite XMLs that Surefire 3.6+ no longer supports. The smoke, grid, CI and Selenide suites ran 0 tests since January; their classes are back (Smoke 13, Grid 11, Extended 50, Selenide 2). The real cause of their failures was method-level parallelism sharing one WebDriver, so Surefire now runs classes in parallel instead. See [Surefire Suite Scoping](docs/guides/infrastructure/SUREFIRE_SUITE_SCOPING.md).
 
 ### Recent Improvements (December 11, 2026)
 - ✅ **Dependabot #365 (`css-what`)** — Playwright override **`^8.1.0`** (lock **8.1.0**) for GHSA-4x64-245j-54h4 / CVE-2026-141401. Artillery still pulls `css-what` through Cheerio. See `docs/process/VERSION_TRACKING.md`.
@@ -437,7 +438,7 @@ Comprehensive testing with data-driven, negative, and advanced tests:
 ```bash
 # Run all extended tests
 docker-compose up -d selenium-hub chrome-node-1
-docker-compose run --rm tests -DsuiteXmlFile=testng-extended-suite.xml
+docker-compose run --rm tests -Dtest=ExtendedSuite
 docker-compose down
 ```
 
@@ -468,15 +469,17 @@ docker-compose down
 REST API testing with REST Assured and Robot Framework - **No Selenium Grid required!**
 
 ```bash
-# Run all API tests (fast, no browser needed)
-./scripts/run-api-tests.sh
+# Run all API tests (fast, no browser, Grid, or Docker needed)
+./scripts/tests/frameworks/run-api-tests.sh
 
-# Or with Maven directly
-./mvnw test -DsuiteXmlFile=testng-api-suite.xml
+# Or only the Java API tests (ApiSuite = every class in com.cjs.qa.junit.tests.api)
+./mvnw test -Dtest=ApiSuite
 
-# Or Robot Framework API tests
-python3 -m robot.run src/test/robot/APITests.robot
+# Or only the Robot Framework API tests
+python3 -m robot --outputdir target/robot-reports/api src/test/robot/APITests.robot
 ```
+
+The Java `APIContractTests` are templates: their REST Assured calls are commented out until real endpoints are configured. The Robot tests call the public JSONPlaceholder API.
 
 **What it includes:**
 
@@ -673,16 +676,16 @@ Load and stress testing with industry-leading tools:
 ./scripts/run-playwright-tests.sh chromium true
 
 # Cypress tests
-./scripts/run-cypress-tests.sh run chrome
+./scripts/tests/frameworks/run-cypress-tests.sh run chrome
 
 # Robot Framework tests
-./scripts/run-robot-tests.sh
+./scripts/tests/frameworks/run-robot-tests.sh
 
 # API tests
-./scripts/run-api-tests.sh
+./scripts/tests/frameworks/run-api-tests.sh
 
 # Performance tests
-./scripts/run-all-performance-tests.sh
+./scripts/tests/performance/run-all-performance-tests.sh
 
 # Just compile (no tests)
 ./scripts/compile.sh

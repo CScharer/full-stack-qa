@@ -24,7 +24,7 @@
 <!-- prettier-ignore-start -->
 | Type | Description | Location |
 | -- | -- | -- |
-| **TestNG Suite** | XML configuration file for TestNG test execution | `src/test/resources/testng-*.xml` |
+| **Suite Class** | JUnit Platform `@Suite` class listing the TestNG classes a job runs | `src/test/java/com/cjs/qa/suites/*Suite.java` |
 | **Maven Config** | Maven Surefire Plugin configuration | `pom.xml` |
 | **Framework Config** | Framework-specific configuration files | Framework directories |
 | **CI/CD Config** | GitHub Actions workflow configuration | `.github/workflows/*.yml` |
@@ -36,8 +36,8 @@
 | Level | Description | Scope |
 | -- | -- | -- |
 | **Job Level** | Multiple test jobs run simultaneously | GitHub Actions |
-| **Suite Level** | Multiple test groups/classes run simultaneously | TestNG suite XML |
-| **Method Level** | Multiple test methods run simultaneously | Maven Surefire |
+| **Class Level** | Multiple test classes run simultaneously (current setting) | Maven Surefire |
+| **Method Level** | Multiple test methods run simultaneously (not safe for classes with one shared WebDriver) | Maven Surefire |
 | **Framework Level** | Framework's internal parallel execution | Playwright, Cypress, etc. |
 <!-- prettier-ignore-end -->
 
@@ -57,16 +57,15 @@
 
 ## Quick Reference
 
-### TestNG Suite XML Attributes
+### Suite Class Annotations
+
+Surefire 3.6+ does not support TestNG suite XML files. Suites are JUnit Platform classes:
 
 <!-- prettier-ignore-start -->
-| Attribute | Values | Effect | Example |
-| -- | -- | -- | -- |
-| `parallel` | `none`, `methods`, `tests`, `classes`, `instances` | Parallel execution strategy | `parallel="tests"` |
-| `thread-count` | Integer (1+) | Number of parallel threads | `thread-count="4"` |
-| `preserve-order` | `true`, `false` | Maintain test execution order | `preserve-order="true"` |
-| `verbose` | Integer (0-10) | Logging verbosity level | `verbose="1"` |
-| `name` | String | Suite/test name | `name="Smoke Test Suite"` |
+| Annotation | Effect | Example |
+| -- | -- | -- |
+| `@Suite` | Marks the class as a suite | `@Suite public class SmokeSuite {}` |
+| `@SelectClasses` | Test classes the suite runs | `@SelectClasses({SmokeTests.class, SimpleGridTest.class})` |
 <!-- prettier-ignore-end -->
 
 ### Maven Surefire Configuration
@@ -197,11 +196,11 @@ All tests **CAN** have timeout configured in the workflow. However, some tests h
     PARALLEL_STRATEGY: ${{ inputs.smoke_tests_parallel || 'none' }}
     THREAD_COUNT: ${{ inputs.smoke_tests_thread_count || 1 }}
   run: |
-    ./mvnw -ntp test \
-      -DsuiteXmlFile=testng-smoke-suite.xml \
-      -Dparallel=${{ inputs.smoke_tests_parallel || 'none' }} \
-      -DthreadCount=${{ inputs.smoke_tests_thread_count || 1 }}
+    ./scripts/ci/run-maven-tests.sh "${{ inputs.environment }}" SmokeSuite 1 "" \
+      "-Dparallel=${{ inputs.smoke_tests_parallel || 'none' }} -DthreadCount=${{ inputs.smoke_tests_thread_count || 1 }}"
 ```
+
+> **Note**: `pom.xml` sets `<parallel>` and `<threadCount>` explicitly, and explicit plugin configuration wins over `-D` properties. These inputs would need `pom.xml` to read them from properties first.
 
 ---
 
@@ -209,123 +208,67 @@ All tests **CAN** have timeout configured in the workflow. However, some tests h
 
 ### File Locations
 
-All TestNG suite files are located in: `src/test/resources/`
+Suite classes live in `src/test/java/com/cjs/qa/suites/`: `SmokeSuite`, `CiSuite`, `ExtendedSuite`, `GridSuite`, `MobileBrowserSuite`, `ResponsiveSuite`, `MobileSuite`, `SelenideSuite`. See [Test Suites Reference](TEST_SUITES_REFERENCE.md#suite-classes) for what each one runs.
 
-**Current Suite Files**:
-- `testng-smoke-suite.xml`
-- `testng-ci-suite.xml`
-- `testng-extended-suite.xml`
-- `testng-grid-suite.xml`
-- `testng-mobile-browser-suite.xml`
-- `testng-responsive-suite.xml`
-- `testng-selenide-suite.xml`
-- `testng-api-suite.xml`
-- `testng-mobile-suite.xml`
+Settings that used to sit in each suite XML are now shared:
 
-### Step-by-Step: Enable Parallel Execution
-
-**Scenario**: Enable parallel execution for smoke tests
-
-1. **Open the suite file**:
-   ```bash
-   vim src/test/resources/testng-smoke-suite.xml
-   ```
-
-2. **Add parallel attribute to `<suite>` tag**:
-   ```xml
-   <!-- Before -->
-   <suite name="Smoke Test Suite" verbose="1">
-   
-   <!-- After -->
-   <suite name="Smoke Test Suite" verbose="1" parallel="tests" thread-count="4">
-   ```
-
-3. **Choose parallel strategy**:
-   - `parallel="tests"` - Run test groups in parallel (recommended)
-   - `parallel="methods"` - Run test methods in parallel (faster, more complex)
-   - `parallel="classes"` - Run test classes in parallel
-
-4. **Set thread count**:
-   - Start with `thread-count="4"` for most suites (proven to work well in practice)
-   - Increase to `5` for larger suites
-   - Monitor resource usage and adjust
-
-5. **Test locally**:
-   ```bash
-   ./mvnw -ntp test -DsuiteXmlFile=testng-smoke-suite.xml
-   ```
-
-6. **Update CI/CD timeout if needed**:
-   - If tests run faster, timeout may not need change
-   - If tests run slower, increase timeout in `.github/workflows/env-fe.yml`
+- **Parallelism**: `pom.xml` Surefire `<parallel>classes</parallel>`. Classes run in parallel; methods within a class run one at a time.
+- **Allure**: `allure-jupiter` reports every engine. Don't add `allure-testng`.
+- **Retries**: `GlobalRetryListener`, registered in `src/test/resources/META-INF/services/org.testng.ITestNGListener`.
 
 ### Step-by-Step: Add a New Test Class
 
 **Scenario**: Add a new test class to the smoke suite
 
-1. **Open the suite file**:
-   ```bash
-   vim src/test/resources/testng-smoke-suite.xml
+1. **Open the suite class**: `src/test/java/com/cjs/qa/suites/SmokeSuite.java`
+
+2. **Add the class to `@SelectClasses`** (and its import):
+   ```java
+   @Suite
+   @SelectClasses({
+     SmokeTests.class,
+     SecretManagerSmokeTest.class,
+     PageObjectGeneratorBrowserTest.class,
+     NewSmokeTest.class
+   })
+   public class SmokeSuite {}
    ```
 
-2. **Add `<class>` tag within existing `<test>` or create new `<test>`**:
-   ```xml
-   <test name="Critical Path Smoke Tests" preserve-order="true">
-       <classes>
-           <class name="com.cjs.qa.junit.tests.SmokeTests"/>
-           <class name="com.cjs.qa.junit.tests.SecretManagerSmokeTest"/>
-           <class name="com.cjs.qa.junit.tests.PageObjectGeneratorBrowserTest"/>
-           <!-- NEW -->
-           <class name="com.cjs.qa.junit.tests.NewSmokeTest"/>
-       </classes>
-   </test>
-   ```
-
-3. **Verify class exists**:
-   ```bash
-   find src/test/java -name "NewSmokeTest.java"
-   ```
+3. **If the class keeps its WebDriver in an instance field**, that's fine: methods within one class never run in parallel.
 
 4. **Test locally**:
    ```bash
-   ./mvnw -ntp test -DsuiteXmlFile=testng-smoke-suite.xml
+   ./scripts/ci/run-maven-tests.sh dev SmokeSuite 1
    ```
+   Confirm the log shows only the suite's classes.
 
 ### Step-by-Step: Create a New Test Suite
 
 **Scenario**: Create a new test suite for regression tests
 
-1. **Create new suite file**:
-   ```bash
-   touch src/test/resources/testng-regression-suite.xml
+1. **Create the suite class** `src/test/java/com/cjs/qa/suites/RegressionSuite.java` (the name must end in `Suite`, so a plain `mvn test` doesn't pick it up):
+   ```java
+   package com.cjs.qa.suites;
+
+   import org.junit.platform.suite.api.SelectClasses;
+   import org.junit.platform.suite.api.Suite;
+
+   import com.cjs.qa.junit.tests.RegressionTests;
+
+   /** Regression checks. */
+   @Suite
+   @SelectClasses(RegressionTests.class)
+   public class RegressionSuite {}
    ```
 
-2. **Add suite structure** (copy from existing suite and modify):
-   ```xml
-   <?xml version="1.0" encoding="UTF-8"?>
-   <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-   <suite name="Regression Test Suite" verbose="1" parallel="tests" thread-count="5">
-       <listeners>
-           <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
-           <listener class-name="com.cjs.qa.utilities.GlobalRetryListener"/>
-       </listeners>
-       
-       <test name="Regression Tests" preserve-order="true">
-           <classes>
-               <class name="com.cjs.qa.junit.tests.RegressionTests"/>
-           </classes>
-       </test>
-   </suite>
-   ```
-
-3. **Add CI/CD job** (if needed):
+2. **Add CI/CD job** (if needed):
    - Edit `.github/workflows/env-fe.yml`
-   - Add new job following existing pattern
+   - Call `./scripts/ci/run-maven-tests.sh "<env>" RegressionSuite ...` following the existing jobs
    - Set appropriate timeout
 
-4. **Test locally**:
+3. **Test locally**:
    ```bash
-   ./mvnw -ntp test -DsuiteXmlFile=testng-regression-suite.xml
+   ./scripts/ci/run-maven-tests.sh dev regression 1
    ```
 
 ---
@@ -334,7 +277,7 @@ All TestNG suite files are located in: `src/test/resources/`
 
 ### File Location
 
-`pom.xml` (lines 776-807)
+`pom.xml` (`maven-surefire-plugin`)
 
 ### Step-by-Step: Change Default Parallel Configuration
 
@@ -345,7 +288,7 @@ All TestNG suite files are located in: `src/test/resources/`
    vim pom.xml
    ```
 
-2. **Locate maven-surefire-plugin configuration** (around line 780)
+2. **Locate the maven-surefire-plugin configuration**
 
 3. **Update threadCount**:
    ```xml
@@ -377,20 +320,13 @@ All TestNG suite files are located in: `src/test/resources/`
 
 ### Step-by-Step: Change Parallel Strategy
 
-**Scenario**: Change from method-level to class-level parallelization
+**Current setting**: `<parallel>classes</parallel>`. It was `methods` until December 2026. That ran a class's methods at the same time against one shared WebDriver field, so one method's teardown quit the browser others were using.
 
 1. **Open pom.xml**
 
-2. **Update parallel attribute**:
-   ```xml
-   <!-- Before -->
-   <parallel>methods</parallel>
-   
-   <!-- After -->
-   <parallel>classes</parallel>
-   ```
+2. **Only switch to `methods`** for classes whose driver is per thread (for example `MobileBrowserTests`, which uses a `ThreadLocal<WebDriver>`). Most classes are not safe for it.
 
-3. **Note**: This affects all TestNG suites unless they override with their own `parallel` attribute
+3. **Note**: This affects every suite. Suite XML files used to be able to override it; suite classes can't.
 
 4. **Test locally**:
    ```bash
@@ -613,7 +549,7 @@ with:
        chmod +x scripts/ci/run-maven-tests.sh
        ./scripts/ci/run-maven-tests.sh \
          "${{ inputs.environment }}" \
-         "testng-smoke-suite.xml" \
+         "SmokeSuite" \
          "${{ inputs.test_retry_count || 1 }}"
    
    # Example: With parallel execution (planned)
@@ -626,7 +562,7 @@ with:
        chmod +x scripts/ci/run-maven-tests.sh
        ./scripts/ci/run-maven-tests.sh \
          "${{ inputs.environment }}" \
-         "testng-smoke-suite.xml" \
+         "SmokeSuite" \
          "${{ inputs.test_retry_count || 1 }}" \
          "" \
          "-Dparallel=${{ inputs.smoke_tests_parallel || 'none' }} -DthreadCount=${{ inputs.smoke_tests_thread_count || 1 }}"
@@ -748,7 +684,7 @@ with:
        chmod +x scripts/ci/run-maven-tests.sh
        ./scripts/ci/run-maven-tests.sh \
          "${{ inputs.environment }}" \
-         "testng-smoke-suite.xml" \
+         "SmokeSuite" \
          "${{ inputs.test_retry_count || 1 }}"
    ```
 
@@ -756,7 +692,7 @@ with:
    ```bash
    ./scripts/ci/run-maven-tests.sh \
      "test" \
-     "testng-smoke-suite.xml" \
+     "SmokeSuite" \
      "2" \
      "" \
      "-Dcustom.property=value"
@@ -772,14 +708,9 @@ with:
        PARALLEL_STRATEGY: ${{ inputs.smoke_tests_parallel || 'none' }}
        THREAD_COUNT: ${{ inputs.smoke_tests_thread_count || 1 }}
      run: |
-       # Option 1: Pass as Maven properties (if suite XML doesn't override)
-       ./mvnw -ntp test \
-         -DsuiteXmlFile=testng-smoke-suite.xml \
-         -Dparallel=${{ inputs.smoke_tests_parallel || 'none' }} \
-         -DthreadCount=${{ inputs.smoke_tests_thread_count || 1 }}
-       
-       # Option 2: Dynamically modify suite XML (requires script)
-       # Or use a template suite XML that supports dynamic parallel config
+       # Requires pom.xml to read <parallel> and <threadCount> from properties first
+       ./scripts/ci/run-maven-tests.sh "${{ inputs.environment }}" SmokeSuite 1 "" \
+         "-Dparallel=${{ inputs.smoke_tests_parallel || 'none' }} -DthreadCount=${{ inputs.smoke_tests_thread_count || 1 }}"
    ```
 
 2. **When calling workflow, specify parallel settings**:
@@ -791,10 +722,7 @@ with:
      smoke_tests_thread_count: 4
    ```
 
-**Note**: TestNG suite XML files may override Maven properties. If the suite XML has a hardcoded `parallel` attribute, you may need to:
-- Use a script to dynamically modify the suite XML before running tests
-- Create template suite XML files for different parallel configurations
-- Use Maven profiles to select different suite files
+**Note**: Explicit `pom.xml` plugin configuration wins over `-D` properties. To make parallelism configurable per run, change `pom.xml` to `<parallel>${surefire.parallel}</parallel>` with a default property, or use a Maven profile.
 
 ### Step-by-Step: Add New Test Job
 
@@ -819,7 +747,7 @@ with:
        - name: Run Regression Tests
          timeout-minutes: 5
          run: |
-           ./mvnw -ntp test -DsuiteXmlFile=testng-regression-suite.xml
+           ./scripts/ci/run-maven-tests.sh "${{ inputs.environment }}" RegressionSuite "${{ inputs.test_retry_count || 1 }}"
    ```
 
 4. **Add input parameter** (if needed):
@@ -858,8 +786,8 @@ with:
 **Symptoms**: Tests fail with memory/CPU errors when running in parallel
 
 **Solution**:
-1. Reduce thread count in suite XML
-2. Reduce Maven Surefire thread count
+1. Reduce Maven Surefire thread count
+2. Move classes into separate suites or jobs
 3. Split tests into smaller suites
 4. Disable parallel execution for problematic tests
 5. Optimize tests to use less memory/CPU
@@ -874,13 +802,13 @@ with:
 1. Check for shared state between tests
 2. Ensure proper test isolation
 3. Use `@BeforeMethod` and `@AfterMethod` for cleanup
-4. Consider using `preserve-order="true"` for specific test groups
+4. Keep the driver per class (an instance field) or per thread (`ThreadLocal`); never share one across classes
 5. Add retry logic
 
 ### Scenario 4: Need Faster Test Execution
 
 **Solution**:
-1. Enable parallel execution in suite XML
+1. Split slow classes so more of them can run in parallel
 2. Increase thread count (monitor resources - stay within existing limits)
 3. Split large suites into smaller, parallel suites
 4. Optimize slow tests
@@ -894,12 +822,11 @@ with:
 
 Before committing test suite changes:
 
-### TestNG Suite Changes
+### Suite Class Changes
 
-- [ ] Suite XML is valid (no syntax errors)
-- [ ] All referenced test classes exist
-- [ ] Parallel configuration is appropriate for test isolation
-- [ ] Thread count is reasonable (not too high)
+- [ ] Suite class compiles (it references the test classes directly, so a missing class fails the build)
+- [ ] Suite class name ends in `Suite`
+- [ ] `run-maven-tests.sh` log shows only the suite's classes
 - [ ] Tests run successfully locally
 - [ ] CI/CD timeout is sufficient
 - [ ] Documentation updated (if needed)
@@ -940,7 +867,7 @@ Before committing test suite changes:
 
 ```bash
 # Test specific suite
-./mvnw -ntp test -DsuiteXmlFile=testng-smoke-suite.xml
+./scripts/ci/run-maven-tests.sh dev SmokeSuite 1
 
 # Test all suites
 ./mvnw -ntp test
@@ -981,10 +908,9 @@ cd cypress && npm run cypress:run
 ### Tests Not Running in Parallel
 
 **Check**:
-1. Suite XML has `parallel` attribute set
+1. Maven Surefire `<parallel>` is set (currently `classes`)
 2. Thread count is > 1
-3. Maven Surefire parallel configuration is correct
-4. No conflicting configurations
+3. The suite selects more than one class (methods within one class run one at a time)
 
 ### Timeout Issues
 
@@ -1007,7 +933,7 @@ cd cypress && npm run cypress:run
 
 ---
 
-**Last Updated**: 2025-12-27  
+**Last Updated**: 2026-12-18  
 **Maintained By**: Development Team  
 **Review Frequency**: As needed when updating test configurations
 
