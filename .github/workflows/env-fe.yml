@@ -514,11 +514,13 @@ jobs:
     name: Grid Tests - safari (${{ inputs.environment }})
     # Safari has no Selenium Docker image; it runs through macOS safaridriver on a Safari-only
     # standalone Grid. The Grid suites test public sites, so no backend/frontend services are needed.
-    # Start after the other FE tests in this environment so the macOS job is queued later.
-    runs-on: macos-latest
+    # Intel runner: GitHub's arm64 macOS runners (macos-latest) are capacity-limited and often
+    # never start. macos-15-intel is GitHub's last Intel image (supported until about August 2027).
+    runs-on: macos-15-intel
     timeout-minutes: 20
-    needs: [smoke-tests, grid-tests, mobile-browser-tests, responsive-design-tests, cypress-tests, playwright-tests, robot-tests, selenide-tests, vibium-tests]
-    if: always() && !cancelled() && inputs.enable_grid_tests == true && inputs.enable_safari_grid_tests == true
+    # A Safari failure must not fail Test FE or the environment gate
+    continue-on-error: true
+    if: inputs.enable_grid_tests == true && inputs.enable_safari_grid_tests == true
 
     steps:
       - name: Checkout code

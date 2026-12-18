@@ -17,7 +17,7 @@
   - `.github/workflows/env-fe.yml` (per-environment UI testing)
   - `.github/workflows/env-be.yml` (per-environment performance testing)
 
-**Safari Grid**: Each `Test FE` stage runs `Grid Tests - safari` on a macOS runner after that environment's other FE tests finish. The environment Allure report and test summary wait for Safari, so `grid-results-safari-<env>` is included with the other Grid results.
+**Safari Grid**: Each `Test FE` stage runs `Grid Tests - safari` on an Intel macOS runner (`macos-15-intel`) in parallel with that environment's other FE tests. The job uses `continue-on-error`, so a Safari failure does not fail Test FE or the environment gate. GitHub's arm64 macOS runners (`macos-latest`) are capacity-limited, and a job that never gets a runner waits about 15 minutes before GitHub cancels it; `timeout-minutes` does not limit that queue time. The environment Allure report and test summary wait for Safari, so `grid-results-safari-<env>` is included with the other Grid results.
 
 **Note on Stability**: This pipeline uses standardized GitHub Action versions (`@v4` for checkout and artifacts, `@v5` for python) to ensure maximum reliability and compatibility with the GitHub artifact backend.
 

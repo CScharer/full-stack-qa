@@ -11,7 +11,7 @@ That run is the baseline for “expected pipeline behavior.” The same jobs and
 **FE test jobs that ran (per environment DEV / TEST / PROD):**
 
 - **Smoke Tests** — Maven via `run-maven-tests.sh` with `SmokeSuite` (~4 min each)
-- **Grid Tests** — matrix (chrome, firefox, edge); since 2026-12-18 also **Grid Tests - safari** on a macOS runner, after the other FE tests in that environment
+- **Grid Tests** — matrix (chrome, firefox, edge); since 2026-12-18 also **Grid Tests - safari** on an Intel macOS runner, in parallel and non-blocking
 - **Mobile Browser Tests** (~4 min)
 - **Responsive Design Tests** (~4 min)
 - **Cypress Tests** (~2 min)
