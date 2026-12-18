@@ -107,9 +107,9 @@ class WebLoadSimulation extends Simulation {
       rampUsers(30).during(20.seconds)
     )
   ).protocols(httpProtocol)
-    .assertions(
-      global.responseTime.max.lt(10000), // Max response time < 10s
-      global.responseTime.mean.lt(3000), // Mean response time < 3s
-      global.successfulRequests.percent.gt(90) // Success rate > 90%
+    .slos(
+      slo.requests.responseTime.max.lt(10000), // Max response time < 10s
+      slo.requests.responseTime.mean.lt(3000), // Mean response time < 3s
+      slo.requests.successRatio.gt(90) // Success rate > 90%
     )
 }

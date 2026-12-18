@@ -27,7 +27,7 @@
 #   ./scripts/tests/run-tests-local.sh prod     # Run tests for prod environment
 #
 # Dependencies:
-#   - Node.js 20+ (for Cypress, Playwright, Vibium)
+#   - Node.js 22+ (for Cypress, Playwright, Vibium)
 #   - Python 3.13+ (for Robot Framework)
 #   - npm dependencies installed in respective project directories
 #   - Maven wrapper (./mvnw) for Robot Framework Maven plugin
@@ -124,7 +124,7 @@ echo -e "${YELLOW}📋 Checking Prerequisites...${NC}"
 
 # Check Node.js
 if ! command -v node &> /dev/null; then
-    echo -e "${RED}❌ Node.js is not installed. Please install Node.js 20+${NC}"
+    echo -e "${RED}❌ Node.js is not installed. Please install Node.js 22+${NC}"
     exit 1
 fi
 NODE_VERSION=$(node --version)
@@ -132,7 +132,7 @@ echo -e "${GREEN}✅ Node.js: $NODE_VERSION${NC}"
 
 # Check Java
 if ! command -v java &> /dev/null; then
-    echo -e "${RED}❌ Java is not installed. Please install Java 21+${NC}"
+    echo -e "${RED}❌ Java is not installed. Please install Java 25+${NC}"
     exit 1
 fi
 JAVA_VERSION=$(java -version 2>&1 | head -n 1)

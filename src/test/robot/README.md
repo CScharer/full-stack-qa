@@ -4,7 +4,7 @@ This directory contains Robot Framework test files (.robot) for the full-stack-q
 
 ## Prerequisites
 
-- Java 21+
+- Java 25+
 - Python 3.13+ (for Robot Framework)
 - Maven, when running through the `robot` profile
 

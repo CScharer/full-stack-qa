@@ -6,7 +6,7 @@ locust==2.48.0
 requests==2.34.2
 python-dotenv==1.2.4
 
-urllib3>=2.8.0
+urllib3>=2.8.1
 
 matplotlib==3.11.2
 pandas==3.1.2

@@ -23,8 +23,8 @@
 #
 # Dependencies:
 #   - Maven wrapper (./mvnw)
-#   - Java 21+
-#   - Node.js 20+ (for TypeScript projects)
+#   - Java 25+
+#   - Node.js 22+ (for TypeScript projects)
 #   - npm (for package-lock.json validation)
 #   - yamllint or yq (for YAML validation, optional)
 #   - ShellCheck (for shell script validation, optional)

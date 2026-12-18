@@ -94,7 +94,10 @@ This directory contains all project documentation and analysis reports for the C
 
 ## 📈 Document History
 
-**Last Updated**: December 11, 2026
+**Last Updated**: December 18, 2026
+
+### December 18, 2026
+- ✅ **Latest-everything refresh** — Java **25**, Node **26 LTS**, Python **3.14**, Maven **3.10.3**; Cypress **16.6.0**, Vitest **5.1.2**, jest-dom **8.0.0**, jsdom **31.3.0**, Hibernate **7.4.18**, Cucumber **8.1.0**, REST Assured **7.0.1**, Checkstyle **14.5.0**, Appium **11.1.0**, HtmlUnit **5.10.0**, POI **6.0.1**, Spotless **3.12.0**, DBUnit **3.5.4**, Allure Java **3.2.0**, Selenium/Grid **4.55.0**, Gatling **3.17.0**, Allure3 CLI **3.34.1**, UCanAccess **5.4.0**, TypeScript **7.1.2**, and GitHub Actions majors. The frontend runs TS 7 `tsc` side-by-side with the TS 6 API that ESLint needs. Still held: Surefire **3.6+**, because it removed TestNG suite XML support. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).
 
 ### December 11, 2026
 - ✅ **Dependabot #365 (`css-what`)** — Playwright override **`^8.1.0`** (lock **8.1.0**) for GHSA-4x64-245j-54h4 / CVE-2026-141401. See [VERSION_TRACKING.md](process/VERSION_TRACKING.md).

@@ -16,7 +16,7 @@
 #   ./scripts/tests/performance/run-gatling-tests.sh
 #
 # Dependencies:
-#   - Java 21+
+#   - Java 25+
 #   - Maven wrapper (./mvnw)
 #   - Gatling Maven plugin (configured in pom.xml)
 #   - Scala (managed by Maven plugin)

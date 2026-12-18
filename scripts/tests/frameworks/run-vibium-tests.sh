@@ -24,7 +24,7 @@
 #   Tests are located in vibium/tests/.
 #
 # Dependencies:
-#   - Node.js 20+
+#   - Node.js 22+
 #   - npm (installed in vibium/ directory)
 #   - Vibium dependencies (installed via npm)
 #   - Vitest test framework (installed via npm)

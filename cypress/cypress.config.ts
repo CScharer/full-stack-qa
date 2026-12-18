@@ -1,4 +1,6 @@
 import { defineConfig } from 'cypress'
+import { execFileSync } from 'child_process'
+import path from 'path'
 import { getFrontendUrl } from '../config/port-config'
 
 // Get default frontend URL from centralized config
@@ -37,14 +39,39 @@ export default defineConfig({
         config.baseUrl = process.env.BASE_URL
       }
       
-      // Make environment variables available to Cypress tests via Cypress.env()
+      // Make environment variables available to Cypress tests via Cypress.expose()
       // This is necessary because process.env is not available in the browser context
+      config.expose = config.expose || {}
       if (process.env.BACKEND_URL) {
-        config.env.BACKEND_URL = process.env.BACKEND_URL
+        config.expose.BACKEND_URL = process.env.BACKEND_URL
       }
       if (process.env.ENVIRONMENT) {
-        config.env.ENVIRONMENT = process.env.ENVIRONMENT
+        config.expose.ENVIRONMENT = process.env.ENVIRONMENT
       }
+
+      on('task', {
+        queryJobSearchSites({ helperScriptPath, environment, includeDeleted }: {
+          helperScriptPath: string
+          environment: string
+          includeDeleted: boolean
+        }) {
+          const args = [
+            path.resolve(config.projectRoot, helperScriptPath),
+            'job-search-sites',
+            '--environment',
+            environment,
+          ]
+          if (includeDeleted) {
+            args.push('--include-deleted')
+          }
+          const stdout = execFileSync('python3', args, {
+            cwd: config.projectRoot,
+            encoding: 'utf8',
+            stdio: ['ignore', 'pipe', 'pipe'],
+          })
+          return JSON.parse(stdout)
+        },
+      })
       
       // Note: Test utilities are now imported directly from lib/test-utils.ts
       // No need for readTestUtilsJson task anymore

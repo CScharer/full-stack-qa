@@ -23,7 +23,7 @@
 #   Tests are located in playwright/artillery/ directory.
 #
 # Dependencies:
-#   - Node.js 20+
+#   - Node.js 22.18+
 #   - npm (installed in playwright/ directory)
 #   - Artillery CLI (installed via npm)
 #   - Playwright browsers (installed via npm)

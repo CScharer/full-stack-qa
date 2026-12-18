@@ -4,7 +4,7 @@ This directory contains Cypress end-to-end tests written in **TypeScript** for t
 
 ## Prerequisites
 
-- Node.js >= 20.0.0
+- Node.js >= 22.0.0 (even-numbered LTS lines; Cypress 16 does not support odd-numbered releases)
 - npm >= 9.0.0
 - **Backend and Frontend services must be running** (see [Service Setup](#service-setup) below)
 
@@ -181,7 +181,7 @@ Or use `cy.request()` directly with the API base path from config:
 ```typescript
 import { getBackendUrl, getApiBasePath } from '../../config/port-config';
 
-const environment = Cypress.env('ENVIRONMENT') || 'dev';
+const environment = Cypress.expose('ENVIRONMENT') || 'dev';
 const backendBaseUrl = getBackendUrl(environment);
 const apiBasePath = getApiBasePath(); // "/api/v1" from config
 
@@ -202,8 +202,9 @@ Backend URL and API base path are determined from shared config:
 ```typescript
 import { getBackendUrl, getApiBasePath } from '../../config/port-config';
 
-// Uses Cypress.env('BACKEND_URL') or reads from config/environments.json
-const environment = Cypress.env('ENVIRONMENT') || 'dev';
+// Uses Cypress.expose('BACKEND_URL') or reads from config/environments.json
+// (cypress.config.ts copies BACKEND_URL / ENVIRONMENT into `expose`; Cypress 16 removed Cypress.env())
+const environment = Cypress.expose('ENVIRONMENT') || 'dev';
 const backendBaseUrl = getBackendUrl(environment);
 const apiBasePath = getApiBasePath(); // "/api/v1" from config/environments.json
 ```

@@ -28,7 +28,7 @@
 #
 # Dependencies:
 #   - Maven wrapper (./mvnw)
-#   - Java 21+
+#   - Java 25+
 #   - TestNG suite XML files in src/test/resources/
 #   - Selenium Grid (for browser tests)
 #

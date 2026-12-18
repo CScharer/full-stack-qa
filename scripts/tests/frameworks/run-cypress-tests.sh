@@ -17,7 +17,7 @@
 #   ./scripts/tests/frameworks/run-cypress-tests.sh open         # Interactive mode (Cypress UI)
 #
 # Dependencies:
-#   - Node.js 20+
+#   - Node.js 22+
 #   - npm (installed in cypress/ directory)
 #   - Cypress dependencies (auto-installed if missing)
 #

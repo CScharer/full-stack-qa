@@ -21,7 +21,7 @@
 #
 # Dependencies:
 #   - Python 3.13+ (for Locust)
-#   - Java 21+ (for Gatling, JMeter)
+#   - Java 25+ (for Gatling, JMeter)
 #   - Maven wrapper (./mvnw)
 #   - Gatling Maven plugin
 #   - JMeter (installed or downloaded)

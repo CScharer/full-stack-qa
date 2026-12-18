@@ -10,8 +10,8 @@ This document explains why tests might pass in Docker but fail in the CI/CD pipe
 
 #### Docker Environment
 - ✅ **Selenium/Java tests** - Fully supported
-- ✅ **Cypress tests** - Node.js 20 + npm@11; deps installed via `npm ci` in image
-- ✅ **Playwright tests** - Node.js 20 + npm@11; browsers installed with Chromium
+- ✅ **Cypress tests** - Node.js 26 + npm@latest; deps installed via `npm ci` in image
+- ✅ **Playwright tests** - Node.js 26 + npm@latest; browsers installed with Chromium
 - ✅ **Robot Framework tests** - Python 3 + pip packages installed in image
 
 #### CI/CD Environment
@@ -27,15 +27,15 @@ This document explains why tests might pass in Docker but fail in the CI/CD pipe
 ### 2. **Operating System & Architecture**
 
 #### Docker Environment
-- **Base Image**: `eclipse-temurin:21-jre` runtime (build stage: `maven:3.9.9-eclipse-temurin-21`)
+- **Base Image**: `eclipse-temurin:25-jre` runtime (build stage: `maven:3.10.3-eclipse-temurin-25`)
 - **Architecture**: ARM64 (Apple Silicon) or x86_64
-- **Selenium Images**: Pinned **`selenium/*:4.54.0`** (official multi-arch hub/chrome/firefox; matches `pom.xml`)
+- **Selenium Images**: Pinned **`selenium/*:4.55.0`** (official multi-arch hub/chrome/firefox; matches `pom.xml`)
 - **OS Version**: Debian (varies by base image)
 
 #### CI/CD Environment
 - **Base Image**: `ubuntu-latest` (currently Ubuntu 24.04)
 - **Architecture**: x86_64 (GitHub Actions runners)
-- **Selenium Images**: Pinned **`selenium/*:${{ inputs.selenium_version }}`** (default **4.54.0**; Edge node available on amd64)
+- **Selenium Images**: Pinned **`selenium/*:${{ inputs.selenium_version }}`** (default **4.55.0**; Edge node available on amd64)
 - **OS Version**: Ubuntu 24.04 LTS
 
 **Why this matters**: 
@@ -50,16 +50,15 @@ This document explains why tests might pass in Docker but fail in the CI/CD pipe
 
 #### Docker Environment
 ```dockerfile
-# Node 20 + npm@11, Python, and browser system libs (see Dockerfile)
-# Pin npm to latest 11.x — npm@latest (12+) requires Node 22+
-curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+# Node 26 LTS + npm@latest, Python, and browser system libs (see Dockerfile)
+curl -fsSL https://deb.nodesource.com/setup_26.x | bash -
 apt-get install -y --no-install-recommends nodejs
-npm install -g npm@11
+npm install -g npm@latest
 # plus xvfb, libgtk*, libgbm, libnss3, libasound2t64|libasound2, etc.
 ```
 
 **Installed in Docker**:
-- ✅ Node.js 20 + npm@11 (Cypress/Playwright)
+- ✅ Node.js 26 + npm@latest (Cypress/Playwright)
 - ✅ Python 3 (Robot Framework; prefers 3.13 when available)
 - ✅ System libraries for Cypress/Playwright (xvfb, libgtk, libasound2t64, etc.)
 - ✅ Playwright Chromium (installed during image build)
@@ -67,14 +66,14 @@ npm install -g npm@11
 #### CI/CD Environment
 ```yaml
 # Node.js installed
-- uses: actions/setup-node@v6
+- uses: actions/setup-node@v7
   with:
-    node-version: '20'
+    node-version: '26'
 
 # Python installed
-- uses: actions/setup-python@v6
+- uses: actions/setup-python@v7
   with:
-    python-version: '3.13'
+    python-version: '3.14'
 
 # System dependencies installed
 - run: |
@@ -276,9 +275,9 @@ RUN apt-get update && apt-get install -y \
 | -- | -- | -- |
 | **OS** | Debian (varies) | Ubuntu 24.04 |
 | **Architecture** | ARM64/x86_64 | x86_64 |
-| **Selenium Images** | `selenium/*:4.54.0` (pinned) | `selenium/*:4.54.0` (pinned) |
-| **Node.js** | ✅ Node.js 20 + npm@11 | ✅ Node.js 20 |
-| **Python** | ✅ Python 3 (3.13 when available) | ✅ Python 3.13 |
+| **Selenium Images** | `selenium/*:4.55.0` (pinned) | `selenium/*:4.55.0` (pinned) |
+| **Node.js** | ✅ Node.js 26 + npm@latest | ✅ Node.js 26 |
+| **Python** | ✅ Python 3 (3.13 when available) | ✅ Python 3.14 |
 | **Cypress** | ✅ Installed (`npm ci`) | ✅ Installed |
 | **Playwright** | ✅ Installed + Chromium | ✅ Installed |
 | **Robot Framework** | ✅ Installed via pip | ✅ Installed |

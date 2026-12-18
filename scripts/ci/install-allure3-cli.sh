@@ -8,11 +8,11 @@
 #   ./scripts/ci/install-allure3-cli.sh [VERSION]
 #
 # Parameters:
-#   VERSION   Allure3 CLI version to install (default: "3.33.0")
+#   VERSION   Allure3 CLI version to install (default: "3.34.1")
 #
 # Examples:
 #   ./scripts/ci/install-allure3-cli.sh
-#   ./scripts/ci/install-allure3-cli.sh 3.33.0
+#   ./scripts/ci/install-allure3-cli.sh 3.34.1
 #   ./scripts/ci/install-allure3-cli.sh latest
 #
 # Description:
@@ -22,7 +22,7 @@
 #
 # Dependencies:
 #   - npm (installed automatically if missing)
-#   - Node.js 20+ (installed automatically if missing)
+#   - Node.js 22+ (installed automatically if missing)
 #   - Internet connection (for npm package download)
 #
 # Output:
@@ -40,7 +40,7 @@
 
 set -e
 
-ALLURE_VERSION="${1:-3.33.0}"
+ALLURE_VERSION="${1:-3.34.1}"
 
 echo "📦 Installing Allure3 CLI version $ALLURE_VERSION via npm..."
 
@@ -48,7 +48,7 @@ echo "📦 Installing Allure3 CLI version $ALLURE_VERSION via npm..."
 if ! command -v npm &> /dev/null; then
     echo "❌ npm is not installed. Installing Node.js and npm..."
     # Install Node.js (which includes npm) using NodeSource repository
-    curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+    curl -fsSL https://deb.nodesource.com/setup_26.x | sudo -E bash -
     sudo apt-get install -y nodejs
 fi
 

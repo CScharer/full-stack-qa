@@ -20,7 +20,7 @@
 #   - Docker and Docker Compose
 #   - Selenium Grid services (selenium-hub, chrome-node-1)
 #   - Maven wrapper (./mvnw)
-#   - Java 21+
+#   - Java 25+
 #
 # Output:
 #   - Test results in target/surefire-reports/

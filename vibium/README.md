@@ -151,12 +151,12 @@ vibium/
 
 ### Prerequisites
 
-- **Node.js** >= 20.0.0
+- **Node.js** >= 22.12.0
 - **npm** >= 9.0.0
 
 ### TypeScript
 
-TypeScript **6.x** and Vitest **4.x** are configured for this package; run **`npm run type-check`** for `tsc --noEmit`.
+TypeScript **7.x** and Vitest **5.x** are configured for this package; run **`npm run type-check`** for `tsc --noEmit`.
 
 ### Cleaning Up Test Files
 

@@ -218,7 +218,7 @@ Different frameworks detect the environment using different methods, but all fol
 | -- | -- | -- |
 | Artillery | Separate config files (`dev.yml`, `test.yml`, `prod.yml`) | N/A |
 | Backend Python | `ENVIRONMENT` env var → 'dev' | 'dev' |
-| Cypress | `Cypress.env('ENVIRONMENT')` → `process.env.ENVIRONMENT` → 'dev' | 'dev' |
+| Cypress | `Cypress.expose('ENVIRONMENT')` → `process.env.ENVIRONMENT` → 'dev' | 'dev' |
 | Java Tests (EnvironmentConfig) | `System.getProperty("ENVIRONMENT")` → `System.getenv("ENVIRONMENT")` → 'dev' | 'dev' |
 | Java Tests (Legacy Environment) | `System.getProperty("test.environment")` → XML config → 'TST' | 'TST' |
 | JMeter | Command-line properties (`-JbaseUrl=...`) → hardcoded default | `http://localhost:8003` |

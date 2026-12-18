@@ -17,7 +17,7 @@
 #
 # Dependencies:
 #   - ChromeDriver (must be in PATH or specified)
-#   - Java 21+ (for generator execution)
+#   - Java 25+ (for generator execution)
 #   - Maven wrapper (./mvnw)
 #   - Chrome browser (for WebDriver)
 #

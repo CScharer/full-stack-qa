@@ -16,7 +16,7 @@
 #   ./scripts/tests/frameworks/run-frontend-tests.sh
 #
 # Dependencies:
-#   - Node.js 20+
+#   - Node.js 22+
 #   - npm (installed in frontend/ directory)
 #   - Frontend dependencies (installed via npm)
 #   - Vitest test framework (installed via npm)

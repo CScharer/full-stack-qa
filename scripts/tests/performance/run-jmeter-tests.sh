@@ -16,7 +16,7 @@
 #   ./scripts/tests/performance/run-jmeter-tests.sh
 #
 # Dependencies:
-#   - Java 21+
+#   - Java 25+
 #   - Apache JMeter (downloaded automatically if missing)
 #   - JMeter test plans in src/test/jmeter/
 #

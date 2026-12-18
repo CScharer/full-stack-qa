@@ -12,49 +12,54 @@ This document describes the automated version monitoring and alerting system imp
 
 ---
 
-## 📌 Current version snapshot (2026-12-11)
+## 📌 Current version snapshot (2026-12-18)
 
 Live pins from `pom.xml`, Node lockfiles, Python manifests, and Grid images. **Latest** is the current registry stable. Use this table to see what is behind; the full inventory lives in [VERSION_TRACKING.md](./VERSION_TRACKING.md).
 
 <!-- prettier-ignore-start -->
 | Area | Component | Current | Latest stable | Behind? |
 | -- | -- | -- | -- | -- |
-| Maven | Maven wrapper | 3.9.16 | 3.10.2 | Stay on 3.9.x; latest 3.x is **3.10.2** |
-| Maven | Selenium / Grid | 4.54.0 | 4.54.0 | No |
+| Runtime | Java / Node / Python | 25 / 26 / 3.14 | 25 / 26 / 3.14 | No |
+| Maven | Maven wrapper | 3.10.3 | 3.10.3 | No |
+| Maven | Selenium / Grid | 4.55.0 | 4.55.0 | No |
 | Maven | Selenide | 7.19.3 | 7.19.3 | No |
 | Maven | TestNG (resolved) | 7.12.0 | 7.12.0 | No |
 | Maven | JUnit | 6.1.3 | 6.1.3 | No |
-| Maven | Cucumber | 7.34.9 | 8.1.0 | Yes (8.x deferred) |
-| Maven | REST Assured | 6.3.0 | 7.0.0 | Yes (7.x review) |
-| Maven | Jackson 3 / 2.x | 3.3.0 / 2.23.0 | 3.3.0 / 2.23.0 | No |
-| Maven | Netty BOM | 4.2.21.Final | 4.2.21.Final | No |
+| Maven | Cucumber | 8.1.0 | 8.1.0 | No |
+| Maven | REST Assured | 7.0.1 | 7.0.1 | No |
+| Maven | Hibernate | 7.4.18.Final | 7.4.18.Final | No |
+| Maven | Jackson 3 / 2.x | 3.3.1 / 2.23.1 | 3.3.1 / 2.23.1 | No |
+| Maven | Netty BOM | 4.2.22.Final | 4.2.22.Final | No |
 | Maven | Guava | 33.8.0-jre | 33.8.0-jre | No |
-| Maven | OpenTelemetry | 1.68.0 | 1.68.0 | No |
-| Maven | HttpClient 5 / HttpCore 5 | 5.6.5 / 5.5 | 5.6.5 / 5.5 | No |
-| Maven | org.json | 20260814 | 20260814 | No |
-| Maven | Allure2 Java | 2.35.6 | 3.2.0 | Yes (stay on 2.x) |
-| Node | Allure3 CLI | 3.33.0 | 3.33.0 | No |
+| Maven | OpenTelemetry | 1.69.1 | 1.69.1 | No |
+| Maven | HttpClient 5 / HttpCore 5 | 5.7 / 5.5.1 | 5.7 / 5.5.1 | No |
+| Maven | org.json | 20261213 | 20261213 | No |
+| Maven | Allure Java | 3.2.0 | 3.2.0 | No |
+| Maven | Surefire | 3.5.6 | 3.7.0 | Hold (3.6+ removed `surefire-testng`) |
+| Node | Allure3 CLI | 3.34.1 | 3.34.1 | No |
 | Java | Allure2 CLI | 2.46.2 | 2.46.2 | No |
 | Maven | Mockito | 5.25.0 | 5.25.0 | No |
 | Maven | WebDriverManager | 6.4.1 | 6.4.1 | No |
-| Maven | Gatling / plugin | 3.16.1 / 4.22.4 | 3.16.1 / 4.22.4 | No |
-| Node | Playwright | 1.66.0 | 1.66.0 | No |
-| Node | Cypress | 15.21.2 | 16.5.0 | Yes (16.x deferred) |
+| Maven | Gatling / plugin | 3.17.0 / 4.23.0 | 3.17.0 / 4.23.0 | No |
+| Node | Playwright | 1.66.1 | 1.66.1 | No |
+| Node | Cypress | 16.6.0 | 16.6.0 | No |
 | Node | Vibium | 26.11.16 | 26.11.16 | No |
-| Node | Next.js | 16.5.0 | 16.5.0 | No |
-| Node | TypeScript | 6.0.3 | 7.0.2 | Yes (TS 7 deferred) |
-| Node | Vitest | 4.1.12 | 5.1.2 | Yes (5.x deferred) |
-| Node | @types/node | 26.6.11 | 26.6.11 | No |
-| Node | Vite | 8.4.1 | 8.4.1 | No |
+| Node | Next.js | 16.5.3 | 16.5.3 | No |
+| Node | TypeScript | 7.1.2 (frontend also aliases TS 6.0.2 API for ESLint) | 7.1.2 | No |
+| Node | Vitest | 5.1.2 | 5.1.2 | No |
+| Node | jsdom / undici | 31.3.0 / 8.14.1 | 31.3.0 / 8.14.1 | No |
+| Node | @types/node | 26.6.12 | 26.6.12 | No |
+| Node | Vite | 8.4.4 | 8.4.4 | No |
 | Node | minimatch override | 11.0.10 | 11.0.10 | No |
 | Node | css-what override | 8.1.0 | 8.1.0 | No |
 | Node | cross-spawn lock | 7.1.2 | 8.0.0 | Stay on 7.x |
-| Node | ws | Cypress/Playwright **7.5.14**; Vibium/engine.io **8.23.1** | 7.5.14 / 8.23.1 | No |
+| Node | ws | Cypress/Playwright **7.5.15**; Vibium/engine.io **8.23.3** | 7.5.15 / 8.23.3 | No |
+| Maven | UCanAccess | 5.4.0 | 5.4.0 | No |
 | Python | Locust | 2.48.0 | 2.48.0 | No |
-| Python | FastAPI floor | >=0.165.2 | 0.165.2 | No |
+| Python | FastAPI floor | >=0.168.3 | 0.168.3 | No |
 | Python | numpy | 2.5.5 | 2.5.5 | No |
-| Docker | selenium/hub | 4.54.0 | 4.54.0 | No |
-| Docker | Dockerfile npm | npm@11 | 12+ | Stay on 11 with Node 20 |
+| Docker | selenium/hub | 4.55.0 | 4.55.0 | No |
+| Docker | Dockerfile npm | npm@latest | latest | No |
 <!-- prettier-ignore-end -->
 
 ---
@@ -234,7 +239,7 @@ timestamp,status,errors,warnings,selenium_pom_version,selenium_workflow_version,
 
 ## 🔗 Related Documents
 
-- [Version Tracking](VERSION_TRACKING.md) - Full current vs latest inventory (Selenium **4.54.0**, Selenide **7.19.3**, TestNG resolved **7.12.0**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, JSoup **1.24.1**, org.json **20260814**, Vite **8.4.1**, TypeScript **6.0.3** (TS 7 deferred), Next **16.5.0**, Playwright **1.66.0**, Cypress **15.21.2**, Vibium **26.11.16**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Vitest **4.1.12**, Locust **2.48.0**, FastAPI floor **>=0.165.2**, numpy **2.5.5**, pandas **3.1.2**, Allure3 CLI **3.33.0**, Allure2 CLI **2.46.2**, npm overrides including **minimatch ^11.0.10** / Cypress **cross-spawn ^7.1.2** / **ws ^7.5.14** / **undici ^7.30.5** / **qs 6.17.1** / **joi ^17.13.9** / **csv-parse ^7.0.3** / js-yaml **^5.5.1** / brace-expansion **^5.1.2** / postcss **8.5.34** / sharp **0.35.6** / Playwright **css-what ^8.1.0**; vibium `ws` lock **8.23.1**; last doc refresh 2026-12-11)
+- [Version Tracking](VERSION_TRACKING.md) - Full current vs latest inventory (Java **25**, Node **26**, Python **3.14**, Maven **3.10.3**, Selenium **4.55.0**, Selenide **7.19.3**, TestNG resolved **7.12.0**, Hibernate **7.4.18**, Cucumber **8.1.0**, REST Assured **7.0.1**, Jackson **3.3.1** / 2.x **2.23.1**, Netty **4.2.22**, JSoup **1.24.1**, org.json **20261213**, Vite **8.4.4**, TypeScript **7.1.2**, Next **16.5.3**, Playwright **1.66.1**, Cypress **16.6.0**, Vibium **26.11.16**, Guava **33.8.0-jre**, OpenTelemetry **1.69.1**, Vitest **5.1.2**, Locust **2.48.0**, FastAPI floor **>=0.168.3**, numpy **2.5.5**, pandas **3.1.2**, Allure Java **3.2.0**, Allure3 CLI **3.34.1**, Allure2 CLI **2.46.2**, npm overrides including **minimatch ^11.0.10** / Cypress **cross-spawn ^7.1.2** / **ws ^7.5.15** / **undici ^8.14.1** / **qs 6.17.1** / **joi ^17.13.9** / **csv-parse ^7.0.3** / js-yaml **^5.5.1** / brace-expansion **^5.1.2** / postcss **8.5.34** / sharp **0.35.6** / Playwright **css-what ^8.1.0**; vibium `ws` lock **8.23.3**; last doc refresh 2026-12-18)
 - [Pre-Pipeline Validation](PRE_PIPELINE_VALIDATION.md) - Local validation checklist
 - Next Steps After PR #53 (archived) - Work plan and status
 
@@ -260,4 +265,4 @@ Modify the workflow's "Comment on Issues" step to integrate with your notificati
 
 ---
 
-**Last Updated**: 2026-12-11
+**Last Updated**: 2026-12-18

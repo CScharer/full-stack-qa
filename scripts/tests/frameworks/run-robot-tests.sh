@@ -21,7 +21,7 @@
 #   - Python 3.13+
 #   - Robot Framework installed for Python 3
 #   - Maven wrapper (./mvnw)
-#   - Java 21+ (for Maven)
+#   - Java 25+ (for Maven)
 #
 # Output:
 #   - Test results in target/robotframework-reports/

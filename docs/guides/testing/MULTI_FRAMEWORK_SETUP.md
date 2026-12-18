@@ -478,7 +478,7 @@ Selenide is a concise wrapper around Selenium WebDriver that provides a fluent A
 
 ### Prerequisites
 
-- Java 21+
+- Java 25+
 - Maven (configured in `pom.xml`)
 
 ### Setup
@@ -585,7 +585,7 @@ Selenium is the industry-standard web automation framework with extensive browse
 
 ### Prerequisites
 
-- Java 21+
+- Java 25+
 - Maven (configured in `pom.xml`)
 
 ### Setup

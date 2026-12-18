@@ -1,11 +1,11 @@
 # Allure Test Reporting
 
 **Status**: ✅ Configured with configurable Allure CLI (configured default: Allure3)
-**Version**: Allure2 CLI 2.46.2 (switchable), Allure3 CLI 3.33.0 (configured default), Allure2 Java libraries 2.35.6
+**Version**: Allure2 CLI 2.46.2 (switchable), Allure3 CLI 3.34.1 (configured default), Allure Java libraries 3.2.0
 **Frameworks**: TestNG, JUnit 5 (Jupiter) — both write to the same `allure-results` directory
 **Date**: November 8, 2025
 **Last Updated**: 2026-12-06
-**Note**: Allure CLI version is configurable via `config/environments.json`. Configured default is Allure3 CLI 3.33.0 (`allure.reportVersion` **3**). Switch to Allure2 CLI 2.46.2 by setting `allure.reportVersion` to `2`.
+**Note**: Allure CLI version is configurable via `config/environments.json`. Configured default is Allure3 CLI 3.34.1 (`allure.reportVersion` **3**). Switch to Allure2 CLI 2.46.2 by setting `allure.reportVersion` to `2`.
 
 ---
 
@@ -24,10 +24,10 @@ Allure Framework provides beautiful, interactive HTML test reports with:
 ## ✅ What's Configured
 
 ### Dependencies Added (pom.xml)
-- `allure-testng:2.35.6` - TestNG integration (Surefire listener writes TestNG results to Allure)
-- `allure-junit5:2.35.6` - JUnit 5 (Jupiter) integration (JUnit Platform extension writes JUnit results to Allure)
-- `allure-java-commons:2.35.6` - Core Allure functionality (`allure.version` in `pom.xml`)
-- **Note**: Allure CLI version is configurable via `config/environments.json`. Configured default is Allure3 CLI 3.33.0. Allure2 CLI **2.46.2** remains available. Java libraries remain at Allure2 **2.35.6** regardless of CLI version.
+- `allure-testng:3.2.0` - TestNG integration (Surefire listener writes TestNG results to Allure)
+- `allure-jupiter:3.2.0` - JUnit 5 (Jupiter) integration (JUnit Platform extension writes JUnit results to Allure; renamed from `allure-junit5` in Allure Java 3)
+- `allure-java-commons:3.2.0` - Core Allure functionality (`allure.version` in `pom.xml`)
+- **Note**: Allure CLI version is configurable via `config/environments.json`. Configured default is Allure3 CLI 3.34.1. Allure2 CLI **2.46.2** remains available. Java libraries stay at Allure Java **3.2.0** regardless of CLI version; `allure-maven` uses `allure-commandline.version` (**2.46.2**) for `reportVersion`.
 - `aspectjweaver` - For Allure `@Step` and `@Attachment` support (used by both TestNG and JUnit 5)
 
 **Important (JUnit Platform version alignment):** `allure-junit5` pulls `junit-platform-launcher` transitively. If your project is on JUnit 6.x, ensure `junit-platform-launcher` is pinned to the same `${junit.version}` (e.g., `6.1.3`) to avoid mixed JUnit Platform versions, which can cause Surefire errors like **“TestEngine with ID 'junit-jupiter' failed to discover tests”** in CI.
@@ -101,7 +101,7 @@ Allure CLI version is configured in `config/environments.json`:
   "reportVersion": 2,
   "cliVersion": {
     "2": "2.46.2",
-    "3": "3.33.0"
+    "3": "3.34.1"
   }
 }
 ```
@@ -133,13 +133,13 @@ scoop install allure
 #### Allure3 CLI (Optional)
 
 ```bash
-npm install -g allure@3.33.0
+npm install -g allure@3.34.1
 ```
 
 ### Verify Installation
 ```bash
 allure --version
-# Should show: 2.46.2 (if using Allure2) or 3.33.0 (if using Allure3)
+# Should show: 2.46.2 (if using Allure2) or 3.34.1 (if using Allure3)
 ```
 
 ---
@@ -480,7 +480,7 @@ Create `target/allure-results/environment.properties`:
 ```properties
 Browser=Chrome
 Browser.Version=120
-Selenium.Version=4.54.0
+Selenium.Version=4.55.0
 Grid.URL=http://selenium-hub:4444
 Java.Version=21
 ```
@@ -1231,7 +1231,7 @@ This section documents the historical context and key fixes that were implemente
 
 **Allure2 Upgrade**:
 - CLI upgraded from 2.25.0 to 2.36.0
-- Java libraries pinned via `allure.version` (**2.35.6** as of 2026-11-14)
+- Java libraries pinned via `allure.version` (**3.2.0** as of 2026-12-18)
 
 **Allure3 Integration**:
 - Allure3 CLI 3.0.0 successfully integrated
@@ -1329,12 +1329,12 @@ This section documents the historical context and key fixes that were implemente
 
 ### Overview
 
-**Allure CLI version is configurable** via `config/environments.json`. The project supports both Allure2 and Allure3 CLI, with **Allure3 CLI 3.33.0 set as the configured default** (`allure.reportVersion` **3**). This allows for easy switching between versions and testing both implementations.
+**Allure CLI version is configurable** via `config/environments.json`. The project supports both Allure2 and Allure3 CLI, with **Allure3 CLI 3.34.1 set as the configured default** (`allure.reportVersion` **3**). This allows for easy switching between versions and testing both implementations.
 
 **Current Configuration**:
-- **Configured default**: Allure3 CLI 3.33.0 (TypeScript-based)
+- **Configured default**: Allure3 CLI 3.34.1 (TypeScript-based)
 - **Switchable**: Allure2 CLI 2.46.2 (Java-based)
-- **Java Libraries**: Allure2 **2.35.6** (unchanged regardless of CLI version)
+- **Java Libraries**: Allure Java **3.2.0** (unchanged regardless of CLI version)
 
 ### Configuration
 
@@ -1346,7 +1346,7 @@ This section documents the historical context and key fixes that were implemente
     "reportVersion": 3,
     "cliVersion": {
       "2": "2.46.2",
-      "3": "3.33.0"
+      "3": "3.34.1"
     }
   }
 }
@@ -1373,7 +1373,7 @@ Both **Allure2** and **Allure3** are supported in this project. **Allure3 CLI** 
 | -- | -- | -- |
 | **Type** | Java-based | TypeScript-based |
 | **Installation** | Download binary from GitHub releases | Install via npm (`npm install -g allure`) |
-| **Version** | 2.46.2 (switchable) | 3.33.0 (configured default) |
+| **Version** | 2.46.2 (switchable) | 3.34.1 (configured default) |
 | **Repository** | `allure-framework/allure2` | `allure-framework/allure3` |
 | **Dependencies** | Requires Java runtime | Requires Node.js/npm |
 <!-- prettier-ignore-end -->
@@ -1402,7 +1402,7 @@ Both **Allure2** and **Allure3** are supported in this project. **Allure3 CLI** 
 #### 4. **What Stays the Same**
 
 **Java Libraries** (No Changes Required):
-- ✅ **Maven dependencies remain unchanged for CLI switches**: `io.qameta.allure:allure-testng:2.35.6` (and matching `allure-junit5` / `allure-java-commons`)
+- ✅ **Maven dependencies remain unchanged for CLI switches**: `io.qameta.allure:allure-testng:3.2.0` (and matching `allure-jupiter` / `allure-java-commons`)
 - ✅ **Test annotations remain the same**: `@Epic`, `@Feature`, `@Story`, `@Severity`, etc.
 - ✅ **Test code requires no changes**: All existing Allure annotations work identically
 - ✅ **Result format is compatible**: Both CLI versions read the same result files (`*-result.json`, `*-container.json`)
@@ -1577,7 +1577,7 @@ This method downloads the raw Allure result files and generates a fresh report l
 
 ```bash
 # Install Allure3 CLI via npm
-npm install -g allure@3.33.0
+npm install -g allure@3.34.1
 
 # Verify installation
 allure --version

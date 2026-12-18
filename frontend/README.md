@@ -1,14 +1,14 @@
 # Frontend Application
 
-This is a [Next.js](https://nextjs.org) project (App Router) with **TypeScript 6.0.3** and [Vitest](https://vitest.dev/) **4.1.x** (via [Vite](https://vite.dev/) **8.x**) for unit and component tests. It provides the user interface for the job search application.
+This is a [Next.js](https://nextjs.org) project (App Router) with **TypeScript 7.1** and [Vitest](https://vitest.dev/) **5.1.x** (via [Vite](https://vite.dev/) **8.x**) for unit and component tests. It provides the user interface for the job search application.
 
-> **Note:** TypeScript **7.x** is deferred. The native TS 7 package breaks Next 16's built-in type-check step and `eslint-config-next` (typescript-eslint peer `>=4.8.4 <6.1.0`), which prevented `next dev` from binding in CI. Stay on **6.0.3** until Next / eslint-config-next support TS 7. See [VERSION_TRACKING.md](../docs/process/VERSION_TRACKING.md).
+> **Note:** TypeScript **7** runs side-by-side with TypeScript **6**, following the [Next.js ESLint "With TypeScript 7" setup](https://nextjs.org/docs/app/api-reference/config/eslint). `@typescript/native` (`npm:typescript@^7.1.2`) provides `tsc` (TS 7). `typescript` is aliased to `npm:@typescript/typescript6` (provides `tsc6`), because `typescript-eslint` / `eslint-config-next` still need the TS 6 compiler API (peer `<6.1.0`). Do not replace the `typescript` alias with TS 7 — ESLint config loading fails. See [VERSION_TRACKING.md](../docs/process/VERSION_TRACKING.md).
 
 ## Getting Started
 
 ### Prerequisites
 
-- **Node.js** 20+ (aligned with the main `full-stack-qa` repo; see root [README.md](../README.md))
+- **Node.js** 22+, 26 LTS recommended (Vitest 5 / jsdom 31 do not support odd-numbered releases; aligned with the main `full-stack-qa` repo; see root [README.md](../README.md))
 - **npm** 9+
 
 ### Development
@@ -94,5 +94,5 @@ frontend/
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API
 - [Vite Documentation](https://vite.dev/guide/) - dev server and test runner base (Vitest uses Vite 8.x in this project)
 - [Vitest Documentation](https://vitest.dev/) - testing framework
-- [TypeScript Documentation](https://www.typescriptlang.org/docs/) - TypeScript 6
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/) - TypeScript 7
 - [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) - component testing

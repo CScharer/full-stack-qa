@@ -2,7 +2,7 @@
 # Multi-stage build for efficient test execution
 
 # Stage 1: Build stage
-FROM maven:3.9.9-eclipse-temurin-21 AS build
+FROM maven:3.10.3-eclipse-temurin-25 AS build
 
 LABEL maintainer="CJS Consulting, L.L.C"
 LABEL description="Selenium Test Automation Framework with Cucumber BDD"
@@ -18,7 +18,7 @@ COPY mvnw pom.xml ./
 # Download dependencies (this layer will be cached)
 # Note: dependency:go-offline may fail for some plugins, continue anyway
 # Clear any cached failures first to ensure fresh downloads
-# Use 'mvn' directly since the base image already has Maven 3.9.9 installed
+# Use 'mvn' directly since the base image already has Maven 3.10.3 installed
 RUN rm -rf ~/.m2/repository/org/apache/maven/plugins/maven-compiler-plugin || true
 RUN mvn -ntp dependency:go-offline -B || echo "Some dependencies could not be resolved offline"
 
@@ -34,7 +34,7 @@ COPY checkstyle-custom.xml checkstyle-suppressions.xml ./
 # Build the project (skip tests in build stage)
 # Optimized: Added cleanup of Maven cache after build to reduce image size
 # Clear cached failures and force update to ensure fresh downloads
-# Use 'mvn' directly since the base image already has Maven 3.9.9 installed
+# Use 'mvn' directly since the base image already has Maven 3.10.3 installed
 RUN rm -rf ~/.m2/repository/org/apache/maven/plugins/maven-compiler-plugin || true \
     && mvn -ntp -U clean package -DskipTests \
     && rm -rf ~/.m2/repository/*/SNAPSHOT \
@@ -42,7 +42,7 @@ RUN rm -rf ~/.m2/repository/org/apache/maven/plugins/maven-compiler-plugin || tr
 
 # Stage 2: Runtime stage
 # Optimized: Using JRE instead of JDK (saves ~100-150MB, tests are pre-compiled)
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 
 LABEL maintainer="CJS Consulting, L.L.C"
 
@@ -57,11 +57,10 @@ RUN set -eux; \
     wget \
     gnupg \
     ca-certificates; \
-    # Node.js 20 (for Cypress and Playwright)
-    curl -fsSL https://deb.nodesource.com/setup_20.x | bash -; \
+    # Node.js 26 LTS (for Cypress and Playwright)
+    curl -fsSL https://deb.nodesource.com/setup_26.x | bash -; \
     apt-get install -y --no-install-recommends nodejs; \
-    # Pin npm to latest 11.x — npm@latest (12+) requires Node 22+
-    npm install -g npm@11; \
+    npm install -g npm@latest; \
     # Python 3.13 (for Robot Framework) - use python3 if 3.13 not available
     (apt-get install -y --no-install-recommends python3.13 python3.13-venv python3-pip \
     || apt-get install -y --no-install-recommends python3 python3-venv python3-pip); \
