@@ -50,6 +50,12 @@ jobs:
           key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
           restore-keys: maven-${{ runner.os }}-
 
+      - name: Cache Maven Wrapper distribution
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/wrapper
+          key: maven-wrapper-${{ runner.os }}-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
+
       - name: Set up Python
         if: inputs.be_test_type == 'all' || inputs.be_test_type == 'locust-only' || inputs.be_test_type == 'smoke'
         uses: actions/setup-python@v7

@@ -307,11 +307,12 @@ STAGE 7: PIPELINE SUMMARY
 
 ### Test Job Optimizations (Implemented 2025-12-29)
 
-Java-based test jobs (`smoke-tests`, `grid-tests`, `mobile-browser-tests`, `responsive-design-tests`, `selenide-tests`) have been optimized to reduce redundant build steps:
+Java-based test jobs (`smoke-tests`, `grid-tests`, `grid-tests-safari`, `mobile-browser-tests`, `responsive-design-tests`, `selenide-tests`) have been optimized to reduce redundant build steps:
 
 #### 1. Compiled Classes Reuse ✅
 - **Implementation**: Test jobs download `compiled-classes` artifact from `build-and-compile` job
 - **Script**: `scripts/ci/run-maven-tests.sh` checks for pre-compiled classes and reuses them
+- **Why it matters for 429s**: A job that compiles runs the full build lifecycle, so Maven resolves every build plugin (for example `fmt-maven-plugin`, even with `-Dfmt.skip=true`). Any plugin missing from the Maven cache is then downloaded from Maven Central, which can be rate limited. `grid-tests` lacked this download step until December 2026 and failed that way.
 - **Savings**: ~11 seconds per job (compilation time)
 - **Status**: ✅ Working correctly
 
