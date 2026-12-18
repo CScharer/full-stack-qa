@@ -144,13 +144,17 @@ public final class GridBrowser {
             attempt,
             attempts,
             SAFARI_RETRY_DELAY_MS);
-        try {
-          Thread.sleep(SAFARI_RETRY_DELAY_MS);
-        } catch (InterruptedException interrupted) {
-          Thread.currentThread().interrupt();
-          throw e;
-        }
       }
+      waitBeforeRetry();
+    }
+  }
+
+  private static void waitBeforeRetry() {
+    try {
+      Thread.sleep(SAFARI_RETRY_DELAY_MS);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new IllegalStateException("Interrupted while waiting to retry the Safari session", e);
     }
   }
 }

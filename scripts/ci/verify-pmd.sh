@@ -101,13 +101,15 @@ else
 fi
 
 # Check for actual PMD execution errors (not Maven warnings)
-# Look for PMD-specific error patterns, excluding Maven plugin warnings
-if grep -qiE "(PMD.*error|PMD.*exception|Failed to execute.*pmd|BUILD FAILURE)" /tmp/pmd-output.log; then
+# Look for PMD-specific error patterns, excluding Maven plugin warnings and violation lines
+# (a violation message such as "does not preserve the stack trace of exception" is not an error)
+PMD_ERROR_PATTERN="(PMD.*error|PMD.*exception|Failed to execute.*pmd|BUILD FAILURE)"
+if grep -v "PMD Failure:" /tmp/pmd-output.log | grep -qiE "$PMD_ERROR_PATTERN"; then
   echo ""
   echo "::error::PMD encountered an error during execution"
   echo ""
   echo "Error details:"
-  grep -iE "(PMD.*error|PMD.*exception|Failed to execute.*pmd|BUILD FAILURE)" /tmp/pmd-output.log | head -10
+  grep -v "PMD Failure:" /tmp/pmd-output.log | grep -iE "$PMD_ERROR_PATTERN" | head -10
   exit 1
 fi
 
