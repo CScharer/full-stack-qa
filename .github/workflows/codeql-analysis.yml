@@ -33,13 +33,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Cache Maven repository
+      - name: Restore Maven repository
         if: matrix.language == 'java'
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: ~/.m2/repository
-          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
-          restore-keys: maven-${{ runner.os }}-
+          key: maven-repo-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-repo-${{ runner.os }}-
+            maven-${{ runner.os }}-
 
       - name: Cache Maven Wrapper distribution
         if: matrix.language == 'java'

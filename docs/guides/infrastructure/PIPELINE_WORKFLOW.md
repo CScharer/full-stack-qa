@@ -312,7 +312,7 @@ Java-based test jobs (`smoke-tests`, `grid-tests`, `grid-tests-safari`, `mobile-
 #### 1. Compiled Classes Reuse ✅
 - **Implementation**: Test jobs download `compiled-classes` artifact from `build-and-compile` job
 - **Script**: `scripts/ci/run-maven-tests.sh` checks for pre-compiled classes and reuses them
-- **Why it matters for 429s**: A job that compiles runs the full build lifecycle, so Maven resolves every build plugin (for example `fmt-maven-plugin`, even with `-Dfmt.skip=true`). Any plugin missing from the Maven cache is then downloaded from Maven Central, which can be rate limited. `grid-tests` lacked this download step until December 2026 and failed that way.
+- **Maven plugins**: Reusing classes skips compilation, but the `test` phase still resolves every build plugin in the lifecycle (for example `fmt-maven-plugin`, even with `-Dfmt.skip=true`). Build & Compile is the only job that saves the Maven repository cache, after a warm-up test run, so those plugins come from the cache instead of Maven Central (see [CI Troubleshooting](../troubleshooting/CI_TROUBLESHOOTING.md)).
 - **Savings**: ~11 seconds per job (compilation time)
 - **Status**: ✅ Working correctly
 
