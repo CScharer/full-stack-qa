@@ -437,7 +437,7 @@ jobs:
       - name: Use compiled classes or compile if needed
         run: |
           chmod +x scripts/ci/reuse-or-compile.sh
-          ./scripts/ci/reuse-or-compile.sh "docker-compiled-classes/target"
+          ./scripts/ci/reuse-or-compile.sh "docker-compiled-classes"
 
       - name: Upload compiled classes
         uses: actions/upload-artifact@v7

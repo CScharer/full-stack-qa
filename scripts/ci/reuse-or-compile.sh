@@ -4,7 +4,9 @@
 
 set -e
 
-DOCKER_CLASSES_DIR=${1:-"docker-compiled-classes/target"}
+# upload-artifact drops the uploaded folder itself, so compiled-classes-from-docker (uploaded from
+# docker-compiled-classes/target/) downloads with classes/ and test-classes/ at its top level
+DOCKER_CLASSES_DIR=${1:-"docker-compiled-classes"}
 
 echo "🔍 Checking for compiled classes from Docker build..."
 
