@@ -117,7 +117,7 @@ This document provides a centralized reference for all scheduled jobs (cron jobs
 - Can be triggered manually via `workflow_dispatch` in GitHub Actions UI
 - Select environment: `dev`, test_type: `all`, test_suite: `all`, performance_test_type: `all`
 
-**Note**: This job automatically detects if it's Sunday and runs with full performance tests. On other days, the nightly job runs with smoke performance tests only.
+**Note**: This job runs with full performance tests when the weekly cron (`0 9 * * 0`) triggered it, read from `github.event.schedule`. GitHub can start a scheduled run hours late (the Dec 14, 2026 run started Monday 00:19 UTC), so the job does not check the current day. Any other schedule runs as nightly, with smoke performance tests only.
 
 ---
 

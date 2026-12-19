@@ -27,6 +27,7 @@ echo ""
 BEFORE_COUNT=$(find "$RESULTS_DIR" -name "*-result.json" 2>/dev/null | wc -l | tr -d ' ')
 echo "📊 Found $BEFORE_COUNT result files to process"
 
+export RESULTS_DIR
 python3 <<'PYTHON_SCRIPT'
 import json
 import os

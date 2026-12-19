@@ -162,22 +162,21 @@ jobs:
       is_nightly: ${{ steps.check-day.outputs.is_nightly || 'false' }}
       be_test_type: ${{ steps.check-day.outputs.be_test_type || 'smoke' }}
     steps:
-      - name: Check day of week (for scheduled runs)
+      - name: Check weekly or nightly schedule (for scheduled runs)
         id: check-day
         run: |
-          # For scheduled runs, determine if it's weekly (Sunday) or nightly (other days)
+          # For scheduled runs, determine if it's weekly or nightly from the cron that fired.
+          # GitHub can start a scheduled run hours late, so the current day is not reliable.
           if [ "${{ github.event_name }}" == "schedule" ]; then
-            # Get day of week (0=Sunday, 1=Monday, ..., 6=Saturday)
-            DAY_OF_WEEK=$(date -u +%w)
-            if [ "$DAY_OF_WEEK" == "0" ]; then
-              echo "📅 Sunday detected - This is a WEEKLY scheduled run"
+            if [ "${{ github.event.schedule }}" == "0 9 * * 0" ]; then
+              echo "📅 Weekly cron (0 9 * * 0) - This is a WEEKLY scheduled run"
               {
                 echo "is_weekly=true"
                 echo "is_nightly=false"
                 echo "be_test_type=all"
               } >> "$GITHUB_OUTPUT"
             else
-              echo "🌙 Not Sunday - This is a NIGHTLY scheduled run"
+              echo "🌙 Cron '${{ github.event.schedule }}' - This is a NIGHTLY scheduled run"
               {
                 echo "is_weekly=false"
                 echo "is_nightly=true"
@@ -1262,6 +1261,29 @@ jobs:
           pattern: "*-results-prod"
           path: all-test-results/results-prod
           merge-multiple: true
+
+      # grid-results-<browser>-<env> does not match "*-results-<env>". Each artifact keeps its own
+      # folder so merge-allure-results.sh can read the browser from the path.
+      - name: Download Grid test results (DEV)
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: "grid-results-*-dev"
+          path: all-test-results/results-dev
+
+      - name: Download Grid test results (TEST)
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: "grid-results-*-test"
+          path: all-test-results/results-test
+
+      - name: Download Grid test results (PROD)
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: "grid-results-*-prod"
+          path: all-test-results/results-prod
 
       - name: Download be allure results (DEV)
         uses: actions/download-artifact@v8

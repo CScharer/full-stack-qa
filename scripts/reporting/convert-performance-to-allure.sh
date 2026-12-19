@@ -47,7 +47,7 @@ set -e
 
 # Source shared metadata utilities
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/ci/allure-metadata-utils.sh" 2>/dev/null || {
+source "$SCRIPT_DIR/../ci/allure-metadata-utils.sh" 2>/dev/null || {
     # Fallback if sourcing fails
     get_verification_metadata_json() {
         local env="$1"
@@ -128,16 +128,19 @@ create_allure_result() {
     local description="$4"
     local full_name="${5:-$name}"
     local environment="${6:-}"  # Optional environment parameter
+    local extra_params="${7:-}"  # Optional comma-separated parameter objects (for example, load-test stats)
     
     local uuid=$(generate_uuid)
     local timestamp=$(date +%s)000
     local history_id=$(generate_hash "$full_name")
+    # Each tool gets its own report group, from the name prefix ("Locust: ..." -> "Locust Load Tests")
+    local suite="${name%%:*} Load Tests"
     
     # Build labels array
     local labels_json='[
     {
       "name": "suite",
-      "value": "Performance Tests"
+      "value": "'"$suite"'"
     },
     {
       "name": "testClass",
@@ -179,7 +182,16 @@ create_allure_result() {
 $(echo "$verification_metadata" | sed 's/^\[//;s/\]$//')"
         fi
         
+        if [ -n "$extra_params" ]; then
+            params_json="${params_json},
+${extra_params}"
+        fi
+        
         params_json="${params_json}
+  ]"
+    elif [ -n "$extra_params" ]; then
+        params_json="[
+${extra_params}
   ]"
     fi
     
@@ -317,6 +329,58 @@ if [ -d "$PERFORMANCE_RESULTS_DIR/jmeter" ]; then
     fi
 fi
 
+# Convert one Locust *_stats.csv into a single result, with the "Aggregated" row's stats as parameters.
+# Columns: Type,Name,Request Count,Failure Count,Median,Average,Min,Max,Average Content Size,Requests/s,
+# Failures/s,50%,66%,75%,80%,90%,95%,...
+# Stats change every run, so they are "excluded" to keep them out of the historyId.
+convert_locust_stats() {
+    local csv_file="$1"
+    local test_label="$2"   # for example "Quick Smoke Test"
+    local full_name="$3"
+    local duration="$4"
+
+    local stats
+    stats=$(awk -F',' 'NR>1 && $2=="Aggregated" {gsub(/"/, ""); printf "%d %d %s %.1f %s %.1f %.2f", $3, $4, $5, $6, $17, $8, $10}' "$csv_file")
+    if [ -z "$stats" ]; then
+        echo "   ⚠️  No Aggregated row in $(basename "$csv_file"); skipping"
+        return 0
+    fi
+
+    local total failed median average p95 max rps
+    read -r total failed median average p95 max rps <<< "$stats"
+    echo "   📊 Parsed: TOTAL_REQUESTS=$total, FAILED_REQUESTS=$failed"
+
+    local status="passed"
+    local description="Locust ${test_label} - All ${total} requests passed successfully"
+    if [ "$failed" -gt 0 ]; then
+        status="failed"
+        description="Locust ${test_label} - ${failed} failed requests out of ${total} total"
+    fi
+
+    local stats_params
+    stats_params=$(cat <<EOF
+    {"name": "Total Requests", "value": "${total}", "excluded": true},
+    {"name": "Failed Requests", "value": "${failed}", "excluded": true},
+    {"name": "Requests/s", "value": "${rps}", "excluded": true},
+    {"name": "Median Response Time (ms)", "value": "${median}", "excluded": true},
+    {"name": "Average Response Time (ms)", "value": "${average}", "excluded": true},
+    {"name": "95th Percentile (ms)", "value": "${p95}", "excluded": true},
+    {"name": "Max Response Time (ms)", "value": "${max}", "excluded": true}
+EOF
+)
+
+    create_allure_result \
+        "Locust: ${test_label}" \
+        "$status" \
+        "$duration" \
+        "$description" \
+        "$full_name" \
+        "${ALLURE_ENVIRONMENT:-}" \
+        "$stats_params"
+
+    echo "   ✅ Converted: ${test_label} (${total} requests)"
+}
+
 # Convert Locust Results
 if [ -d "$PERFORMANCE_RESULTS_DIR/locust" ]; then
     echo "📊 Converting Locust results..."
@@ -328,121 +392,29 @@ if [ -d "$PERFORMANCE_RESULTS_DIR/locust" ]; then
     # Check for API load test results
     if [ -f "$PERFORMANCE_RESULTS_DIR/locust/api-load-stats_stats.csv" ]; then
         echo "   ✅ Found: api-load-stats_stats.csv"
-        # Locust CSV format: Type, Name, Request Count, Failure Count, Median response time, Average response time, Min response time, Max response time, Average Content Size, Requests/s
-        # Request Count is column 3, Failure Count is column 4
-        # First try to get from "Total" row if it exists
-        TOTAL_REQUESTS=$(awk -F',' 'NR>1 && $1=="Total" {gsub(/"/, "", $3); print int($3+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/api-load-stats_stats.csv" 2>/dev/null || echo "0")
-        FAILED_REQUESTS=$(awk -F',' 'NR>1 && $1=="Total" {gsub(/"/, "", $4); print int($4+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/api-load-stats_stats.csv" 2>/dev/null || echo "0")
-        
-        # If Total row doesn't have values, sum all rows (excluding header and Total)
-        if [ -z "$TOTAL_REQUESTS" ] || [ "$TOTAL_REQUESTS" = "0" ]; then
-            TOTAL_REQUESTS=$(awk -F',' 'NR>1 && $1!="Total" && $1!="Aggregated" {gsub(/"/, "", $3); sum+=$3} END {print int(sum+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/api-load-stats_stats.csv" 2>/dev/null || echo "0")
-            FAILED_REQUESTS=$(awk -F',' 'NR>1 && $1!="Total" && $1!="Aggregated" {gsub(/"/, "", $4); sum+=$4} END {print int(sum+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/api-load-stats_stats.csv" 2>/dev/null || echo "0")
-        fi
-        
-        if [ "$FAILED_REQUESTS" -gt 0 ]; then
-            STATUS="failed"
-            DESCRIPTION="Locust API Load Test - $FAILED_REQUESTS failed requests out of $TOTAL_REQUESTS total"
-        else
-            STATUS="passed"
-            DESCRIPTION="Locust API Load Test - All $TOTAL_REQUESTS requests passed successfully"
-        fi
-        
-        # Get environment from environment variable if set
-        ENV_FOR_TEST="${ALLURE_ENVIRONMENT:-}"
-        
-        create_allure_result \
-            "Locust: API Load Test" \
-            "$STATUS" \
-            120000 \
-            "$DESCRIPTION" \
-            "Performance.Locust.API" \
-            "$ENV_FOR_TEST"
-        
-        echo "   ✅ Converted: API Load Test ($TOTAL_REQUESTS requests)"
+        convert_locust_stats "$PERFORMANCE_RESULTS_DIR/locust/api-load-stats_stats.csv" \
+            "API Load Test" "Performance.Locust.API" 120000
     fi
     
     # Check for smoke test results (30 second quick test)
     if [ -f "$PERFORMANCE_RESULTS_DIR/locust/quick-smoke_stats.csv" ]; then
         echo "   ✅ Found: quick-smoke_stats.csv (smoke test)"
-        # Locust CSV format: Type, Name, Request Count, Failure Count, Median response time, Average response time, Min response time, Max response time, Average Content Size, Requests/s
-        # Handle quoted fields and use proper column indices (Request Count is column 3, Failure Count is column 4)
-        # First try to get from "Total" row if it exists
-        TOTAL_REQUESTS=$(awk -F',' 'NR>1 && $1=="Total" {gsub(/"/, "", $3); print int($3+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/quick-smoke_stats.csv" 2>/dev/null || echo "0")
-        FAILED_REQUESTS=$(awk -F',' 'NR>1 && $1=="Total" {gsub(/"/, "", $4); print int($4+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/quick-smoke_stats.csv" 2>/dev/null || echo "0")
-        
-        # If Total row doesn't have values, sum all rows (excluding header and Total)
-        if [ -z "$TOTAL_REQUESTS" ] || [ "$TOTAL_REQUESTS" = "0" ]; then
-            # Try with column 3 (Request Count) and column 4 (Failure Count) - Locust CSV format
-            TOTAL_REQUESTS=$(awk -F',' 'NR>1 && $1!="Total" && $1!="Aggregated" {gsub(/"/, "", $3); sum+=$3} END {print int(sum+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/quick-smoke_stats.csv" 2>/dev/null || echo "0")
-            FAILED_REQUESTS=$(awk -F',' 'NR>1 && $1!="Total" && $1!="Aggregated" {gsub(/"/, "", $4); sum+=$4} END {print int(sum+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/quick-smoke_stats.csv" 2>/dev/null || echo "0")
-        fi
-        
-        # Fallback: try with column 2 and 3 (if format is different)
-        if [ -z "$TOTAL_REQUESTS" ] || [ "$TOTAL_REQUESTS" = "0" ]; then
-            TOTAL_REQUESTS=$(awk -F',' 'NR>1 && $1!="Total" && $1!="Aggregated" {gsub(/"/, "", $2); sum+=$2} END {print int(sum+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/quick-smoke_stats.csv" 2>/dev/null || echo "0")
-            FAILED_REQUESTS=$(awk -F',' 'NR>1 && $1!="Total" && $1!="Aggregated" {gsub(/"/, "", $3); sum+=$3} END {print int(sum+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/quick-smoke_stats.csv" 2>/dev/null || echo "0")
-        fi
-        
-        # Debug output
-        echo "   📊 Parsed: TOTAL_REQUESTS=$TOTAL_REQUESTS, FAILED_REQUESTS=$FAILED_REQUESTS"
-        
-        if [ "$FAILED_REQUESTS" -gt 0 ]; then
-            STATUS="failed"
-            DESCRIPTION="Locust Quick Smoke Test - $FAILED_REQUESTS failed requests out of $TOTAL_REQUESTS total"
-        else
-            STATUS="passed"
-            DESCRIPTION="Locust Quick Smoke Test - All $TOTAL_REQUESTS requests passed successfully"
-        fi
-        
-        # Get environment from environment variable if set
-        ENV_FOR_TEST="${ALLURE_ENVIRONMENT:-}"
-        
-        create_allure_result \
-            "Locust: Quick Smoke Test" \
-            "$STATUS" \
-            30000 \
-            "$DESCRIPTION" \
-            "Performance.Locust.QuickSmoke" \
-            "$ENV_FOR_TEST"
-        
-        echo "   ✅ Converted: Quick Smoke Test ($TOTAL_REQUESTS requests)"
+        convert_locust_stats "$PERFORMANCE_RESULTS_DIR/locust/quick-smoke_stats.csv" \
+            "Quick Smoke Test" "Performance.Locust.QuickSmoke" 30000
     fi
     
     # Check for comprehensive test results
     if [ -f "$PERFORMANCE_RESULTS_DIR/locust/comprehensive-stats_stats.csv" ]; then
         echo "   ✅ Found: comprehensive-stats_stats.csv"
-        # Locust CSV format: Type, Name, Request Count, Failure Count, ...
-        # Request Count is column 3, Failure Count is column 4
-        TOTAL_REQUESTS=$(awk -F',' 'NR>1 && $1=="Total" {gsub(/"/, "", $3); print int($3+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/comprehensive-stats_stats.csv" 2>/dev/null || echo "0")
-        FAILED_REQUESTS=$(awk -F',' 'NR>1 && $1=="Total" {gsub(/"/, "", $4); print int($4+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/comprehensive-stats_stats.csv" 2>/dev/null || echo "0")
-        
-        # If Total row doesn't have values, sum all rows
-        if [ -z "$TOTAL_REQUESTS" ] || [ "$TOTAL_REQUESTS" = "0" ]; then
-            TOTAL_REQUESTS=$(awk -F',' 'NR>1 && $1!="Total" && $1!="Aggregated" {gsub(/"/, "", $3); sum+=$3} END {print int(sum+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/comprehensive-stats_stats.csv" 2>/dev/null || echo "0")
-            FAILED_REQUESTS=$(awk -F',' 'NR>1 && $1!="Total" && $1!="Aggregated" {gsub(/"/, "", $4); sum+=$4} END {print int(sum+0.5)}' "$PERFORMANCE_RESULTS_DIR/locust/comprehensive-stats_stats.csv" 2>/dev/null || echo "0")
-        fi
-        
-        if [ "$FAILED_REQUESTS" -gt 0 ]; then
-            STATUS="failed"
-            DESCRIPTION="Locust Comprehensive Load Test - $FAILED_REQUESTS failed requests out of $TOTAL_REQUESTS total"
-        else
-            STATUS="passed"
-            DESCRIPTION="Locust Comprehensive Load Test - All $TOTAL_REQUESTS requests passed successfully"
-        fi
-        
-        # Get environment from environment variable if set
-        ENV_FOR_TEST="${ALLURE_ENVIRONMENT:-}"
-        
-        create_allure_result \
-            "Locust: Comprehensive Load Test" \
-            "$STATUS" \
-            180000 \
-            "$DESCRIPTION" \
-            "Performance.Locust.Comprehensive" \
-            "$ENV_FOR_TEST"
-        
-        echo "   ✅ Converted: Comprehensive Load Test ($TOTAL_REQUESTS requests)"
+        convert_locust_stats "$PERFORMANCE_RESULTS_DIR/locust/comprehensive-stats_stats.csv" \
+            "Comprehensive Load Test" "Performance.Locust.Comprehensive" 180000
+    fi
+    
+    # Check for web load test results
+    if [ -f "$PERFORMANCE_RESULTS_DIR/locust/web-load-stats_stats.csv" ]; then
+        echo "   ✅ Found: web-load-stats_stats.csv"
+        convert_locust_stats "$PERFORMANCE_RESULTS_DIR/locust/web-load-stats_stats.csv" \
+            "Web Load Test" "Performance.Locust.Web" 180000
     fi
     
     # If no CSV files were found, show what files exist

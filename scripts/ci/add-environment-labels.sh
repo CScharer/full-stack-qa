@@ -72,6 +72,7 @@ import json
 import os
 import sys
 import hashlib
+import re
 from pathlib import Path
 
 results_dir = os.environ.get('RESULTS_DIR', 'allure-results-combined')
@@ -266,6 +267,17 @@ for result_file in all_files:
             "value": env.upper()
         })
         
+        # allure-jupiter names TestNG runs by invocation index: "[0]", or "[7] (1920, 1080), Desktop (Full HD)"
+        # for a data-provider row. Rebuild the name from the method and keep the row's arguments.
+        data_row_args = ""
+        raw_name = data.get('name', '')
+        index_match = re.match(r'^\[\d+\]\s*(.*)$', raw_name) if isinstance(raw_name, str) else None
+        if index_match:
+            test_method = next((l.get('value') for l in data.get('labels', []) if l.get('name') == 'testMethod'), '')
+            if test_method:
+                data_row_args = index_match.group(1).strip()
+                data['name'] = f"{test_method} {data_row_args}".strip()
+
         browser = browser_mapping.get(result_file.name)
         if browser:
             data['parameters'] = [p for p in data['parameters'] if p.get('name') != 'Browser']
@@ -521,6 +533,63 @@ for result_file in all_files:
                         suite_val = next((l.get('value', '') for l in labels if l.get('name') == 'suite'), 'N/A')
                         print(f"   🔧 Updated {file_type} file for Smoke test: {file_name[:50]}... (suite={suite_val})")
                     smoke_updated += 1
+
+        # Report groups are prefixed with the framework the tests use. The JUnit 5 adapter uses the
+        # class name as the suite when a class has no Allure suite; TestNgAllureResultNames turns it
+        # into words when it runs, so both forms are listed.
+        suite_renames = {
+            'Smoke Tests': 'Selenium Smoke Tests',
+            'com.cjs.qa.utilities.PageObjectGeneratorBrowserTest': 'Selenium Smoke Tests - PageObjectGeneratorBrowserTest',
+            'Page Object Generator Browser Test': 'Selenium Smoke Tests - PageObjectGeneratorBrowserTest',
+            'com.cjs.qa.junit.tests.mobile.MobileBrowserTests': 'Selenium Mobile Browser Tests',
+            'Mobile Browser Tests': 'Selenium Mobile Browser Tests',
+            'com.cjs.qa.junit.tests.mobile.ResponsiveDesignTests': 'Selenium Responsive Design Tests',
+            'Responsive Design Tests': 'Selenium Responsive Design Tests',
+        }
+        for label in data.get('labels', []):
+            if label.get('name') == 'suite' and label.get('value') in suite_renames:
+                label['value'] = suite_renames[label['value']]
+
+        # Browser each single-browser group runs in CI. Keep in sync with env-fe.yml and the framework
+        # configs: Cypress has no --browser (Electron), Playwright runs only the chromium project on CI,
+        # Robot/Selenide/Selenium use the Chrome Grid node, and Vibium launches Chrome.
+        group_browsers = {
+            'Cypress Tests': 'Electron',
+            'Playwright Tests': 'Chromium',
+            'Robot Framework Tests': 'Chrome',
+            'Selenide Tests': 'Chrome',
+            'Selenium Smoke Tests': 'Chrome',
+            'Selenium Smoke Tests - PageObjectGeneratorBrowserTest': 'Chrome',
+            'Selenium Mobile Browser Tests': 'Chrome',
+            'Selenium Responsive Design Tests': 'Chrome',
+            'Vibium Tests': 'Chrome',
+        }
+        for label in data.get('labels', []):
+            if label.get('name') == 'suite' and label.get('value') in group_browsers:
+                label['value'] = f"{label['value']} ({group_browsers[label['value']]})"
+
+        # Each browser's Grid run gets its own top-level group ("GUI-Selenium Grid Tests (Firefox)" after the prefix below)
+        if browser and 'labels' in data:
+            data['labels'] = [l for l in data['labels'] if l.get('name') not in ('suite', 'parentSuite')]
+            data['labels'].append({"name": "suite", "value": f"Selenium Grid Tests ({browser.title()})"})
+
+        # Prefix every group with its test layer: UI- for the JMeter/Locust web load tests (they hit the
+        # frontend), API- for the other load tests, AI- for Vibium, GUI- for the rest. Load test groups
+        # also end with "(HTTP)" since they use no browser.
+        # "Surefire test" containers are matched by name in the second pass below and in create-framework-containers.sh.
+        for label in data.get('labels', []):
+            suite_value = label.get('value', '')
+            if label.get('name') != 'suite' or suite_value in ('', 'Surefire test') or suite_value.startswith(('API-', 'AI-', 'GUI-', 'UI-')):
+                continue
+            if suite_value in ('JMeter Load Tests', 'Locust Load Tests') and 'Web Load Test' in data.get('name', ''):
+                label['value'] = f"UI-{suite_value} (HTTP)"
+            elif suite_value.endswith('Load Tests'):
+                # Load tools send plain HTTP requests, so the group says "(HTTP)" instead of a browser
+                label['value'] = f"API-{suite_value} (HTTP)"
+            elif suite_value.startswith('Vibium'):
+                label['value'] = f"AI-{suite_value}"
+            else:
+                label['value'] = f"GUI-{suite_value}"
         
         # Update historyId to include environment to prevent cross-environment deduplication
         # This allows the same test from different environments to be shown separately
@@ -533,6 +602,9 @@ for result_file in all_files:
             if p.get('name') != 'Environment' and not p.get('excluded')
         )
         params_suffix = f":{'|'.join(identity_params)}" if identity_params else ""
+        # TestNG data-provider arguments are not Allure parameters, so the row comes from the original name
+        if data_row_args:
+            params_suffix += f":row={data_row_args}"
         if 'fullName' in data:
             full_name = data.get('fullName', '')
             # Include environment in historyId to prevent cross-environment deduplication
