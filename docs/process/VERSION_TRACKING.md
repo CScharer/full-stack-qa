@@ -378,7 +378,7 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 | Python (setup-python) | 3.14 | 3.14 | [✅] | 2026-12-18 | `env-be.yml`, `env-fe.yml`, `env-fs.yml`, `dependency-submission.yml` |
 | actions/checkout | v7 | v7 | [✅] | 2026-12-18 | All workflows |
 | actions/setup-java | v6 | v6 | [✅] | 2026-12-18 | |
-| actions/cache | v6 | v6 | [✅] | 2026-12-18 | Maven repository cache (`ci.yml`, `env-fe.yml`, `env-be.yml`, `verify-formatting.yml`) |
+| actions/cache | v6 | v6 | [✅] | 2026-12-18 | Maven repository cache: `actions/cache/save` in Build & Compile (`ci.yml`), `actions/cache/restore` everywhere else (`ci.yml`, `env-fe.yml`, `env-be.yml`, `verify-formatting.yml`, `codeql-analysis.yml`); Maven Wrapper cache |
 | actions/setup-node | v7 | v7 | [✅] | 2026-12-18 | |
 | actions/setup-python | v7 | v7 | [✅] | 2026-12-18 | |
 | actions/upload-artifact | v7 | v7 | [✅] | 2026-12-18 | |

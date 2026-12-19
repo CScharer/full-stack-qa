@@ -408,12 +408,17 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: 'temurin'
 
-      - name: Cache Maven repository
-        uses: actions/cache@v6
+      # Only this job saves the Maven repository cache (every other job restores it without saving),
+      # so it must hold everything the test jobs resolve. Cache keys can't be overwritten.
+      - name: Restore Maven repository
+        id: maven-repo-cache
+        uses: actions/cache/restore@v6
         with:
           path: ~/.m2/repository
-          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
-          restore-keys: maven-${{ runner.os }}-
+          key: maven-repo-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-repo-${{ runner.os }}-
+            maven-${{ runner.os }}-
 
       - name: Cache Maven Wrapper distribution
         uses: actions/cache@v6
@@ -442,6 +447,24 @@ jobs:
           retention-days: 1
           if-no-files-found: ignore
 
+      # Runs one fast unit test with the test jobs' flags so the cache gets every lifecycle plugin
+      # (including skipped ones such as fmt-maven-plugin) and the Surefire JUnit Platform provider,
+      # which a run with no tests does not download.
+      - name: Resolve Maven plugins for the test jobs
+        id: warm-maven-repo
+        if: steps.maven-repo-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: |
+          ./mvnw -ntp test -Dtest=DateHelpersTests -Dsurefire.failIfNoSpecifiedTests=false \
+            -Dmaven.compiler.skip=true -Dcheckstyle.skip=true -Dfmt.skip=true -Djmeter.skip=true
+
+      - name: Save Maven repository
+        if: steps.warm-maven-repo.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.m2/repository
+          key: ${{ steps.maven-repo-cache.outputs.cache-primary-key }}
+
   code-quality-analysis:
     name: Code Quality Analysis
     runs-on: ubuntu-latest
@@ -463,12 +486,14 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: 'temurin'
 
-      - name: Cache Maven repository
-        uses: actions/cache@v6
+      - name: Restore Maven repository
+        uses: actions/cache/restore@v6
         with:
           path: ~/.m2/repository
-          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
-          restore-keys: maven-${{ runner.os }}-
+          key: maven-repo-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-repo-${{ runner.os }}-
+            maven-${{ runner.os }}-
 
       - name: Cache Maven Wrapper distribution
         uses: actions/cache@v6

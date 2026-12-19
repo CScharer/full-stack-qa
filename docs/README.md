@@ -106,6 +106,7 @@ This directory contains all project documentation and analysis reports for the C
 - ✅ **Maven wrapper download retries** — `run-maven-tests.sh` retries `./mvnw` when Maven Central rejects the Maven download (HTTP 429). See [CI Troubleshooting](guides/troubleshooting/CI_TROUBLESHOOTING.md).
 - ✅ **Readable, complete Allure results** — `TestNgAllureResultNames` restores TestNG names, suites, and retry grouping; the CI combine step keeps Grid browsers and environments separate. See [Allure Reporting](guides/testing/ALLURE_REPORTING.md).
 - ✅ **CI resilience** — Longer Maven Central 429 retries, a Maven cache that survives `pom.xml` changes, a cached Maven Wrapper distribution, and no GitHub Pages deploy when an environment was skipped. See [CI Troubleshooting](guides/troubleshooting/CI_TROUBLESHOOTING.md).
+- ✅ **Complete Maven cache for test jobs** — Only Build & Compile saves the Maven repository cache (after a warm-up test run); every other job only restores it, so test jobs no longer download build plugins from Maven Central. See [CI Troubleshooting](guides/troubleshooting/CI_TROUBLESHOOTING.md).
 - ✅ **Playwright integration tests re-enabled** — 9 tests rewritten for the two-step wizard on the shared page objects; they also exposed (and this fixes) six Next.js 16 `[id]` pages that always showed "not found". See [Integration Testing](guides/testing/INTEGRATION_TESTING.md).
 
 ### December 11, 2026
