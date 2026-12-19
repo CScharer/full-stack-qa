@@ -134,11 +134,11 @@ STAGE 7: PIPELINE SUMMARY
 - **Dependencies**: `detect-changes` (runs after detect-changes completes)
 - **Outputs**: 
   - `code-changed`: Passes through from `detect-changes`
-  - `is_weekly`: true if Sunday (weekly run), false otherwise
-  - `is_nightly`: true if not Sunday (nightly run), false otherwise
-  - `performance_test_type`: `all` for weekly (Sunday), `smoke` for nightly or non-scheduled runs
+  - `is_weekly`: true if the weekly cron (`0 9 * * 0`) triggered the run, read from `github.event.schedule` (not the current day, since GitHub can start a scheduled run hours late)
+  - `is_nightly`: true for any other scheduled run, false otherwise
+  - `performance_test_type`: `all` for weekly, `smoke` for nightly or non-scheduled runs
 - **Logic**:
-  - For scheduled runs: Determines if it's Sunday (weekly) or another day (nightly)
+  - For scheduled runs: Weekly if the cron that fired is `0 9 * * 0`, otherwise nightly
   - For non-scheduled runs: Sets defaults (is_weekly=false, is_nightly=false, performance_test_type=smoke)
 - **Note**: All downstream jobs depend on this job to get both code-changed status and schedule information
 

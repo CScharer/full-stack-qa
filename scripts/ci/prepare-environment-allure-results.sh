@@ -9,8 +9,11 @@
 #
 # This script:
 # 1. Copies Allure result files from test-results to allure-results
-# 2. Handles missing directories gracefully
-# 3. Reports counts of results and screenshots
+# 2. Records the environment, and the browser for grid-results-<browser>-<env> artifacts
+# 3. Converts Cypress, Playwright, Robot Framework, and Vibium output to Allure format
+# 4. Applies the same names, labels, and retry deduplication as the combined report
+# 5. Handles missing directories gracefully
+# 6. Reports counts of results and screenshots
 
 set -e
 
@@ -36,8 +39,18 @@ mkdir -p "$ALLURE_RESULTS_DIR"
 if [ -d "$TEST_RESULTS_DIR" ]; then
     echo "🔄 Copying Allure result files..."
     
-    # Copy result JSON files
-    result_count=$(find "$TEST_RESULTS_DIR" -name "*-result.json" -exec cp {} "$ALLURE_RESULTS_DIR/" \; 2>&1 | wc -l | tr -d ' ' || echo "0")
+    # Copy result JSON files with environment and browser markers (read by add-environment-labels.sh)
+    result_count=0
+    while read -r result_file; do
+        cp "$result_file" "$ALLURE_RESULTS_DIR/"
+        uuid=$(basename "${result_file%-result.json}")
+        echo "$ENVIRONMENT" > "$ALLURE_RESULTS_DIR/.env.${uuid}.marker"
+        browser=$(echo "$result_file" | sed -nE 's#.*grid-results-(chrome|firefox|edge|safari)-.*#\1#p')
+        if [ -n "$browser" ]; then
+            echo "$browser" > "$ALLURE_RESULTS_DIR/.browser.${uuid}.marker"
+        fi
+        result_count=$((result_count + 1))
+    done < <(find "$TEST_RESULTS_DIR" -name "*-result.json")
     
     # Copy container JSON files
     container_count=$(find "$TEST_RESULTS_DIR" -name "*-container.json" -exec cp {} "$ALLURE_RESULTS_DIR/" \; 2>&1 | wc -l | tr -d ' ' || echo "0")
@@ -54,6 +67,42 @@ else
     mkdir -p "$TEST_RESULTS_DIR"
 fi
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Cypress, Playwright, Robot Framework, and Vibium upload raw framework output, not Allure JSON.
+# Convert it with the same converters the combined report uses (prepare-combined-allure-results.sh).
+# Usage: convert_framework <label> <converter script> <file name to find>
+convert_framework() {
+    local label="$1" converter="$2" file_name="$3" found
+    found=$(find "$TEST_RESULTS_DIR" -name "$file_name" 2>/dev/null | head -1)
+    if [ -z "$found" ]; then
+        echo "   ⚠️  No $file_name found for $label ($ENVIRONMENT)"
+        return 0
+    fi
+    echo "   🔄 Converting $label results ($ENVIRONMENT) from $found"
+    if ! bash "$SCRIPT_DIR/$converter" "$ALLURE_RESULTS_DIR" "$(dirname "$found")" "$ENVIRONMENT"; then
+        echo "   ⚠️  $label conversion failed for $ENVIRONMENT (continuing)"
+    fi
+}
+
+echo ""
+echo "🔄 Converting framework results to Allure format..."
+convert_framework "Cypress" "convert-cypress-to-allure.sh" "cypress-results.json"
+convert_framework "Playwright" "convert-playwright-to-allure.sh" "junit.xml"
+convert_framework "Robot Framework" "convert-robot-to-allure.sh" "output.xml"
+convert_framework "Vibium" "convert-vibium-to-allure.sh" "vitest-results.json"
+echo ""
+
+bash "$SCRIPT_DIR/add-environment-labels.sh" "$ALLURE_RESULTS_DIR" "$TEST_RESULTS_DIR"
+bash "$SCRIPT_DIR/deduplicate-testng-retries.sh" "$ALLURE_RESULTS_DIR"
+
+# add-environment-labels.sh writes combined-report properties; this report covers one environment
+cat > "$ALLURE_RESULTS_DIR/environment.properties" <<EOF
+Environment=$ENVIRONMENT
+Report.Type=Environment
+Execution.Type=CI/CD
+EOF
+
 # Count final results
 final_result_count=$(find "$ALLURE_RESULTS_DIR" -name "*-result.json" 2>/dev/null | wc -l | tr -d ' ')
 final_screenshot_count=$(find "$ALLURE_RESULTS_DIR" -name "*.png" 2>/dev/null | wc -l | tr -d ' ')
@@ -62,4 +111,3 @@ echo ""
 echo "✅ Merge complete for $ENVIRONMENT!"
 echo "   Results: $final_result_count"
 echo "   Screenshots: $final_screenshot_count"
-

@@ -1515,6 +1515,15 @@ jobs:
           path: test-results
           merge-multiple: true
 
+      # grid-results-<browser>-<env> does not match "*-results-<env>". Each artifact keeps its own
+      # folder so prepare-environment-allure-results.sh can read the browser from the path.
+      - name: Download Grid test results for this environment
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: grid-results-*-${{ inputs.environment }}
+          path: test-results/grid
+
       - name: Prepare Allure results
         if: always()
         run: |
@@ -1534,7 +1543,8 @@ jobs:
           echo "Generating Allure report for ${{ inputs.environment }}..."
           # Allure3 CLI: Remove old report directory first, then generate
           rm -rf allure-report-${{ inputs.environment }}
-          allure generate allure-results -o allure-report-${{ inputs.environment }}
+          # allure.config.js groups the tree by suite (GUI-Selenium Smoke Tests (Chrome), GUI-Selenium Grid Tests (Firefox), ...)
+          allure generate allure-results -o allure-report-${{ inputs.environment }} --config allure.config.js
           echo "✅ Report generated!"
 
       - name: Upload Allure Report

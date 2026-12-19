@@ -857,7 +857,7 @@ The CI/CD pipeline generates combined Allure reports that merge test results fro
 - ✅ **Individual Test Results**: All frameworks show individual test cases (not summaries)
 - ✅ **Performance Test Integration**: BE test results are automatically converted and included
 - ✅ **GitHub Pages Deployment**: Reports are automatically deployed to GitHub Pages on `main` branch, but only when every expected environment's FE tests ran (succeeded or failed). If an environment was skipped or cancelled (for example PROD after a failed TEST gate), the deploy is skipped so a partial report doesn't replace the last complete one; the report is still uploaded as the `allure-report-combined-all-environments` artifact
-- ✅ **Safari Grid results**: Each environment's `Grid Tests - safari` job uploads `grid-results-safari-<env>`. The environment Allure report waits for that job, and the combined Allure report downloads those artifacts with the other `*-results-<env>` files.
+- ✅ **Safari Grid results**: Each environment's `Grid Tests - safari` job uploads `grid-results-safari-<env>`. The environment Allure report waits for that job. Both the environment and the combined Allure reports download it with the other `grid-results-*-<env>` artifacts.
 - ✅ **Multi.Environment Flag**: Correctly identifies when tests ran in multiple environments
 
 ### Implementation Details
@@ -927,7 +927,7 @@ Frontend framework test results are converted to Allure format:
   - Properly maps test statuses (passed/failed/skipped)
 - **Smoke Tests**: Automatically detected and grouped under "Smoke Tests" suite
   - Detected by `epic="Smoke Tests"` label in both `add-environment-labels.sh` and `create-framework-containers.sh`
-  - Suite label updated from "Surefire test" to "Smoke Tests" in result files
+  - Suite label updated from "Surefire test" to "Smoke Tests" in result files, then shown as "GUI-Selenium Smoke Tests (Chrome)" (see [TestNG Names and Report Groups](#testng-names-and-report-groups))
   - Grouped separately from "Surefire test" suite
   - Shows for all environments if environment labels are correctly set
 
@@ -949,11 +949,13 @@ Frontend framework test results are converted to Allure format:
 #### Performance Test Conversion
 
 Backend test results are converted to Allure format:
-- **Locust**: CSV files (`*_stats.csv`, `*_failures.csv`, `*_exceptions.csv`) converted to Allure JSON
-- **Gatling**: Simulation results converted to Allure format
-- **JMeter**: Test results converted to Allure format
+- **Locust**: CSV files (`*_stats.csv`, `*_failures.csv`, `*_exceptions.csv`) converted to Allure JSON. Each test (API Load, Quick Smoke, Comprehensive, Web Load) becomes one result per environment, with the `Aggregated` row's Total Requests, Failed Requests, Requests/s, and median, average, 95th percentile, and max response times as parameters (marked `excluded`, so they stay out of the `historyId`)
+- **Gatling**: Each `<simulation>-<timestamp>/` report folder becomes one result
+- **JMeter**: `results/api-results.jtl` and `results/web-results.jtl` each become one result, failed if any sample failed
+- Each tool has its own report group: "API-Locust Load Tests", "API-JMeter Load Tests", and "API-Gatling Load Tests". The JMeter and Locust Web Load Tests hit the frontend, so they are in "UI-JMeter Load Tests (HTTP)" and "UI-Locust Load Tests (HTTP)". Load test groups end with "(HTTP)" because the tools send plain HTTP requests and use no browser. Push and nightly runs only run the Locust Quick Smoke test; JMeter, Gatling, and the other Locust tests run on the weekly Sunday schedule (`be_test_type=all`)
+- `ci.yml` downloads all of an environment's BE artifacts into one flat `be-results-<env>` folder; `prepare-be-results.sh` finds the Locust CSVs, JMeter `results/*.jtl` files, and Gatling simulation folders there
 
-**Script**: `scripts/reporting/convert-performance-to-allure.sh`
+**Script**: `scripts/reporting/convert-performance-to-allure.sh`, called by `scripts/ci/prepare-be-results.sh` in the "Convert BE Results to Allure" job
   - Uses shared utility `scripts/ci/allure-metadata-utils.sh` for verification metadata
 
 ### Known Limitations
@@ -1095,6 +1097,7 @@ All test result converters now include verification metadata to prove results ar
 - All test result artifacts are downloaded with `merge-multiple: true`
 - Creates structure: `all-test-results/{framework}-results/{framework}-results-{env}/...`
 - May also create flat structure if artifacts overwrite each other
+- Grid artifacts (`grid-results-<browser>-<env>`) do not match `*-results-<env>`, so they have their own download step without `merge-multiple`. Each lands in `results-<env>/grid-results-<browser>-<env>/`, and `merge-allure-results.sh` reads the browser from that path. The per-environment report in `env-fe.yml` does the same into `test-results/grid/`
 
 #### Step 2: Environment Detection
 - Script detects which environments have artifacts
@@ -1121,8 +1124,17 @@ All test result converters now include verification metadata to prove results ar
 
 #### Environment Labeling
 - Each test result is labeled with its environment (dev, test, prod)
-- `historyId` includes environment: `md5(fullName:environment)`, plus non-environment parameters such as `Arguments` and `Browser`
+- `historyId` includes environment: `md5(fullName:environment)`, plus non-environment parameters such as `Browser`, plus the data-provider arguments for TestNG data rows
 - Prevents Allure from deduplicating the same test across different environments, data rows, or Grid browsers
+
+#### TestNG Names and Report Groups
+- Allure's JUnit 5 adapter names TestNG runs by invocation index (`[0]`, or `[7] (1920, 1080), Desktop (Full HD)` for a data row). `add-environment-labels.sh` rebuilds the name from the `testMethod` label and keeps the arguments, for example `testResponsiveBreakpoints (1920, 1080), Desktop (Full HD) [DEV]`
+- Grid results get a `[BROWSER]` name suffix, a **Browser** parameter, and their own suite: "GUI-Selenium Grid Tests (Chrome)", "GUI-Selenium Grid Tests (Edge)", "GUI-Selenium Grid Tests (Firefox)", and "GUI-Selenium Grid Tests (Safari)"
+- Report groups name the framework their tests use. `add-environment-labels.sh` renames the Selenium groups to "Selenium Smoke Tests", "Selenium Smoke Tests - PageObjectGeneratorBrowserTest", "Selenium Mobile Browser Tests", and "Selenium Responsive Design Tests" (the last three would otherwise show the Java class name). Cypress, Playwright, Robot Framework, Selenide, and Vibium groups already start with their framework's name
+- Browser groups end with the browser they run in CI: Cypress "(Electron)" (`cypress run` has no `--browser`), Playwright "(Chromium)" (only the `chromium` project runs when `CI` is set), and "(Chrome)" for Robot Framework, Selenide, Vibium, and the Selenium Smoke, Mobile, and Responsive groups. This is a fixed list in `add-environment-labels.sh`, so update it if a framework's CI browser changes
+- Every group then gets a test-layer prefix: `UI-` for the JMeter and Locust Web Load Tests, which hit the frontend ("UI-JMeter Load Tests (HTTP)", "UI-Locust Load Tests (HTTP)"), `API-` for the other load tests ("API-Locust Load Tests (HTTP)"; load test groups end with "(HTTP)" instead of a browser because they use none), `AI-` for Vibium ("AI-Vibium Tests (Chrome)"), and `GUI-` for everything else ("GUI-Cypress Tests (Electron)", "GUI-Selenium Smoke Tests (Chrome)"). The internal "Surefire test" container name is left unprefixed because the Selenide fixes match it by name
+- Both the combined and the per-environment reports are generated with `allure.config.js`, which groups the tree by suite
+- The per-environment report (`prepare-environment-allure-results.sh`) converts Cypress, Playwright, Robot Framework, and Vibium output with the same converters as the combined report, then runs the same labeling and retry deduplication. Each per-environment report has every FE result for its environment; Locust and Artillery appear only in the combined report
 
 #### Retry Deduplication
 - **Playwright**: Intelligently deduplicates retries:
