@@ -26,8 +26,13 @@
 # Dependencies:
 #   - Docker and Docker Compose
 #   - Selenium Grid services (selenium-hub, browser nodes)
+#   - For Cypress, Playwright, and Robot: the app running on the host
+#     (./scripts/services/start-env.sh); these suites are skipped when it is not.
+#     Cypress and Playwright run on the host, not in Docker: the frontend calls the backend
+#     at localhost:8003 from the browser, and the Cypress DB helper reads the host database.
+#   - Host installs for Cypress and Playwright: npm ci in cypress/ and playwright/, Playwright browsers
 #   - Maven wrapper (./mvnw)
-#   - All test framework dependencies (managed in Docker)
+#   - Selenium test dependencies (managed in Docker)
 #
 # Output:
 #   - Test results for each framework in their respective directories
@@ -43,6 +48,8 @@
 # Last Updated: January 2026
 
 set -e
+
+cd "$(dirname "$0")/../.."
 
 echo "═══════════════════════════════════════════════════════════════"
 echo "🧪 Running All Tests in Docker (Matching CI/CD Pipeline)"
@@ -60,11 +67,17 @@ NC='\033[0m' # No Color
 BASE_URL="${BASE_URL:-https://www.google.com}"
 ENVIRONMENT="${ENVIRONMENT:-docker}"
 SELENIUM_REMOTE_URL="${SELENIUM_REMOTE_URL:-http://selenium-hub:4444/wd/hub}"
+# The Cypress, Playwright, and Robot suites test this repo's app, which runs on the host
+# (./scripts/services/start-env.sh).
+APP_ENVIRONMENT="${APP_ENVIRONMENT:-dev}"
+APP_BASE_URL="${APP_BASE_URL:-http://localhost:3003}"
+APP_BACKEND_URL="${APP_BACKEND_URL:-http://localhost:8003}"
 
 echo -e "${BLUE}Configuration:${NC}"
 echo "  Base URL: $BASE_URL"
 echo "  Test Environment: $ENVIRONMENT"
 echo "  Selenium Grid: $SELENIUM_REMOTE_URL"
+echo "  App (UI suites): $APP_BASE_URL (backend $APP_BACKEND_URL, environment $APP_ENVIRONMENT)"
 echo ""
 
 # Start Selenium Grid
@@ -109,17 +122,25 @@ run_test_suite "Selenium Smoke Tests" \
 run_test_suite "Selenium Grid Tests" \
     "docker-compose run --rm tests -Dtest=CiSuite"
 
-# 3. Cypress Tests
-run_test_suite "Cypress Tests" \
-    "docker-compose run --rm -e BASE_URL=$BASE_URL -e ENVIRONMENT=$ENVIRONMENT tests bash -c 'cd /app/cypress && xvfb-run -a npm run cypress:run || npm run cypress:run'"
+APP_ENV="BASE_URL=$APP_BASE_URL BACKEND_URL=$APP_BACKEND_URL ENVIRONMENT=$APP_ENVIRONMENT"
 
-# 4. Playwright Tests
-run_test_suite "Playwright Tests" \
-    "docker-compose run --rm -e BASE_URL=$BASE_URL -e ENVIRONMENT=$ENVIRONMENT -e CI=true tests bash -c 'cd /app/playwright && npm test'"
+if curl -sf "$APP_BASE_URL" > /dev/null; then
+    # 3. Cypress Tests
+    run_test_suite "Cypress Tests (host)" \
+        "(cd cypress && env $APP_ENV npx cypress run)"
 
-# 5. Robot Framework Tests
-run_test_suite "Robot Framework Tests" \
-    "docker-compose run --rm -e BASE_URL=$BASE_URL -e ENVIRONMENT=$ENVIRONMENT -e SELENIUM_REMOTE_URL=$SELENIUM_REMOTE_URL tests bash -c './mvnw test -Probot'"
+    # 4. Playwright Tests
+    run_test_suite "Playwright Tests (host)" \
+        "(cd playwright && env $APP_ENV CI=true npx playwright test)"
+
+    # 5. Robot Framework Tests (Docker for JDK 25; Common.robot points the Grid browser at host.docker.internal)
+    run_test_suite "Robot Framework Tests" \
+        "docker-compose run --rm -e BASE_URL=$APP_BASE_URL -e BACKEND_URL=$APP_BACKEND_URL -e ENVIRONMENT=$APP_ENVIRONMENT -e SELENIUM_REMOTE_URL=$SELENIUM_REMOTE_URL tests -Probot"
+else
+    echo -e "${YELLOW}⏭️  Skipping Cypress, Playwright, and Robot: the app is not running at $APP_BASE_URL.${NC}"
+    echo -e "${YELLOW}   Start it with ./scripts/services/start-env.sh, then re-run this script.${NC}"
+    echo ""
+fi
 
 # Summary
 echo -e "${BLUE}═══════════════════════════════════════════════════════════════${NC}"

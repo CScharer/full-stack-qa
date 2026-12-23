@@ -116,12 +116,22 @@ COPY --from=build /app/mvnw ./
 # for cases where the container is run standalone
 COPY cypress ./cypress
 COPY playwright ./playwright
+# Shared code the Cypress and Playwright specs import from the repo root
+COPY lib ./lib
+COPY helpers ./helpers
+COPY tsconfig.base.json ./
+
+# Installs run as root but tests run as appuser, so keep the Cypress binary and
+# Playwright browsers outside /root
+ENV CYPRESS_CACHE_FOLDER=/opt/cypress-cache
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
 
 # Install Cypress dependencies (if package.json exists)
-# Optimized: Added cleanup to reduce layer size
+# npm 12 skips install scripts, so download the Cypress binary explicitly
 WORKDIR /app/cypress
 RUN if [ -f "package.json" ]; then \
         npm ci || echo "Cypress dependencies installation failed, will retry at runtime"; \
+        npx cypress install || echo "Cypress binary installation failed, will retry at runtime"; \
         rm -rf /root/.npm /tmp/* || true; \
     else \
         echo "Cypress directory not found, skipping dependency installation"; \
@@ -153,7 +163,7 @@ WORKDIR /app
 
 # Create directories for test results
 RUN mkdir -p target/surefire-reports target/cucumber-reports target/robot-reports target/allure-results && \
-    chown -R appuser:appuser /app
+    chown -R appuser:appuser /app /opt/cypress-cache /opt/ms-playwright
 
 # Switch to app user
 USER appuser
