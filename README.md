@@ -29,10 +29,10 @@
 
 [![UI Frameworks](https://img.shields.io/badge/UI%20Frameworks-Cypress%20%7C%20Playwright%20%7C%20Robot%20%7C%20Selenide%20%7C%20Selenium-yellow.svg)](docs/guides/testing/UI_TESTING_FRAMEWORKS.md)
 
-[![Cypress](https://img.shields.io/badge/Cypress-16.6.0-blue.svg)](https://www.cypress.io)
+[![Cypress](https://img.shields.io/badge/Cypress-16.7.0-blue.svg)](https://www.cypress.io)
 [![Playwright](https://img.shields.io/badge/Playwright-1.66.1-blue.svg)](https://playwright.dev/)
 [![Robot Framework](https://img.shields.io/badge/Robot%20Framework-2.1.0-blue.svg)](https://robotframework.org/)
-[![Selenide](https://img.shields.io/badge/Selenide-7.19.3-blue.svg)](https://selenide.org/)
+[![Selenide](https://img.shields.io/badge/Selenide-7.19.4-blue.svg)](https://selenide.org/)
 [![Selenium](https://img.shields.io/badge/Selenium-4.55.0-blue.svg)](https://www.selenium.dev/)
 [![Vibium](https://img.shields.io/badge/Vibium-26.11.16-blue.svg)](https://vibium.com/)
 
@@ -123,7 +123,7 @@ A comprehensive Selenium-based test automation framework supporting **30+ test s
 - **TypeScript 7.1.2** - Type-safe JavaScript (for Cypress, Playwright, Vibium, and frontend; the frontend also keeps the TS 6 API for ESLint)
 - **Selenium 4.55.0** - Modern WebDriver API with Grid support
 - **Playwright 1.66.1** - Fast and reliable end-to-end testing
-- **Cypress 16.6.0** - JavaScript end-to-end testing framework
+- **Cypress 16.7.0** - JavaScript end-to-end testing framework
 - **Robot Framework 2.1.0** - Keyword-driven test automation
 - **REST Assured 7.0.1** - REST API testing & validation
 - **Cucumber 8.1.0** - BDD framework with Gherkin
@@ -1267,7 +1267,7 @@ Safari has no Docker image, so `scripts/services/start-safari-node.sh` runs it o
 | **Security** | Google Cloud Secret Manager | 2.106.0 |
 | **Driver Management** | WebDriverManager | 6.4.1 |
 | **UI Testing** | Playwright (TS) | 1.66.1 |
-| **UI Testing** | Cypress (TS) | 16.6.0 |
+| **UI Testing** | Cypress (TS) | 16.7.0 |
 | **UI Testing** | Robot Framework | 2.1.0 |
 | **Database** | H2, SQLite, MSSQL | Various |
 | **Docker** | Docker Compose | 3.8 |

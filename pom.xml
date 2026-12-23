@@ -88,7 +88,7 @@ Java, Cucumber/Gherkin, APIs and Selenium.</description>
 		<javax.servlet-api.version>4.0.1</javax.servlet-api.version>
 		<jface.version>3.5.2</jface.version>
 		<joda-time.version>2.15.2</joda-time.version>
-		<h2.version>2.5.252</h2.version>
+		<h2.version>2.6.260</h2.version>
 		<hibernate.version>7.4.18.Final</hibernate.version>
 		<eclipse-jface.version>3.5.2</eclipse-jface.version>
 		<jfreechart.version>1.5.6</jfreechart.version>
@@ -107,7 +107,7 @@ Java, Cucumber/Gherkin, APIs and Selenium.</description>
 		<poi-ooxml-schemas.version>${poi.version}</poi-ooxml-schemas.version>
 		<saucerest.version>3.2.0</saucerest.version>
         <secretmanager.version>2.106.0</secretmanager.version>
-		<selenide.version>7.19.3</selenide.version>
+		<selenide.version>7.19.4</selenide.version>
 		<selenium.version>4.55.0</selenium.version>
 		<webdrivermanager.version>6.4.1</webdrivermanager.version>
 		<appium.version>11.1.0</appium.version>
@@ -926,7 +926,7 @@ Java, Cucumber/Gherkin, APIs and Selenium.</description>
 			<plugin>
 				<groupId>io.qameta.allure</groupId>
 				<artifactId>allure-maven</artifactId>
-				<version>3.2.0</version>
+				<version>3.2.1</version>
 				<configuration>
 					<reportVersion>${allure-commandline.version}</reportVersion>
 					<resultsDirectory>${project.build.directory}/allure-results</resultsDirectory>
