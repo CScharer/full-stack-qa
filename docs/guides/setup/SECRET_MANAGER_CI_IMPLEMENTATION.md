@@ -92,6 +92,11 @@ See `SECRET_MANAGER_CI_OPTIONS.md` for detailed instructions.
 ./mvnw test -Dtest=SecretManagerSmokeTest
 ```
 
+**Local Docker** (should pass): `docker-compose.yml` mounts `~/.config/gcloud` read-only at `/app/credentials` and sets `GOOGLE_APPLICATION_CREDENTIALS=/app/credentials/application_default_credentials.json`, the file `gcloud auth application-default login` creates. The credentials stay in your home directory; nothing is copied into the image or the repository. Without that login, the tests skip.
+```bash
+docker-compose run --rm tests -Dtest=SecretManagerSmokeTest
+```
+
 **Simulate CI** (should skip):
 ```bash
 CI=true ./mvnw test -Dtest=SecretManagerSmokeTest

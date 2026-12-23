@@ -526,7 +526,12 @@ Entries are newest-first.
 - **Verification**:
   - Docker (Selenium Grid **4.55.0**): Smoke suite and CI suite (11 tests) pass.
   - Native, against the local app and the Docker Grid: Cypress **16.7.0** 10/10, Playwright 19/19, Robot 5/5, Artillery smoke 0 failed virtual users, frontend Vitest 98/98, backend pytest 61/61. `cypress`, `vibium`, and `frontend` audits report 0.
-  - `scripts/tests/run-all-tests-docker.sh` fails its Cypress, Playwright, and Robot steps for reasons unrelated to these updates: the image entrypoint is `./mvnw test`, so `bash -c ...` runs as a Maven phase, and the image lacks the Cypress binary (npm 12 blocks the postinstall), `lib/`, `helpers/`, and `tsconfig.base.json`.
+  - `scripts/tests/run-all-tests-docker.sh`: all 5 suites pass (Smoke 13/13 with Secret Manager, Grid 11/11, Cypress 10/10, Playwright 19/19, Robot 5/5) in 49 seconds with a filled Maven cache (about 2.5 minutes on the first run), down from about 7 minutes.
+- **`run-all-tests-docker.sh` fixes**:
+  - Its Cypress, Playwright, and Robot steps never ran: the image entrypoint is `./mvnw test`, so `bash -c ...` ran as a Maven phase. Robot now passes Maven arguments; Cypress and Playwright run on the host, because the frontend calls the backend at `localhost:8003` from the browser and the Cypress DB helper reads the host database. The UI suites are skipped when the app is not running.
+  - Smoke, Grid, and Robot run in parallel containers while Cypress and then Playwright run on the host; `PARALLEL=false` runs them one at a time. Per-suite logs go to `target/run-all-tests/`.
+  - `docker-compose.yml` `tests` service: `init: true` (`xvfb-run` hung as PID 1); a `maven-cache` volume for `~/.m2` with Maven file locks for parallel containers; the image's Linux `node_modules` under the `cypress/` and `playwright/` mounts; `GOOGLE_APPLICATION_CREDENTIALS` now points at the mounted `application_default_credentials.json` (it named a missing `service-account-key.json`, so Secret Manager tests skipped).
+  - `Dockerfile`: copies `lib/`, `helpers/`, and `tsconfig.base.json`, installs the Cypress binary (npm 12 skips the postinstall), and keeps the Cypress and Playwright caches readable by `appuser`. `.dockerignore` now excludes nested `screenshots/` and `videos/`, which had invalidated the Cypress layer after failed runs.
 
 ### 2026-12-18 (Surefire 3.7.0 and re-enabled suites)
 - **Maven Surefire 3.5.6 → 3.7.0**:

@@ -162,8 +162,9 @@ RUN pip3 install --no-cache-dir --break-system-packages \
 WORKDIR /app
 
 # Create directories for test results
-RUN mkdir -p target/surefire-reports target/cucumber-reports target/robot-reports target/allure-results && \
-    chown -R appuser:appuser /app /opt/cypress-cache /opt/ms-playwright
+# ~/.m2 must exist and belong to appuser so the docker-compose maven-cache volume inherits that owner
+RUN mkdir -p target/surefire-reports target/cucumber-reports target/robot-reports target/allure-results /home/appuser/.m2 && \
+    chown -R appuser:appuser /app /opt/cypress-cache /opt/ms-playwright /home/appuser/.m2
 
 # Switch to app user
 USER appuser
