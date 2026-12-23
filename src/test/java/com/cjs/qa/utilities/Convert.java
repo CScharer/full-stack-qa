@@ -25,9 +25,9 @@ public final class Convert {
   private Convert() {}
 
   // DataTable converter setup for Cucumber 7.3.4+
-  private static final DataTableTypeRegistry registry = new DataTableTypeRegistry(Locale.ENGLISH);
-  private static final TableConverter tableConverter =
-      new DataTableTypeRegistryTableConverter(registry);
+  private static final DataTableTypeRegistry REGISTRY = new DataTableTypeRegistry(Locale.ENGLISH);
+  private static final TableConverter TABLE_CONVERTER =
+      new DataTableTypeRegistryTableConverter(REGISTRY);
 
   public static final String LABEL_INSTANCES_OF_MAX = "instancesOfMax";
   public static final String LABEL_LETTER = "letter";
@@ -82,8 +82,8 @@ public final class Convert {
     List<String> lines = null;
     try {
       lines = IOUtils.readLines(inputStream, java.nio.charset.StandardCharsets.UTF_8);
-    } catch (final java.io.UncheckedIOException e) {
-      e.toString();
+    } catch (final java.io.UncheckedIOException ignored) {
+      // Unreadable stream: return an empty string.
     }
     if (lines != null) {
       for (final String line : lines) {
@@ -139,9 +139,9 @@ public final class Convert {
 
   public static DataTable fromListToDataTable(
       List<List<String>> listList, boolean includeEmptyValues) {
-    DataTable dataTable = DataTable.create(listList, tableConverter);
+    DataTable dataTable = DataTable.create(listList, TABLE_CONVERTER);
     final List<List<String>> listListNew = fromDataTableToList(dataTable, includeEmptyValues);
-    dataTable = DataTable.create(listListNew, tableConverter);
+    dataTable = DataTable.create(listListNew, TABLE_CONVERTER);
     return dataTable;
   }
 

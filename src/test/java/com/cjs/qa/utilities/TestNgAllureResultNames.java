@@ -99,7 +99,7 @@ public class TestNgAllureResultNames implements TestLifecycleListener {
                 return Optional.of(test.description());
               }
             }
-          } catch (ClassNotFoundException | LinkageError e) {
+          } catch (ClassNotFoundException | LinkageError ignored) {
             // Fall back to the method name.
           }
           return Optional.empty();

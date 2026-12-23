@@ -839,7 +839,6 @@ public interface ISelenium {
       // webDriver.manage().window().setSize(oDimension);
       final Selenium selenium = new Selenium(webDriver);
       selenium.getSessionInformation();
-      selenium.toString();
     } catch (final Exception e) {
       // e.printStackTrace();
       LOG.error("Exception occurred", e);
@@ -1011,7 +1010,6 @@ public interface ISelenium {
       // webDriver.manage().window().setSize(oDimension);
       final Selenium selenium = new Selenium(webDriver);
       selenium.getSessionInformation();
-      selenium.toString();
     } catch (final Exception e) {
       e.printStackTrace();
       LOG.error("Exception occurred", e);

@@ -14,5 +14,16 @@
     <rule ref="rulesets/java/quickstart.xml">
         <!-- Exclude GuardLogStatement since GuardedLogger handles guards internally -->
         <exclude name="GuardLogStatement"/>
+        <!-- Re-added below with increments allowed -->
+        <exclude name="AssignmentInOperand"/>
+    </rule>
+
+    <!-- The HTML report builders pass an incremented or decremented tab as the indentation level -->
+    <rule ref="category/java/errorprone.xml/AssignmentInOperand">
+        <properties>
+            <!-- quickstart's setting, kept for read loops like while ((line = reader.readLine()) != null) -->
+            <property name="allowWhile" value="true"/>
+            <property name="allowIncrementDecrement" value="true"/>
+        </properties>
     </rule>
 </ruleset>

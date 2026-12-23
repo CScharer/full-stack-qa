@@ -237,7 +237,7 @@ public class CopyPolicyPage extends Page {
   }
 
   public void clickButtonCopySuccess() {
-    /// html/body/div[contains(@class='ui-dialog-buttons')]
+    // html/body/div[contains(@class='ui-dialog-buttons')]
     clickObjectPopup(buttonCopySuccess);
     clickObjectPopup(buttonPendingChangesOK);
   }

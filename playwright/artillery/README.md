@@ -57,6 +57,8 @@ Each scenario file (`scenarios/*.yml`) defines:
 - Think times
 - Custom variables
 
+**Do not use `capture` or `match` with a `selector`.** `playwright/package.json` overrides `domutils` to **4.x** to clear security advisories, and Cheerio (which Artillery uses for selectors) fails on it with `adapter.isTag is not a function`. Use `json` captures, or read the page from a processor with Playwright. See [Security Vulnerabilities](../../docs/process/VERSION_TRACKING.md#current-status-as-of-2026-12-23).
+
 ## Processors
 
 Each processor file (`processors/*.js`) contains:

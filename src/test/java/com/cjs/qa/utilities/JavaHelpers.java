@@ -367,11 +367,6 @@ public class JavaHelpers {
   }
 
   /**
-   * Returns the name of current class & method debug
-   *
-   * @return
-   */
-  /**
    * Returns the name of calling class
    *
    * @return

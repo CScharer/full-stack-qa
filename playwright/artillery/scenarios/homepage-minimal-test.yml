@@ -1,6 +1,6 @@
 # Minimal Homepage Test - Single user for quick testing
 # This is the fastest test to verify Artillery + Playwright setup
-# NOTE: When using --config flag, phases are defined in the config file, not here
+# NOTE: Requires --config (e.g. artillery/config/dev-smoke.yml); the target and phases come from that file
 
 scenarios:
   - name: "Minimal Homepage Test"

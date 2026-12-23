@@ -385,10 +385,7 @@ public class AdvancedFeaturesTests {
   }
 
   private boolean sessionClosed() {
-    if (driver instanceof RemoteWebDriver remoteDriver) {
-      return remoteDriver.getSessionId() == null;
-    }
-    return false;
+    return driver instanceof RemoteWebDriver remoteDriver && remoteDriver.getSessionId() == null;
   }
 
   private void quitDriver() {

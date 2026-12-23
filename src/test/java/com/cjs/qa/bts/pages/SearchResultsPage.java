@@ -43,7 +43,7 @@ public class SearchResultsPage extends Page {
 
   public void verifyPage() {
     verifyTitle(getPageTitle());
-    //// h2[@ng-show='loadingResults']
+    // //h2[@ng-show='loadingResults']
   }
 
   public String getEditTerm() {
@@ -59,7 +59,7 @@ public class SearchResultsPage extends Page {
   }
 
   public void clickButtonClient(String policy, String value) {
-    //// a[@ng-click='populateClientActions(client)']/div[.='5082204-11']
+    // //a[@ng-click='populateClientActions(client)']/div[.='5082204-11']
     clickObject(
         By.xpath(
             "//a[@ng-click='populateClientActions(client)']/div[.='"

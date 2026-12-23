@@ -59,7 +59,7 @@ Live pins from `pom.xml`, Node lockfiles, Python manifests, and Grid images. **L
 | Node | @babel/core override (lock) | 8.1.9 | 8.1.9 | No |
 | Node | css-what override | 8.1.0 | 8.1.0 | No |
 | Node | parse5 override (Playwright) | 8.1.1 | 8.1.1 | No |
-| Node | domutils (Playwright, via Artillery → cheerio) | 3.2.2 | 4.1.2 | Yes (major). No compatible fix; 6 high `npm audit` advisories |
+| Node | domutils override (Playwright, via Artillery → cheerio) | 4.1.2 | 4.1.2 | No. Clears 6 high advisories; Cheerio selectors fail on it, so no Artillery `selector` captures |
 | Node | cross-spawn lock | 7.1.2 | 8.0.0 | Stay on 7.x |
 | Node | ws | Cypress/Playwright **7.5.15**; Vibium/engine.io **8.23.4** | 7.5.15 / 8.23.4 | No |
 | Maven | UCanAccess | 5.4.0 | 5.4.0 | No |
