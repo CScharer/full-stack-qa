@@ -43,7 +43,7 @@ npm install
 
 **1. homepage-minimal-test.yml**
 - Minimal smoke test for CI/CD
-- Single user, 5 seconds
+- No `target` or phases of its own: run it with `--config artillery/config/<env>-smoke.yml` (1 user/sec for 10 seconds), as `scripts/ci/run-artillery-tests.sh` does
 - Quick verification
 
 **2. homepage-load.yml**
