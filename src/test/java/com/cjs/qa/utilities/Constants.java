@@ -185,8 +185,7 @@ public class Constants {
    * @return true if running in CI, false if running locally
    */
   public static boolean isRunningInCI() {
-    return ("true".equalsIgnoreCase(System.getenv("CI"))
-        || "true".equalsIgnoreCase(System.getenv("GITHUB_ACTIONS"))
-        || "true".equalsIgnoreCase(System.getenv("CONTINUOUS_INTEGRATION")));
+    return List.of("CI", "GITHUB_ACTIONS", "CONTINUOUS_INTEGRATION").stream()
+        .anyMatch((name) -> "true".equalsIgnoreCase(System.getenv(name)));
   }
 }

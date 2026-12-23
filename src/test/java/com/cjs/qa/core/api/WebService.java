@@ -405,9 +405,9 @@ public class WebService {
       // final SOAPElement soapElement7 =
       // soapElement3.addChildElement("policyTermNumber");
       // soapElement7.setValue("20");
-      //// final SOAPElement soapElement8 =
+      // final SOAPElement soapElement8 =
       // soapElement3.addChildElement("tranEffectiveDate");
-      //// soapElement8.setValue("");
+      // soapElement8.setValue("");
       // soapElement2.addTextNode("]]>");
       // If next line is removed or commented out or the SOAPMessage
       // will be null.

@@ -12,8 +12,8 @@
 // IExtension.HTML,
 // "json:target/results.json" }, dryRun = false, features =
 // "src/test/resources/", tags = "@Vivit")
-//// mvn clean test -X -Dtest=com.cjs.qa.cucumber.Test -Dtag.ids="@Vivit"
-//// -DargLine="-Xms64m -Xmx128m" -DfailIfNoTests=false
+// mvn clean test -X -Dtest=com.cjs.qa.cucumber.Test -Dtag.ids="@Vivit"
+// -DargLine="-Xms64m -Xmx128m" -DfailIfNoTests=false
 // public class Test
 // {
 // }

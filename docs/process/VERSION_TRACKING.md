@@ -93,7 +93,7 @@ All patch and minor updates found by the 2026-12-23 registry check were applied 
 | nanoid (override) | ^3.3.20 | 6.0.2 | PostCSS requires **3.x** |
 | cross-spawn | 7.1.2 | 8.0.0 | Cypress / Next transitive ranges require **7.x** |
 | ws (override) | ^7.5.15 | 8.23.4 | Cypress / Artillery transitive ranges require **7.x** |
-| domutils / htmlparser2 / css-select (Playwright, via Artillery → cheerio) | 3.2.2 / 10.1.0 / 5.2.2 | 4.1.2 / 12.0.0 / 7.0.0 | Cheerio **1.2.0** and cheerio-select **2.1.0** (both latest) require the **domutils 3 / css-select 5** line. Overriding to **domutils 4** breaks Cheerio's selector engine (`adapter.isTag is not a function`). Leaves 6 high `npm audit` advisories; see Security Vulnerabilities |
+| htmlparser2 / css-select (Playwright, via Artillery → cheerio) | 10.1.0 / 5.2.2 | 12.0.0 / 7.0.0 | Cheerio **1.2.0** and cheerio-select **2.1.0** (both latest) require these lines. `domutils` is overridden to **4.1.2** for its advisories; see Security Vulnerabilities |
 | Scala | 2.13.18 | 3.x | Gatling uses the Scala **2.13** line |
 <!-- prettier-ignore-end -->
 
@@ -244,7 +244,7 @@ All patch and minor updates found by the 2026-12-23 registry check were applied 
 | cross-spawn | 7.1.2 | 8.0.0 | [✅] | 2026-12-06 | Lock **7.1.2** after Dependabot **#340**; stay on **7.x** |
 | ws (override) | ^7.5.15 | 7.5.15 | [✅] | 2026-12-18 | Artillery transitive lock **7.5.15** (Artillery requires **^7.5.13**); GHSA-37g9-w4hg-h9qr |
 | engine.io-client ws (override) | ^8.23.4 | 8.23.4 | [✅] | 2026-12-23 | Nested override; lock **8.23.4** |
-| domutils (transitive) | 3.2.2 | 4.1.2 | [⚠️] | 2026-12-23 | 6 high `npm audit` advisories (GHSA-42h4-gpjh-8xhf and related). No compatible fix: Cheerio **1.2.0** is latest and needs the domutils **3** line. See Security Vulnerabilities |
+| domutils (override) | ^4.1.2 | 4.1.2 | [✅] | 2026-12-23 | Clears 6 high advisories (GHSA-42h4-gpjh-8xhf and related). Cheerio **1.2.0** selectors fail on it (`adapter.isTag is not a function`), which is safe only while no Artillery scenario uses `selector` captures. See Security Vulnerabilities |
 | TypeScript | ^7.1.2 | 7.1.2 | [✅] | 2026-12-18 | Native TS 7 `tsc`; Playwright transpiles tests itself, so only `tsc --noEmit` uses it |
 | @types/node | ^26.6.12 | 26.6.12 | [✅] | 2026-12-18 | Current stable |
 <!-- prettier-ignore-end -->
@@ -428,12 +428,12 @@ Vulnerability counts change as Dependabot rescans and PRs are merged. Check the 
 
 **Dependabot Alerts**: https://github.com/CScharer/full-stack-qa/security/dependabot
 
-After the **2026-12-23** refresh, `npm audit` reports **0** vulnerabilities in Cypress, Vibium, and the frontend. **Playwright reports 6 high**, all from advisories published after 2026-12-18 and all in one chain: Artillery **2.0.34** → `cheerio` **1.2.0** (latest) → `domutils` **3.2.2** (GHSA-42h4-gpjh-8xhf and five related DoS advisories, fixed in **4.1.0+**).
+After the **2026-12-23** refresh, `npm audit` reports **0** vulnerabilities in Cypress, Vibium, Playwright, and the frontend.
 
 - **Fixed**: `parse5` (GHSA-wp8c-jm64-5g84) via the Playwright `parse5` **^8.1.1** override.
-- **Not fixable today**: forcing `domutils` **4** (with `css-select` 7 or 5) breaks Cheerio's selector engine, because cheerio-select **2.1.0** (latest) is written for the `domutils` 3 / `css-select` 5 API. `npm audit fix --force` only offers an Artillery **2.0.33** downgrade, which does not help.
-- **Exposure**: the advisories are DoS on deeply nested documents. Cheerio is only used by Artillery's HTTP engine for response captures, and none of our scenarios use selector captures. Artillery smoke runs report 0 failed virtual users.
-- **Next step**: revisit when Cheerio or cheerio-select ships a `domutils` 4 release, or when Dependabot raises it.
+- **Fixed with a trade-off**: the 6 high `domutils` **3.2.2** advisories (GHSA-42h4-gpjh-8xhf and five related DoS advisories, all `<=4.0.2`; no 3.x fix exists) come through Artillery **2.0.34** → `cheerio` **1.2.0** (both latest). The Playwright `domutils` **^4.1.2** override clears them, but cheerio-select **2.1.0** (latest) is written for the `domutils` 3 API, so every Cheerio selector fails (`adapter.isTag is not a function`).
+- **Why that is safe here**: Artillery uses Cheerio only for `capture`/`match` with a `selector` and for `artillery ping --cheerio`. None of our scenarios or processors use either; our processors drive Playwright directly. `homepage-quick-test.yml` (20/20 page loads) and `applications-flow.yml` (shortened to 10 seconds, 20/20 virtual users) pass with the override. **Do not add `selector` captures** while it is in place.
+- **Next step**: remove the override when Cheerio or cheerio-select supports `domutils` 4.
 
 The **2026-12-18** latest-everything refresh moved to Java **25**, Node **26**, Python **3.14**, Maven **3.10.3**, Selenium/Grid **4.55.0**, Hibernate **7.4.18**, Cucumber **8.1.0**, REST Assured **7.0.1**, Allure Java **3.2.0**, Allure3 CLI **3.34.1**, Cypress **16.6.0**, Vitest **5.1.2**, jsdom **31.3.0**, `undici` **^8.14.1**, TypeScript **7.1.2**, and `ws` **7.5.15** / **8.23.3**. Surefire **3.7.0** followed the same day, so no version holds remain beyond the parent-bound overrides.
 
@@ -510,6 +510,13 @@ The `overrides` section forces all instances of the package (including transitiv
 ## 📋 Update History
 
 Entries are newest-first.
+
+### 2026-12-23 (domutils override and PMD cleanup)
+- **Playwright `domutils` ^4.1.2 override**: `npm audit` in `playwright/` goes from 6 high to **0**. Cheerio selectors fail on `domutils` 4, which our Artillery scenarios never use; see Security Vulnerabilities.
+- **PMD 86 → 0 violations**:
+  - `pmd-ruleset.xml` re-adds `AssignmentInOperand` with `allowIncrementDecrement` (plus quickstart's `allowWhile`). The 73 hits were `tab++` / `tab--` passed as the indentation level in the `VivitDataTests` and `Payment` HTML report builders.
+  - Code fixes: `///` comments that PMD 7 read as dangling Markdown Javadoc, a duplicate Javadoc in `JavaHelpers`, discarded `toString()` calls in `ISelenium` and `Convert`, an `if` returning a boolean in `AdvancedFeaturesTests`, extra parentheses in `Constants`, and empty `catch` blocks now named `ignored`.
+- **Checkstyle 6 → 0 warnings**: `REGISTRY` / `TABLE_CONVERTER` constant names in `Convert` and `ConvertTests`, and shorter declaration-to-use distances in `NegativeTests` and `XML`.
 
 ### 2026-12-23 (Cypress 16.7.0 and registry re-check)
 - **Cypress 16.6.0 → 16.7.0** (`cypress/package.json` `^16.7.0`, lock **16.7.0**).

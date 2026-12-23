@@ -25,12 +25,12 @@ public class ConvertTests {
       new GuardedLogger(LogManager.getLogger(ConvertTests.class));
 
   // DataTable converter setup for Cucumber 7.3.4+
-  private static final DataTableTypeRegistry registry = new DataTableTypeRegistry(Locale.ENGLISH);
-  private static final TableConverter tableConverter =
-      new DataTableTypeRegistryTableConverter(registry);
+  private static final DataTableTypeRegistry REGISTRY = new DataTableTypeRegistry(Locale.ENGLISH);
+  private static final TableConverter TABLE_CONVERTER =
+      new DataTableTypeRegistryTableConverter(REGISTRY);
 
   private static DataTable getDataTable() {
-    return DataTable.create(getList(), tableConverter);
+    return DataTable.create(getList(), TABLE_CONVERTER);
   }
 
   private static List<List<String>> getList() {

@@ -247,7 +247,7 @@ public class NegativeTests {
     driver.get("https://www.google.com");
 
     Allure.step("Get reference to element");
-    WebElement element = driver.findElement(By.name("q"));
+    final WebElement element = driver.findElement(By.name("q"));
 
     Allure.step("Navigate away");
     driver.get("https://github.com");

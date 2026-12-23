@@ -983,7 +983,7 @@ open target/cucumber-reports/cucumber.html
 
 **Tools**:
 - ✅ **Checkstyle** - Google Java Style, 120-char line length, all rules enabled
-- ✅ **PMD** - Custom ruleset, 0 violations
+- ✅ **PMD** - Custom ruleset (`pmd-ruleset.xml`: quickstart without `GuardLogStatement`; `AssignmentInOperand` allows increments), 0 violations
 - ✅ **Spotless** - Import management (java,javax,org,com ordering)
 - ✅ **Prettier** - Code formatting (120-char line length)
 - ✅ **Google Java Format** - Line length fixes
