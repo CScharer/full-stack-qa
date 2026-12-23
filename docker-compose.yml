@@ -155,6 +155,8 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: cjs-qa-tests
+    # xvfb-run (Cypress) hangs when it runs as PID 1
+    init: true
     depends_on:
       selenium-hub:
         condition: service_healthy
@@ -176,13 +178,21 @@ services:
       - ENVIRONMENT=${ENVIRONMENT:-docker}
       - CI=true
       - NODE_ENV=test
-      - GOOGLE_APPLICATION_CREDENTIALS=/app/credentials/service-account-key.json
+      # gcloud's application-default login file (gcloud auth application-default login)
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/credentials/application_default_credentials.json
+      # Cross-process locks so parallel test containers can share the maven-cache volume
+      - MAVEN_OPTS=-Daether.syncContext.named.factory=file-lock -Daether.syncContext.named.nameMapper=file-gav
     volumes:
+      # Maven repository and wrapper distribution, kept between runs
+      - maven-cache:/home/appuser/.m2
       # Mount source code for Google Java Format changes to persist
       - ./src:/app/src
       # Mount Cypress and Playwright directories for test execution
       - ./cypress:/app/cypress
       - ./playwright:/app/playwright
+      # Keep the image's Linux node_modules instead of the host's
+      - /app/cypress/node_modules
+      - /app/playwright/node_modules
       # Mount Checkstyle config files for local validation
       - ./checkstyle-custom.xml:/app/checkstyle-custom.xml:ro
       - ./checkstyle-suppressions.xml:/app/checkstyle-suppressions.xml:ro
@@ -245,6 +255,7 @@ networks:
 volumes:
   prometheus-data:
   grafana-data:
+  maven-cache:
 
 # Usage:
 # 1. Start Selenium Grid only:

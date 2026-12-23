@@ -32,16 +32,17 @@
     "fast-xml-parser": "^5.12.1",
     "form-data": "^4.0.6",
     "joi": "^17.13.9",
-    "js-yaml": "^5.5.1",
+    "js-yaml": "^5.6.1",
     "lodash": "^4.17.24",
-    "minimatch": "^11.0.10",
+    "minimatch": "^11.0.22",
     "nanoid": "^3.3.20",
+    "parse5": "^8.1.1",
     "postcss": "^8.5.34",
-    "socket.io-parser": "^4.2.6",
+    "socket.io-parser": "^4.2.8",
     "uuid": "^14.0.3",
     "ws": "^7.5.15",
     "engine.io-client": {
-      "ws": "^8.23.3"
+      "ws": "^8.23.4"
     }
   },
   "engines": {

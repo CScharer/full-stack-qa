@@ -61,7 +61,7 @@ For starting, stopping, and verifying application services (Backend and Frontend
 - **`tests/run-specific-test.sh`** - Run a specific test method
 - **`tests/run-tests-local.sh`** - Run all test frameworks locally without Docker
 - **`tests/run-smoke-tests.sh`** - Run smoke test suite
-- **`tests/run-all-tests-docker.sh`** - Run all test frameworks in Docker
+- **`tests/run-all-tests-docker.sh`** - Run all test frameworks in parallel: Selenium and Robot in Docker, Cypress and Playwright on the host (needs the app from `services/start-env.sh`). `PARALLEL=false` runs them one at a time; logs go to `target/run-all-tests/`
 
 #### Framework-Specific Test Runners
 

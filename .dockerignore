@@ -27,9 +27,9 @@ logs/
 *.md
 docs/
 
-# Test output
-videos/
-screenshots/
+# Test output (** so cypress/cypress/screenshots is excluded too)
+**/videos/
+**/screenshots/
 allure-results/
 allure-report/
 test-output/

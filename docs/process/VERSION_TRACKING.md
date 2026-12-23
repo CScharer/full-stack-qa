@@ -58,8 +58,8 @@ All dependency ecosystems are now managed via **Dependabot**:
 
 ### Last Review Dates
 - **Initial Creation**: 2025-12-20
-- **Last Review**: 2026-12-18 (latest-everything refresh: runtimes, deferred majors, GitHub Actions)
-- **Latest Stable Versions Check**: 2026-12-18 (Maven Central, npm, PyPI, Docker Hub `selenium/*`, GitHub Actions releases, nodejs.org, python.org)
+- **Last Review**: 2026-12-23 (Cypress **16.7.0**; registry re-check of every pin)
+- **Latest Stable Versions Check**: 2026-12-23 (Maven Central, npm, PyPI, Docker Hub `selenium/*`, GitHub Actions releases)
 - **Next Review**: 2027-01-01 (recommended)
 
 ### Stable vs. latest
@@ -77,9 +77,11 @@ When in doubt, run `npm outdated`, `./mvnw versions:display-dependency-updates`,
 
 ### Known available updates
 
-As of **2026-12-18** (live pins vs registry latest). `[⚠️]` in the tables below means a newer stable exists.
+As of **2026-12-23** (live pins vs registry latest). `[⚠️]` in the tables below means a newer stable exists.
 
 The **2026-12-18** refreshes adopted every former deferred major, including TypeScript **7** and Surefire **3.7.0** (see the 2026-12-18 update-history entries). The override rows below are not version holds: each override is on the newest release of the major that its parent package declares. Forcing a newer major would put Artillery, Cypress, PostCSS, or ESLint on a dependency range they do not declare.
+
+All patch and minor updates found by the 2026-12-23 registry check were applied the same day (see the 2026-12-23 update-history entry). Nothing is behind except the parent-bound items below.
 
 **Parent-bound pins and overrides**
 
@@ -90,7 +92,8 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 | joi (override) | ^17.13.9 | 18.3.2 | Artillery requires the **17.x** API |
 | nanoid (override) | ^3.3.20 | 6.0.2 | PostCSS requires **3.x** |
 | cross-spawn | 7.1.2 | 8.0.0 | Cypress / Next transitive ranges require **7.x** |
-| ws (override) | ^7.5.15 | 8.23.3 | Cypress / Artillery transitive ranges require **7.x** |
+| ws (override) | ^7.5.15 | 8.23.4 | Cypress / Artillery transitive ranges require **7.x** |
+| domutils / htmlparser2 / css-select (Playwright, via Artillery → cheerio) | 3.2.2 / 10.1.0 / 5.2.2 | 4.1.2 / 12.0.0 / 7.0.0 | Cheerio **1.2.0** and cheerio-select **2.1.0** (both latest) require the **domutils 3 / css-select 5** line. Overriding to **domutils 4** breaks Cheerio's selector engine (`adapter.isTag is not a function`). Leaves 6 high `npm audit` advisories; see Security Vulnerabilities |
 | Scala | 2.13.18 | 3.x | Gatling uses the Scala **2.13** line |
 <!-- prettier-ignore-end -->
 
@@ -111,7 +114,7 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
 | Selenium | 4.55.0 | 4.55.0 | [✅] | 2026-12-18 | Aligned with `env-fe.yml` Grid images; legacy Grid 1.x JARs removed |
-| Selenide | 7.19.3 | 7.19.3 | [✅] | 2026-12-06 | Current stable |
+| Selenide | 7.19.4 | 7.19.4 | [✅] | 2026-12-23 | Current stable |
 | TestNG | 7.12.0 | 7.12.0 | [✅] | 2026-12-18 | Resolved via `cucumber-testng` **8.1.0** |
 | JUnit | 6.1.3 | 6.1.3 | [✅] | 2026-12-18 | Latest stable; **6.2.0-M1** is a milestone. `junit-platform-suite` (same version) added for the CI suite classes |
 | Cucumber | 8.1.0 | 8.1.0 | [✅] | 2026-12-18 | Major bump from **7.34.9**; no code changes needed |
@@ -119,7 +122,7 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 | Allure3 CLI | 3.34.1 | 3.34.1 | [✅] | 2026-12-18 | Configured default in `config/environments.json` |
 | Allure2 CLI | 2.46.2 | 2.46.2 | [✅] | 2026-12-06 | Switchable via `allure.reportVersion` **2**; also `allure-commandline.version` for `allure-maven` |
 | Allure Java | 3.2.0 | 3.2.0 | [✅] | 2026-12-18 | Major bump; `allure-junit5` → `allure-jupiter`, `Allure.addAttachment` → `Allure.attachment`. `allure-testng` removed: `allure-jupiter` reports TestNG too under Surefire 3.6+ |
-| allure-maven | 3.2.0 | 3.2.0 | [✅] | 2026-12-18 | `reportVersion` uses `allure-commandline.version` |
+| allure-maven | 3.2.1 | 3.2.1 | [✅] | 2026-12-23 | `reportVersion` uses `allure-commandline.version` |
 <!-- prettier-ignore-end -->
 
 ### Build & Tools
@@ -168,6 +171,7 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 | UCanAccess | 5.4.0 | 5.4.0 | [✅] | 2026-12-18 | Coordinates moved to `io.github.spannm:ucanaccess` (brings `io.github.spannm:jackcess` **5.2.0**) |
 | Jackcess | 5.0.4 | 5.0.4 | [✅] | 2026-12-18 | `com.healthmarketscience.jackcess`; separate package from the spannm fork |
 | SQLite JDBC | 3.55.0.0 | 3.55.0.0 | [✅] | 2026-12-18 | `sqlite-jdbc.version` |
+| H2 | 2.6.260 | 2.6.260 | [✅] | 2026-12-23 | `h2.version`; the H2 demo tests are `@Disabled`, so only compilation covers this bump |
 | Sauce REST | 3.2.0 | 3.2.0 | [✅] | 2026-12-18 | Major bump; compiles without changes |
 | Rhino | 1.9.3 | 1.9.3 | [✅] | 2026-12-18 | `rhino.version` |
 | Joda-Time | 2.15.2 | 2.15.2 | [✅] | 2026-12-18 | `joda-time.version` |
@@ -203,17 +207,17 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| Cypress | ^16.6.0 | 16.6.0 | [✅] | 2026-12-18 | Major bump. `Cypress.env()` → `Cypress.expose()` (config copies `BACKEND_URL` / `ENVIRONMENT` into `expose`); `cy.exec()` → `cy.task('queryJobSearchSites')`. Requires Node 22 / 24 / 26+ |
+| Cypress | ^16.7.0 | 16.7.0 | [✅] | 2026-12-23 | Lock **16.7.0**. The 16.x major moved `Cypress.env()` → `Cypress.expose()` (config copies `BACKEND_URL` / `ENVIRONMENT` into `expose`) and `cy.exec()` → `cy.task('queryJobSearchSites')`. Requires Node 22 / 24 / 26+ |
 | TypeScript | ^7.1.2 | 7.1.2 | [✅] | 2026-12-18 | Native TS 7 `tsc`; `tsc --noEmit` clean |
 | @types/node | ^26.6.12 | 26.6.12 | [✅] | 2026-12-18 | Current stable |
-| qs (override) | 6.17.1 | 6.17.1 | [✅] | 2026-11-14 | Security override |
+| qs (override) | 6.17.2 | 6.17.2 | [✅] | 2026-12-23 | Security override (exact pin) |
 | lodash (override) | ^4.17.24 | 4.18.1 | [✅] | 2026-04-04 | Lock resolves **4.18.1** |
-| form-data (override) | ^4.0.6 | 4.0.6 | [✅] | 2026-07-19 | Dependabot #170 |
+| form-data (override) | ^4.0.6 | 4.0.7 | [✅] | 2026-07-19 | Dependabot #170; lock **4.0.7** |
 | uuid (override) | ^14.0.3 | 14.0.3 | [✅] | 2026-12-06 | Transitive hardening; lock may omit unused copies |
 | yauzl (override) | >=3.2.1 | 3.4.0 | [✅] | 2026-07-19 | Security override (lock 3.4.0) |
-| brace-expansion (override) | ^5.1.2 | 5.1.2 | [✅] | 2026-12-06 | Security override; lock may omit unused copies |
+| brace-expansion (override) | ^5.1.2 | 5.1.6 | [✅] | 2026-12-06 | Security override; lock may omit unused copies |
 | cross-spawn (override) | ^7.1.2 | 8.0.0 | [✅] | 2026-12-06 | Lock **7.1.2**; stay on **7.x**. Clears Dependabot **#350** / **#359** / **#360** |
-| ws (override) | ^7.5.15 | 7.5.15 | [✅] | 2026-12-18 | Lock **7.5.15** (latest **7.x**); GHSA-37g9-w4hg-h9qr. `chrome-remote-interface` requires **^7.2.0**. Latest overall is **8.23.3** |
+| ws (override) | ^7.5.15 | 7.5.15 | [✅] | 2026-12-18 | Lock **7.5.15** (latest **7.x**); GHSA-37g9-w4hg-h9qr. `chrome-remote-interface` requires **^7.2.0**. Latest overall is **8.23.4** |
 <!-- prettier-ignore-end -->
 
 ### Playwright Project (playwright/package.json)
@@ -222,22 +226,25 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
 | Playwright | ^1.66.1 | 1.66.1 | [✅] | 2026-12-18 | Current stable; lock resolves **1.66.1**. Artillery still vendors **1.62.1** |
-| Artillery | ^2.0.34 | 2.0.34 | [✅] | 2026-09-29 | Current stable on npm; requires Node **>=22.18.0** (package `engines` raised to match) | | lodash (override) | ^4.17.24 | 4.18.1 | [✅] | 2026-04-04 | Lock resolves **4.18.1** |
+| Artillery | ^2.0.34 | 2.0.34 | [✅] | 2026-09-29 | Current stable on npm; requires Node **>=22.18.0** (package `engines` raised to match) |
+| lodash (override) | ^4.17.24 | 4.18.1 | [✅] | 2026-04-04 | Lock resolves **4.18.1** |
 | csv-parse (override) | ^7.0.3 | 7.0.3 | [✅] | 2026-09-29 | Clears Dependabot **#250** / CVE-2026-85063 (Artillery still declares ^4.x) |
 | css-what (override) | ^8.1.0 | 8.1.0 | [✅] | 2026-12-11 | Lock **8.1.0**. Clears Dependabot **#365** / GHSA-4x64-245j-54h4. Cheerio still declares **^6.1.0** |
 | joi (override) | ^17.13.9 | 18.3.2 | [⚠️] | 2026-11-14 | Lock **17.13.9**; stay on **17.x** (**18.3.2** available) |
-| brace-expansion (override) | ^5.1.2 | 5.1.2 | [✅] | 2026-12-06 | Lock **5.1.2** |
-| socket.io-parser (override) | ^4.2.6 | 4.2.7 | [✅] | 2026-04-04 | Artillery transitive (lock 4.2.7) |
+| brace-expansion (override) | ^5.1.2 | 5.1.6 | [✅] | 2026-12-06 | Lock **5.1.6** |
+| socket.io-parser (override) | ^4.2.8 | 4.2.8 | [✅] | 2026-12-23 | Artillery transitive; lock **4.2.8** |
 | fast-xml-parser (override) | ^5.12.1 | 5.12.1 | [✅] | 2026-11-14 | DoS hardening; Dependabot **#336** already on this floor |
-| js-yaml (override) | ^5.5.1 | 5.5.1 | [✅] | 2026-12-06 | Lock **5.5.1**. Artillery load scripts use `artillery/compat-register.mjs` for the upstream ESM and API differences |
+| js-yaml (override) | ^5.6.1 | 5.6.1 | [✅] | 2026-12-23 | Lock **5.6.1**. Artillery load scripts use `artillery/compat-register.mjs` for the upstream ESM and API differences |
 | nanoid (override) | ^3.3.20 | 6.0.2 | [✅] | 2026-11-14 | Lock **3.3.20**; stay on **3.x** |
-| postcss (override) | ^8.5.34 | 8.5.34 | [✅] | 2026-12-06 | Floor current; lock may omit unused copies |
+| postcss (override) | ^8.5.34 | 8.5.35 | [✅] | 2026-12-06 | Floor current; lock may omit unused copies |
 | uuid (override) | ^14.0.3 | 14.0.3 | [✅] | 2026-12-06 | Lock **14.0.3** |
-| form-data (override) | ^4.0.6 | 4.0.6 | [✅] | 2026-07-19 | Dependabot #176 |
-| minimatch (override) | ^11.0.10 | 11.0.10 | [✅] | 2026-12-06 | Lock **11.0.10** after Dependabot **#341** |
+| form-data (override) | ^4.0.6 | 4.0.7 | [✅] | 2026-07-19 | Dependabot #176; lock **4.0.7** |
+| minimatch (override) | ^11.0.22 | 11.0.22 | [✅] | 2026-12-23 | Lock **11.0.22** (Dependabot **#341** set the earlier floor) |
+| parse5 (override) | ^8.1.1 | 8.1.1 | [✅] | 2026-12-23 | Fixes GHSA-wp8c-jm64-5g84. Cheerio **1.2.0** declares **^7.3.0**, but its API works on **8.x** (checked with a Cheerio smoke test and the Artillery smoke run) |
 | cross-spawn | 7.1.2 | 8.0.0 | [✅] | 2026-12-06 | Lock **7.1.2** after Dependabot **#340**; stay on **7.x** |
 | ws (override) | ^7.5.15 | 7.5.15 | [✅] | 2026-12-18 | Artillery transitive lock **7.5.15** (Artillery requires **^7.5.13**); GHSA-37g9-w4hg-h9qr |
-| engine.io-client ws (override) | ^8.23.3 | 8.23.3 | [✅] | 2026-12-18 | Nested override; lock **8.23.3** |
+| engine.io-client ws (override) | ^8.23.4 | 8.23.4 | [✅] | 2026-12-23 | Nested override; lock **8.23.4** |
+| domutils (transitive) | 3.2.2 | 4.1.2 | [⚠️] | 2026-12-23 | 6 high `npm audit` advisories (GHSA-42h4-gpjh-8xhf and related). No compatible fix: Cheerio **1.2.0** is latest and needs the domutils **3** line. See Security Vulnerabilities |
 | TypeScript | ^7.1.2 | 7.1.2 | [✅] | 2026-12-18 | Native TS 7 `tsc`; Playwright transpiles tests itself, so only `tsc --noEmit` uses it |
 | @types/node | ^26.6.12 | 26.6.12 | [✅] | 2026-12-18 | Current stable |
 <!-- prettier-ignore-end -->
@@ -253,9 +260,9 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 | @types/node | ^26.6.12 | 26.6.12 | [✅] | 2026-12-18 | Current stable |
 | tsx | ^4.23.16 | 4.23.16 | [✅] | 2026-12-18 | Current stable |
 | nanoid (override) | ^3.3.20 | 6.0.2 | [✅] | 2026-11-14 | Lock **3.3.20**; stay on **3.x** |
-| postcss (override) | ^8.5.34 | 8.5.34 | [✅] | 2026-12-06 | Lock **8.5.34** |
-| brace-expansion (override) | ^5.1.2 | 5.1.2 | [✅] | 2026-12-06 | Floor current; lock may omit unused copies |
-| ws | 8.23.3 | 8.23.3 | [✅] | 2026-12-18 | Lock **8.23.3** (`npm update`) |
+| postcss (override) | ^8.5.34 | 8.5.35 | [✅] | 2026-12-06 | Lock **8.5.35** |
+| brace-expansion (override) | ^5.1.2 | 5.1.6 | [✅] | 2026-12-06 | Floor current; lock may omit unused copies |
+| ws | 8.23.4 | 8.23.4 | [✅] | 2026-12-23 | Lock **8.23.4** (`npm update`) |
 <!-- prettier-ignore-end -->
 
 ### Frontend Project (frontend/package.json)
@@ -265,9 +272,9 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 | -- | -- | -- | -- | -- | -- |
 | React | 19.3.1 | 19.3.1 | [✅] | 2026-11-14 | Pinned with Next **16.5.3** |
 | Next.js | 16.5.3 | 16.5.3 | [✅] | 2026-12-18 | Current stable |
-| @tanstack/react-query | ^5.108.8 | 5.108.8 | [✅] | 2026-12-18 | Current stable |
+| @tanstack/react-query | ^5.108.9 | 5.108.9 | [✅] | 2026-12-23 | Current stable |
 | eslint-config-next | 16.5.3 | 16.5.3 | [✅] | 2026-12-18 | Matched to Next |
-| axios | ^1.22.0 | 1.22.0 | [✅] | 2026-12-06 | Current stable |
+| axios | ^1.23.0 | 1.23.0 | [✅] | 2026-12-23 | Current stable |
 | TypeScript (`@typescript/native`) | npm:typescript@^7.1.2 | 7.1.2 | [✅] | 2026-12-18 | Provides `tsc` (TS 7). Next.js documented side-by-side setup |
 | TypeScript 6 API (`typescript`) | npm:@typescript/typescript6@^6.0.2 | 6.0.2 | [✅] | 2026-12-18 | Provides `tsc6` and the TS 6 compiler API. `typescript-eslint` / `eslint-config-next` require `typescript <6.1.0`; do not point `typescript` at TS 7 or ESLint fails to load. `next build` type-check and lint both pass |
 | Bootstrap | 5.3.9 | 5.3.9 | [✅] | 2026-11-14 | Current stable |
@@ -280,20 +287,20 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 | @types/node | ^26.6.12 | 26.6.12 | [✅] | 2026-12-18 | Current stable across Node projects |
 | @types/react | ^19.3.4 | 19.3.4 | [✅] | 2026-12-18 | Current stable |
 | @types/react-dom | ^19.3.0 | 19.3.0 | [✅] | 2026-11-14 | Current stable |
-| Vite | ^8.4.4 | 8.4.4 | [✅] | 2026-12-18 | Current stable |
-| @vitejs/plugin-react | ^6.3.1 | 6.3.1 | [✅] | 2026-12-06 | Current stable |
+| Vite | ^8.4.5 | 8.4.5 | [✅] | 2026-12-23 | Current stable |
+| @vitejs/plugin-react | ^6.4.0 | 6.4.0 | [✅] | 2026-12-23 | Current stable |
 | @vitest/coverage-v8 | ^5.1.2 | 5.1.2 | [✅] | 2026-12-18 | Matched to Vitest |
 | @vitest/ui | ^5.1.2 | 5.1.2 | [✅] | 2026-12-18 | Matched to Vitest |
 | vitest | ^5.1.2 | 5.1.2 | [✅] | 2026-12-18 | Major bump; 98 tests pass unchanged |
 | ajv (override) | >=6.14.0 | 8.20.0 | [✅] | 2026-12-06 | Nested ESLint lock **6.15.0**; stay on patched **6.x** so ESLint 10 can load draft-04 schemas. Latest overall is **8.20.0** |
 | undici (override) | ^8.14.1 | 8.14.1 | [✅] | 2026-12-18 | Raised from **^7.30.5** for jsdom **31** (the only consumer) |
 | semver (transitive) | 6.3.2 / 7.8.6 | 7.8.6 | [✅] | 2026-12-18 | Lock raised by `npm audit fix` |
-| minimatch (override) | ^11.0.10 | 11.0.10 | [✅] | 2026-12-06 | Security override; clears Dependabot **#357** / GHSA-3924-r96c-gp9w |
-| brace-expansion (override) | ^5.1.2 | 5.1.2 | [✅] | 2026-12-06 | Lock **5.1.2** |
-| @babel/core (override) | ^8.1.5 | 8.1.5 | [✅] | 2026-12-06 | Lock **8.1.5** |
+| minimatch (override) | ^11.0.22 | 11.0.22 | [✅] | 2026-12-23 | Security override; lock **11.0.22**. Cleared Dependabot **#357** / GHSA-3924-r96c-gp9w |
+| brace-expansion (override) | ^5.1.2 | 5.1.6 | [✅] | 2026-12-06 | Lock **5.1.6** |
+| @babel/core (override) | ^8.1.9 | 8.1.9 | [✅] | 2026-12-23 | Lock **8.1.9** |
 | flatted (override) | >=3.6.1 | 3.6.1 | [✅] | 2026-12-06 | Lock **3.6.1** |
 | nanoid (override) | ^3.3.20 | 6.0.2 | [✅] | 2026-11-14 | Lock **3.3.20**; stay on **3.x** |
-| postcss (override) | ^8.5.34 | 8.5.34 | [✅] | 2026-12-06 | Lock **8.5.34** |
+| postcss (override) | ^8.5.34 | 8.5.35 | [✅] | 2026-12-06 | Lock **8.5.35** |
 | sharp (override) | ^0.35.6 | 0.35.6 | [✅] | 2026-12-06 | Lock **0.35.6** |
 | cross-spawn | 7.1.2 | 8.0.0 | [✅] | 2026-12-06 | Lock **7.1.2** after Dependabot **#342**; stay on **7.x** |
 <!-- prettier-ignore-end -->
@@ -324,9 +331,9 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 <!-- prettier-ignore-start -->
 | Dependency | Current Version | Latest Stable | Status | Last Updated | Notes |
 | -- | -- | -- | -- | -- | -- |
-| FastAPI | >=0.168.3 | 0.168.3 | [✅] | 2026-12-18 | Floor matches current PyPI |
+| FastAPI | >=0.168.4 | 0.168.4 | [✅] | 2026-12-23 | Floor matches current PyPI |
 | Uvicorn | >=0.58.0 | 0.58.0 | [✅] | 2026-12-18 | Floor current (`uvicorn[standard]`) |
-| Starlette | >=1.10.0 | 1.10.0 | [✅] | 2026-12-18 | Explicit floor; Starlette 1.10 `TestClient` prefers `httpx2` |
+| Starlette | >=1.11.2 | 1.11.2 | [✅] | 2026-12-23 | Explicit floor; Starlette 1.10+ `TestClient` prefers `httpx2` |
 | Pydantic | >=2.14.4 | 2.14.4 | [✅] | 2026-12-06 | Floor current |
 | Pydantic Settings | >=2.16.4 | 2.16.4 | [✅] | 2026-12-06 | Floor current |
 | aiosqlite | >=0.22.1 | 0.22.1 | [✅] | 2026-02-13 | Floor unchanged |
@@ -415,13 +422,20 @@ The **2026-12-18** refreshes adopted every former deferred major, including Type
 
 ## 🔒 Security Vulnerabilities
 
-### Current Status (as of 2026-12-18)
+### Current Status (as of 2026-12-23)
 
 Vulnerability counts change as Dependabot rescans and PRs are merged. Check the live dashboard for current numbers.
 
 **Dependabot Alerts**: https://github.com/CScharer/full-stack-qa/security/dependabot
 
-After the **2026-12-18** latest-everything refresh, `npm audit` reports **0** vulnerabilities in all four Node projects. That refresh moved to Java **25**, Node **26**, Python **3.14**, Maven **3.10.3**, Selenium/Grid **4.55.0**, Hibernate **7.4.18**, Cucumber **8.1.0**, REST Assured **7.0.1**, Allure Java **3.2.0**, Allure3 CLI **3.34.1**, Cypress **16.6.0**, Vitest **5.1.2**, jsdom **31.3.0**, `undici` **^8.14.1**, TypeScript **7.1.2**, and `ws` **7.5.15** / **8.23.3**. The only remaining hold is Surefire 3.6+.
+After the **2026-12-23** refresh, `npm audit` reports **0** vulnerabilities in Cypress, Vibium, and the frontend. **Playwright reports 6 high**, all from advisories published after 2026-12-18 and all in one chain: Artillery **2.0.34** → `cheerio` **1.2.0** (latest) → `domutils` **3.2.2** (GHSA-42h4-gpjh-8xhf and five related DoS advisories, fixed in **4.1.0+**).
+
+- **Fixed**: `parse5` (GHSA-wp8c-jm64-5g84) via the Playwright `parse5` **^8.1.1** override.
+- **Not fixable today**: forcing `domutils` **4** (with `css-select` 7 or 5) breaks Cheerio's selector engine, because cheerio-select **2.1.0** (latest) is written for the `domutils` 3 / `css-select` 5 API. `npm audit fix --force` only offers an Artillery **2.0.33** downgrade, which does not help.
+- **Exposure**: the advisories are DoS on deeply nested documents. Cheerio is only used by Artillery's HTTP engine for response captures, and none of our scenarios use selector captures. Artillery smoke runs report 0 failed virtual users.
+- **Next step**: revisit when Cheerio or cheerio-select ships a `domutils` 4 release, or when Dependabot raises it.
+
+The **2026-12-18** latest-everything refresh moved to Java **25**, Node **26**, Python **3.14**, Maven **3.10.3**, Selenium/Grid **4.55.0**, Hibernate **7.4.18**, Cucumber **8.1.0**, REST Assured **7.0.1**, Allure Java **3.2.0**, Allure3 CLI **3.34.1**, Cypress **16.6.0**, Vitest **5.1.2**, jsdom **31.3.0**, `undici` **^8.14.1**, TypeScript **7.1.2**, and `ws` **7.5.15** / **8.23.3**. Surefire **3.7.0** followed the same day, so no version holds remain beyond the parent-bound overrides.
 
 Before that, after the **2026-12-11** Playwright **1.66.0** bump and Dependabot **#365** `css-what` override, following the **2026-12-06** Batch 1–5 refresh: Selenium/Grid **4.54.0**, Selenide **7.19.3**, Jackson **3.3.0** / 2.x **2.23.0**, Netty **4.2.21**, Guava **33.8.0-jre**, OpenTelemetry **1.68.0**, Next/React **16.5.0 / 19.3.1**, Vite **8.4.1**, Vibium **26.11.16**, Playwright **1.66.0**, Cypress **15.21.2**, Locust **2.48.0**, FastAPI floor **>=0.165.2**, numpy **2.5.5**, pandas **3.1.2**, Allure3 CLI **3.33.0**, Allure2 CLI **2.46.2**, plus npm overrides (`minimatch` **^11.0.10**, Cypress `cross-spawn` **^7.1.2**, `ws` **^7.5.14** / engine.io-client **^8.23.1**, `undici` **^7.30.5**, `qs` **6.17.1**, `joi` **^17.13.9**, `js-yaml` **^5.5.1**, brace-expansion **^5.1.2**, postcss **^8.5.34**, sharp **^0.35.6**, Playwright `css-what` **^8.1.0**). Deferred majors unchanged (TS 7, Vitest 5, Cypress 16, Hibernate 7, undici 8, npm 11 on Node 20). Allure2 Java libraries stay **2.35.6**.
 
@@ -496,6 +510,28 @@ The `overrides` section forces all instances of the package (including transitiv
 ## 📋 Update History
 
 Entries are newest-first.
+
+### 2026-12-23 (Cypress 16.7.0 and registry re-check)
+- **Cypress 16.6.0 → 16.7.0** (`cypress/package.json` `^16.7.0`, lock **16.7.0**).
+- **Registry re-check** of every Maven, npm, Python, Docker, and GitHub Actions pin. Runtimes, Actions majors, Selenium/Grid **4.55.0**, Maven **3.10.3**, and the Allure CLIs were already current.
+- **Patch/minor updates applied**:
+  - Maven: Selenide **7.19.4**, `allure-maven` **3.2.1**, H2 **2.6.260** (now tracked).
+  - Frontend: axios **1.23.0**, `@tanstack/react-query` **5.108.9**, Vite **8.4.5**, `@vitejs/plugin-react` **6.4.0**, overrides `@babel/core` **^8.1.9** and `minimatch` **^11.0.22**.
+  - Cypress: `qs` override **6.17.2**.
+  - Playwright: overrides `js-yaml` **^5.6.1**, `minimatch` **^11.0.22**, `socket.io-parser` **^4.2.8**, engine.io-client `ws` **^8.23.4**.
+  - Vibium: `ws` lock **8.23.4**.
+  - Python: FastAPI floor **>=0.168.4**, Starlette floor **>=1.11.2**.
+- **New Playwright advisories** (published after 2026-12-18): `parse5` fixed with a **^8.1.1** override. The 6 `domutils` advisories (Artillery → `cheerio`) have no compatible fix and remain; see Security Vulnerabilities.
+- **Doc fixes**: lockfile versions that had moved since 2026-12-18 (`brace-expansion` **5.1.6**, `postcss` **8.5.35**, `form-data` **4.0.7**); split the Playwright Artillery / lodash rows; Selenium alignment note now **4.55.0**.
+- **Verification**:
+  - Docker (Selenium Grid **4.55.0**): Smoke suite and CI suite (11 tests) pass.
+  - Native, against the local app and the Docker Grid: Cypress **16.7.0** 10/10, Playwright 19/19, Robot 5/5, Artillery smoke 0 failed virtual users, frontend Vitest 98/98, backend pytest 61/61. `cypress`, `vibium`, and `frontend` audits report 0.
+  - `scripts/tests/run-all-tests-docker.sh`: all 5 suites pass (Smoke 13/13 with Secret Manager, Grid 11/11, Cypress 10/10, Playwright 19/19, Robot 5/5) in 49 seconds with a filled Maven cache (about 2.5 minutes on the first run), down from about 7 minutes.
+- **`run-all-tests-docker.sh` fixes**:
+  - Its Cypress, Playwright, and Robot steps never ran: the image entrypoint is `./mvnw test`, so `bash -c ...` ran as a Maven phase. Robot now passes Maven arguments; Cypress and Playwright run on the host, because the frontend calls the backend at `localhost:8003` from the browser and the Cypress DB helper reads the host database. The UI suites are skipped when the app is not running.
+  - Smoke, Grid, and Robot run in parallel containers while Cypress and then Playwright run on the host; `PARALLEL=false` runs them one at a time. Per-suite logs go to `target/run-all-tests/`.
+  - `docker-compose.yml` `tests` service: `init: true` (`xvfb-run` hung as PID 1); a `maven-cache` volume for `~/.m2` with Maven file locks for parallel containers; the image's Linux `node_modules` under the `cypress/` and `playwright/` mounts; `GOOGLE_APPLICATION_CREDENTIALS` now points at the mounted `application_default_credentials.json` (it named a missing `service-account-key.json`, so Secret Manager tests skipped).
+  - `Dockerfile`: copies `lib/`, `helpers/`, and `tsconfig.base.json`, installs the Cypress binary (npm 12 skips the postinstall), and keeps the Cypress and Playwright caches readable by `appuser`. `.dockerignore` now excludes nested `screenshots/` and `videos/`, which had invalidated the Cypress layer after failed runs.
 
 ### 2026-12-18 (Surefire 3.7.0 and re-enabled suites)
 - **Maven Surefire 3.5.6 → 3.7.0**:
@@ -854,7 +890,7 @@ Entries are newest-first.
 
 ## 📝 Notes
 
-- **Selenium Version Alignment**: Client (pom.xml) and Server (CI/CD) versions must match. Currently aligned at **4.54.0** (`env-fe.yml` default).
+- **Selenium Version Alignment**: Client (pom.xml) and Server (CI/CD) versions must match. Currently aligned at **4.55.0** (`env-fe.yml` default).
   - **Validation**: Currently validated via scheduled workflow and manual script execution
   - **✅ Implemented**: Pre-push hook validation catches mismatches before code is pushed (see [Selenium Grid Configuration Guide](../guides/infrastructure/SELENIUM_GRID.md))
 - **TypeScript Updates**: Consider updating all projects together for consistency.
@@ -877,7 +913,7 @@ Entries are newest-first.
 ## 📅 Document Maintenance
 
 - **Created**: 2025-12-20
-- **Last Updated**: 2026-12-11
+- **Last Updated**: 2026-12-23
 - **Next Review**: 2027-01-01 (recommended)
 - **Maintainer**: Development Team
 

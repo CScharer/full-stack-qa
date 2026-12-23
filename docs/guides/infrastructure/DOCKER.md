@@ -57,8 +57,14 @@ curl http://localhost:4444/wd/hub/status
 ### 2. Run Tests
 
 ```bash
-# Run ALL test frameworks (matching CI/CD pipeline)
+# Run ALL test frameworks (matching CI/CD pipeline). Start the app first
+# (./scripts/services/start-env.sh); Cypress, Playwright, and Robot are skipped without it.
+# Smoke, Grid, and Robot run in parallel Docker containers while Cypress and then Playwright
+# run on the host (see below). Per-suite logs go to target/run-all-tests/.
 ./scripts/tests/run-all-tests-docker.sh
+
+# Same suites, one at a time
+PARALLEL=false ./scripts/tests/run-all-tests-docker.sh
 
 # Run only Selenium/Java tests
 docker-compose up tests
@@ -69,15 +75,25 @@ docker-compose run --rm tests -Dtest=Scenarios#Google
 # Run with specific browser
 BROWSER=firefox docker-compose up tests
 
-# Run Cypress tests
-docker-compose run --rm -e BASE_URL=https://www.google.com tests bash -c 'cd /app/cypress && xvfb-run -a npm run cypress:run'
+# Run Robot Framework tests against the local app. The image entrypoint is `./mvnw test`,
+# so pass Maven arguments only. Common.robot points the Grid browser at host.docker.internal.
+docker-compose run --rm -e BASE_URL=http://localhost:3003 -e ENVIRONMENT=dev tests -Probot
 
-# Run Playwright tests
-docker-compose run --rm -e BASE_URL=https://www.google.com tests bash -c 'cd /app/playwright && npm test'
+# Run Cypress and Playwright on the host against the local app
+(cd cypress && BASE_URL=http://localhost:3003 ENVIRONMENT=dev npx cypress run)
+(cd playwright && BASE_URL=http://localhost:3003 ENVIRONMENT=dev CI=true npx playwright test)
 
-# Run Robot Framework tests. The robot profile runs Python 3 Robot Framework directly.
-docker-compose run --rm -e BASE_URL=https://www.google.com tests bash -c './mvnw test -Probot'
+# Cypress inside the container (override the entrypoint with bash). Only pages that
+# don't call the backend work: the browser calls the API at localhost:8003, which is
+# the container itself, and the Cypress DB helper reads the host database.
+docker-compose run --rm --entrypoint bash tests -c 'cd /app/cypress && xvfb-run -a npx cypress run'
 ```
+
+**Notes**:
+- The `tests` service sets `init: true`: `xvfb-run` hangs when it runs as PID 1.
+- The `maven-cache` volume keeps the container's `~/.m2` (dependencies and the Maven Wrapper distribution) between runs, so only the first run downloads them. `MAVEN_OPTS` turns on Maven's file locks so parallel containers can share it. `docker-compose down -v` deletes the volume.
+- The `tests` service keeps the image's Linux `node_modules` under the `cypress/` and `playwright/` mounts.
+- Secret Manager tests use your `gcloud auth application-default login` credentials, mounted read-only from `~/.config/gcloud`. See [Secret Manager CI implementation](../setup/SECRET_MANAGER_CI_IMPLEMENTATION.md).
 
 **Note**: Docker now matches the CI/CD pipeline environment exactly! If tests pass in Docker, they will also pass in the pipeline.
 
