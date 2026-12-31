@@ -77,7 +77,7 @@ When in doubt, run `npm outdated`, `./mvnw versions:display-dependency-updates`,
 
 ### Known available updates
 
-As of **2026-12-23** (live pins vs registry latest). `[⚠️]` in the tables below means a newer stable exists.
+As of **2026-12-30** (live pins vs registry latest). `[⚠️]` in the tables below means a newer stable exists.
 
 The **2026-12-18** refreshes adopted every former deferred major, including TypeScript **7** and Surefire **3.7.0** (see the 2026-12-18 update-history entries). The override rows below are not version holds: each override is on the newest release of the major that its parent package declares. Forcing a newer major would put Artillery, Cypress, PostCSS, or ESLint on a dependency range they do not declare.
 
@@ -92,7 +92,7 @@ All patch and minor updates found by the 2026-12-23 registry check were applied 
 | joi (override) | ^17.13.9 | 18.3.2 | Artillery requires the **17.x** API |
 | nanoid (override) | ^3.3.20 | 6.0.2 | PostCSS requires **3.x** |
 | cross-spawn | 7.1.2 | 8.0.0 | Cypress / Next transitive ranges require **7.x** |
-| ws (override) | ^7.5.15 | 8.23.4 | Cypress / Artillery transitive ranges require **7.x** |
+| ws (override) | ^7.5.16 | 8.23.4 | Cypress / Artillery transitive ranges require **7.x** |
 | htmlparser2 / css-select (Playwright, via Artillery → cheerio) | 10.1.0 / 5.2.2 | 12.0.0 / 7.0.0 | Cheerio **1.2.0** and cheerio-select **2.1.0** (both latest) require these lines. `domutils` is overridden to **4.1.2** for its advisories; see Security Vulnerabilities |
 | Scala | 2.13.18 | 3.x | Gatling uses the Scala **2.13** line |
 <!-- prettier-ignore-end -->
@@ -217,7 +217,7 @@ All patch and minor updates found by the 2026-12-23 registry check were applied 
 | yauzl (override) | >=3.2.1 | 3.4.0 | [✅] | 2026-07-19 | Security override (lock 3.4.0) |
 | brace-expansion (override) | ^5.1.2 | 5.1.6 | [✅] | 2026-12-06 | Security override; lock may omit unused copies |
 | cross-spawn (override) | ^7.1.2 | 8.0.0 | [✅] | 2026-12-06 | Lock **7.1.2**; stay on **7.x**. Clears Dependabot **#350** / **#359** / **#360** |
-| ws (override) | ^7.5.15 | 7.5.15 | [✅] | 2026-12-18 | Lock **7.5.15** (latest **7.x**); GHSA-37g9-w4hg-h9qr. `chrome-remote-interface` requires **^7.2.0**. Latest overall is **8.23.4** |
+| ws (override) | ^7.5.16 | 7.5.16 | [✅] | 2026-12-30 | Lock **7.5.16** (latest **7.x**); GHSA-25qv-j4h4-x525. `chrome-remote-interface` requires **^7.2.0**. Latest overall is **8.23.4** |
 <!-- prettier-ignore-end -->
 
 ### Playwright Project (playwright/package.json)
@@ -239,10 +239,10 @@ All patch and minor updates found by the 2026-12-23 registry check were applied 
 | postcss (override) | ^8.5.34 | 8.5.35 | [✅] | 2026-12-06 | Floor current; lock may omit unused copies |
 | uuid (override) | ^14.0.3 | 14.0.3 | [✅] | 2026-12-06 | Lock **14.0.3** |
 | form-data (override) | ^4.0.6 | 4.0.7 | [✅] | 2026-07-19 | Dependabot #176; lock **4.0.7** |
-| minimatch (override) | ^11.0.22 | 11.0.22 | [✅] | 2026-12-23 | Lock **11.0.22** (Dependabot **#341** set the earlier floor) |
+| minimatch (override) | ^11.0.31 | 11.0.31 | [✅] | 2026-12-30 | Lock **11.0.31**. Clears Dependabot **#377** / GHSA-p9q2-3w37-w9wr |
 | parse5 (override) | ^8.1.1 | 8.1.1 | [✅] | 2026-12-23 | Fixes GHSA-wp8c-jm64-5g84. Cheerio **1.2.0** declares **^7.3.0**, but its API works on **8.x** (checked with a Cheerio smoke test and the Artillery smoke run) |
 | cross-spawn | 7.1.2 | 8.0.0 | [✅] | 2026-12-06 | Lock **7.1.2** after Dependabot **#340**; stay on **7.x** |
-| ws (override) | ^7.5.15 | 7.5.15 | [✅] | 2026-12-18 | Artillery transitive lock **7.5.15** (Artillery requires **^7.5.13**); GHSA-37g9-w4hg-h9qr |
+| ws (override) | ^7.5.16 | 7.5.16 | [✅] | 2026-12-30 | Artillery transitive lock **7.5.16** (Artillery requires **^7.5.13**); GHSA-25qv-j4h4-x525. engine.io-client stays on **8.23.4** |
 | engine.io-client ws (override) | ^8.23.4 | 8.23.4 | [✅] | 2026-12-23 | Nested override; lock **8.23.4** |
 | domutils (override) | ^4.1.2 | 4.1.2 | [✅] | 2026-12-23 | Clears 6 high advisories (GHSA-42h4-gpjh-8xhf and related). Cheerio **1.2.0** selectors fail on it (`adapter.isTag is not a function`), which is safe only while no Artillery scenario uses `selector` captures. See Security Vulnerabilities |
 | TypeScript | ^7.1.2 | 7.1.2 | [✅] | 2026-12-18 | Native TS 7 `tsc`; Playwright transpiles tests itself, so only `tsc --noEmit` uses it |
@@ -295,7 +295,7 @@ All patch and minor updates found by the 2026-12-23 registry check were applied 
 | ajv (override) | >=6.14.0 | 8.20.0 | [✅] | 2026-12-06 | Nested ESLint lock **6.15.0**; stay on patched **6.x** so ESLint 10 can load draft-04 schemas. Latest overall is **8.20.0** |
 | undici (override) | ^8.14.1 | 8.14.1 | [✅] | 2026-12-18 | Raised from **^7.30.5** for jsdom **31** (the only consumer) |
 | semver (transitive) | 6.3.2 / 7.8.6 | 7.8.6 | [✅] | 2026-12-18 | Lock raised by `npm audit fix` |
-| minimatch (override) | ^11.0.22 | 11.0.22 | [✅] | 2026-12-23 | Security override; lock **11.0.22**. Cleared Dependabot **#357** / GHSA-3924-r96c-gp9w |
+| minimatch (override) | ^11.0.31 | 11.0.31 | [✅] | 2026-12-30 | Security override; lock **11.0.31**. Clears GHSA-p9q2-3w37-w9wr |
 | brace-expansion (override) | ^5.1.2 | 5.1.6 | [✅] | 2026-12-06 | Lock **5.1.6** |
 | @babel/core (override) | ^8.1.9 | 8.1.9 | [✅] | 2026-12-23 | Lock **8.1.9** |
 | flatted (override) | >=3.6.1 | 3.6.1 | [✅] | 2026-12-06 | Lock **3.6.1** |
@@ -422,14 +422,15 @@ All patch and minor updates found by the 2026-12-23 registry check were applied 
 
 ## 🔒 Security Vulnerabilities
 
-### Current Status (as of 2026-12-23)
+### Current Status (as of 2026-12-30)
 
 Vulnerability counts change as Dependabot rescans and PRs are merged. Check the live dashboard for current numbers.
 
 **Dependabot Alerts**: https://github.com/CScharer/full-stack-qa/security/dependabot
 
-After the **2026-12-23** refresh, `npm audit` reports **0** vulnerabilities in Cypress, Vibium, Playwright, and the frontend.
+After the **2026-12-30** Playwright override bumps, `npm audit` reports **0** vulnerabilities in Cypress, Vibium, Playwright, and the frontend.
 
+- **Fixed**: Playwright `ws` **7.5.15 → 7.5.16** (Dependabot **#381** / GHSA-25qv-j4h4-x525) and `minimatch` **11.0.22 → 11.0.31** (Dependabot **#377** / GHSA-p9q2-3w37-w9wr). Cypress already locked `ws` **7.5.16**; frontend already locked `minimatch` **11.0.31**.
 - **Fixed**: `parse5` (GHSA-wp8c-jm64-5g84) via the Playwright `parse5` **^8.1.1** override.
 - **Fixed with a trade-off**: the 6 high `domutils` **3.2.2** advisories (GHSA-42h4-gpjh-8xhf and five related DoS advisories, all `<=4.0.2`; no 3.x fix exists) come through Artillery **2.0.34** → `cheerio` **1.2.0** (both latest). The Playwright `domutils` **^4.1.2** override clears them, but cheerio-select **2.1.0** (latest) is written for the `domutils` 3 API, so every Cheerio selector fails (`adapter.isTag is not a function`).
 - **Why that is safe here**: Artillery uses Cheerio only for `capture`/`match` with a `selector` and for `artillery ping --cheerio`. None of our scenarios or processors use either; our processors drive Playwright directly. `homepage-quick-test.yml` (20/20 page loads) and `applications-flow.yml` (shortened to 10 seconds, 20/20 virtual users) pass with the override. **Do not add `selector` captures** while it is in place.
@@ -510,6 +511,11 @@ The `overrides` section forces all instances of the package (including transitiv
 ## 📋 Update History
 
 Entries are newest-first.
+
+### 2026-12-30 (Playwright ws and minimatch)
+- **Playwright `ws` ^7.5.15 → ^7.5.16** (lock **7.5.16**). Clears Dependabot **#381** / GHSA-25qv-j4h4-x525. Artillery still requires **7.x**; `engine.io-client` stays on **8.23.4**. Cypress already had **7.5.16** from **#361**.
+- **Playwright `minimatch` ^11.0.22 → ^11.0.31** (lock **11.0.31**). Clears Dependabot **#377** / GHSA-p9q2-3w37-w9wr. Matches the frontend override already on **^11.0.31**.
+- **Docs**: living tables in VERSION_TRACKING, VERSION_MONITORING, and SECURITY now record Cypress `ws` **7.5.16** and frontend `minimatch` **11.0.31** as well.
 
 ### 2026-12-23 (domutils override and PMD cleanup)
 - **Playwright `domutils` ^4.1.2 override**: `npm audit` in `playwright/` goes from 6 high to **0**. Cheerio selectors fail on `domutils` 4, which our Artillery scenarios never use; see Security Vulnerabilities.
